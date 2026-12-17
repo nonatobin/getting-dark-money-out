@@ -1,0 +1,475 @@
+{
+  "generated_date": "2026-12-13",
+  "total_jurisdictions": 52,
+  "total_legislators": 7417,
+  "jurisdictions": [
+    {
+      "code": "AK",
+      "name": "Alaska",
+      "member_count": 60,
+      "with_email": 60,
+      "with_phone": 49,
+      "vacant_count": 0,
+      "source": "openstates_cc0"
+    },
+    {
+      "code": "AL",
+      "name": "Alabama",
+      "member_count": 140,
+      "with_email": 140,
+      "with_phone": 52,
+      "vacant_count": 0,
+      "source": "openstates_cc0"
+    },
+    {
+      "code": "AR",
+      "name": "Arkansas",
+      "member_count": 132,
+      "with_email": 132,
+      "with_phone": 69,
+      "vacant_count": 0,
+      "source": "openstates_cc0"
+    },
+    {
+      "code": "AZ",
+      "name": "Arizona",
+      "member_count": 90,
+      "with_email": 90,
+      "with_phone": 0,
+      "vacant_count": 0,
+      "source": "openstates_cc0"
+    },
+    {
+      "code": "CA",
+      "name": "California",
+      "member_count": 118,
+      "with_email": 118,
+      "with_phone": 118,
+      "vacant_count": 0,
+      "source": "openstates_cc0"
+    },
+    {
+      "code": "CO",
+      "name": "Colorado",
+      "member_count": 100,
+      "with_email": 100,
+      "with_phone": 0,
+      "vacant_count": 0,
+      "source": "openstates_cc0"
+    },
+    {
+      "code": "CT",
+      "name": "Connecticut",
+      "member_count": 187,
+      "with_email": 187,
+      "with_phone": 0,
+      "vacant_count": 0,
+      "source": "openstates_cc0"
+    },
+    {
+      "code": "DC",
+      "name": "District of Columbia",
+      "member_count": 13,
+      "with_email": 13,
+      "with_phone": 12,
+      "vacant_count": 0,
+      "source": "openstates_cc0"
+    },
+    {
+      "code": "DE",
+      "name": "Delaware",
+      "member_count": 62,
+      "with_email": 62,
+      "with_phone": 0,
+      "vacant_count": 0,
+      "source": "openstates_cc0"
+    },
+    {
+      "code": "FL",
+      "name": "Florida",
+      "member_count": 155,
+      "with_email": 155,
+      "with_phone": 135,
+      "vacant_count": 0,
+      "source": "openstates_cc0"
+    },
+    {
+      "code": "GA",
+      "name": "Georgia",
+      "member_count": 236,
+      "with_email": 236,
+      "with_phone": 23,
+      "vacant_count": 0,
+      "source": "openstates_cc0"
+    },
+    {
+      "code": "HI",
+      "name": "Hawaii",
+      "member_count": 76,
+      "with_email": 76,
+      "with_phone": 0,
+      "vacant_count": 0,
+      "source": "openstates_cc0"
+    },
+    {
+      "code": "IA",
+      "name": "Iowa",
+      "member_count": 148,
+      "with_email": 148,
+      "with_phone": 0,
+      "vacant_count": 0,
+      "source": "openstates_cc0"
+    },
+    {
+      "code": "ID",
+      "name": "Idaho",
+      "member_count": 105,
+      "with_email": 105,
+      "with_phone": 61,
+      "vacant_count": 0,
+      "source": "openstates_cc0"
+    },
+    {
+      "code": "IL",
+      "name": "Illinois",
+      "member_count": 177,
+      "with_email": 174,
+      "with_phone": 171,
+      "vacant_count": 0,
+      "source": "openstates_cc0"
+    },
+    {
+      "code": "IN",
+      "name": "Indiana",
+      "member_count": 150,
+      "with_email": 150,
+      "with_phone": 0,
+      "vacant_count": 0,
+      "source": "openstates_cc0"
+    },
+    {
+      "code": "KS",
+      "name": "Kansas",
+      "member_count": 165,
+      "with_email": 165,
+      "with_phone": 0,
+      "vacant_count": 0,
+      "source": "openstates_cc0"
+    },
+    {
+      "code": "KY",
+      "name": "Kentucky",
+      "member_count": 138,
+      "with_email": 138,
+      "with_phone": 16,
+      "vacant_count": 0,
+      "source": "openstates_cc0"
+    },
+    {
+      "code": "LA",
+      "name": "Louisiana",
+      "member_count": 141,
+      "with_email": 141,
+      "with_phone": 97,
+      "vacant_count": 0,
+      "source": "openstates_cc0"
+    },
+    {
+      "code": "MA",
+      "name": "Massachusetts",
+      "member_count": 197,
+      "with_email": 197,
+      "with_phone": 28,
+      "vacant_count": 0,
+      "source": "openstates_cc0"
+    },
+    {
+      "code": "MD",
+      "name": "Maryland",
+      "member_count": 188,
+      "with_email": 188,
+      "with_phone": 9,
+      "vacant_count": 0,
+      "source": "openstates_cc0"
+    },
+    {
+      "code": "ME",
+      "name": "Maine",
+      "member_count": 188,
+      "with_email": 188,
+      "with_phone": 0,
+      "vacant_count": 0,
+      "source": "openstates_cc0"
+    },
+    {
+      "code": "MI",
+      "name": "Michigan",
+      "member_count": 148,
+      "with_email": 148,
+      "with_phone": 1,
+      "vacant_count": 0,
+      "source": "openstates_cc0"
+    },
+    {
+      "code": "MN",
+      "name": "Minnesota",
+      "member_count": 200,
+      "with_email": 200,
+      "with_phone": 14,
+      "vacant_count": 0,
+      "source": "openstates_cc0"
+    },
+    {
+      "code": "MO",
+      "name": "Missouri",
+      "member_count": 188,
+      "with_email": 188,
+      "with_phone": 0,
+      "vacant_count": 0,
+      "source": "openstates_cc0"
+    },
+    {
+      "code": "MS",
+      "name": "Mississippi",
+      "member_count": 171,
+      "with_email": 171,
+      "with_phone": 0,
+      "vacant_count": 0,
+      "source": "openstates_cc0"
+    },
+    {
+      "code": "MT",
+      "name": "Montana",
+      "member_count": 150,
+      "with_email": 150,
+      "with_phone": 54,
+      "vacant_count": 0,
+      "source": "openstates_cc0"
+    },
+    {
+      "code": "NC",
+      "name": "North Carolina",
+      "member_count": 170,
+      "with_email": 170,
+      "with_phone": 0,
+      "vacant_count": 0,
+      "source": "openstates_cc0"
+    },
+    {
+      "code": "ND",
+      "name": "North Dakota",
+      "member_count": 141,
+      "with_email": 141,
+      "with_phone": 0,
+      "vacant_count": 0,
+      "source": "openstates_cc0"
+    },
+    {
+      "code": "NE",
+      "name": "Nebraska",
+      "member_count": 49,
+      "with_email": 49,
+      "with_phone": 0,
+      "vacant_count": 0,
+      "source": "openstates_cc0"
+    },
+    {
+      "code": "NH",
+      "name": "New Hampshire",
+      "member_count": 406,
+      "with_email": 404,
+      "with_phone": 0,
+      "vacant_count": 0,
+      "source": "openstates_cc0"
+    },
+    {
+      "code": "NJ",
+      "name": "New Jersey",
+      "member_count": 120,
+      "with_email": 120,
+      "with_phone": 118,
+      "vacant_count": 0,
+      "source": "openstates_cc0"
+    },
+    {
+      "code": "NM",
+      "name": "New Mexico",
+      "member_count": 109,
+      "with_email": 109,
+      "with_phone": 20,
+      "vacant_count": 0,
+      "source": "openstates_cc0"
+    },
+    {
+      "code": "NV",
+      "name": "Nevada",
+      "member_count": 63,
+      "with_email": 60,
+      "with_phone": 61,
+      "vacant_count": 2,
+      "source": "nv_84th_2027_official_dec05_overlay_plus_openstates_cc0"
+    },
+    {
+      "code": "NY",
+      "name": "New York",
+      "member_count": 212,
+      "with_email": 212,
+      "with_phone": 209,
+      "vacant_count": 0,
+      "source": "openstates_cc0"
+    },
+    {
+      "code": "OH",
+      "name": "Ohio",
+      "member_count": 130,
+      "with_email": 130,
+      "with_phone": 1,
+      "vacant_count": 0,
+      "source": "openstates_cc0"
+    },
+    {
+      "code": "OK",
+      "name": "Oklahoma",
+      "member_count": 146,
+      "with_email": 146,
+      "with_phone": 0,
+      "vacant_count": 0,
+      "source": "openstates_cc0"
+    },
+    {
+      "code": "OR",
+      "name": "Oregon",
+      "member_count": 90,
+      "with_email": 90,
+      "with_phone": 0,
+      "vacant_count": 0,
+      "source": "openstates_cc0"
+    },
+    {
+      "code": "PA",
+      "name": "Pennsylvania",
+      "member_count": 253,
+      "with_email": 223,
+      "with_phone": 213,
+      "vacant_count": 0,
+      "source": "openstates_cc0"
+    },
+    {
+      "code": "PR",
+      "name": "Puerto Rico",
+      "member_count": 81,
+      "with_email": 81,
+      "with_phone": 0,
+      "vacant_count": 0,
+      "source": "openstates_cc0"
+    },
+    {
+      "code": "RI",
+      "name": "Rhode Island",
+      "member_count": 112,
+      "with_email": 112,
+      "with_phone": 91,
+      "vacant_count": 0,
+      "source": "openstates_cc0"
+    },
+    {
+      "code": "SC",
+      "name": "South Carolina",
+      "member_count": 170,
+      "with_email": 168,
+      "with_phone": 0,
+      "vacant_count": 0,
+      "source": "openstates_cc0"
+    },
+    {
+      "code": "SD",
+      "name": "South Dakota",
+      "member_count": 105,
+      "with_email": 105,
+      "with_phone": 0,
+      "vacant_count": 0,
+      "source": "openstates_cc0"
+    },
+    {
+      "code": "TN",
+      "name": "Tennessee",
+      "member_count": 131,
+      "with_email": 131,
+      "with_phone": 1,
+      "vacant_count": 0,
+      "source": "openstates_cc0"
+    },
+    {
+      "code": "TX",
+      "name": "Texas",
+      "member_count": 178,
+      "with_email": 178,
+      "with_phone": 131,
+      "vacant_count": 0,
+      "source": "openstates_cc0"
+    },
+    {
+      "code": "UT",
+      "name": "Utah",
+      "member_count": 103,
+      "with_email": 103,
+      "with_phone": 60,
+      "vacant_count": 0,
+      "source": "openstates_cc0"
+    },
+    {
+      "code": "VA",
+      "name": "Virginia",
+      "member_count": 139,
+      "with_email": 139,
+      "with_phone": 19,
+      "vacant_count": 0,
+      "source": "openstates_cc0"
+    },
+    {
+      "code": "VT",
+      "name": "Vermont",
+      "member_count": 180,
+      "with_email": 179,
+      "with_phone": 0,
+      "vacant_count": 0,
+      "source": "openstates_cc0"
+    },
+    {
+      "code": "WA",
+      "name": "Washington",
+      "member_count": 147,
+      "with_email": 147,
+      "with_phone": 3,
+      "vacant_count": 0,
+      "source": "openstates_cc0"
+    },
+    {
+      "code": "WI",
+      "name": "Wisconsin",
+      "member_count": 132,
+      "with_email": 132,
+      "with_phone": 3,
+      "vacant_count": 0,
+      "source": "openstates_cc0"
+    },
+    {
+      "code": "WV",
+      "name": "West Virginia",
+      "member_count": 134,
+      "with_email": 134,
+      "with_phone": 53,
+      "vacant_count": 0,
+      "source": "openstates_cc0"
+    },
+    {
+      "code": "WY",
+      "name": "Wyoming",
+      "member_count": 93,
+      "with_email": 93,
+      "with_phone": 7,
+      "vacant_count": 0,
+      "source": "openstates_cc0"
+    }
+  ]
+}

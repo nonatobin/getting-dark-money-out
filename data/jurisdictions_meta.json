@@ -1,0 +1,25 @@
+{
+  "schema_version": "2.0.0",
+  "generated_date": "2026-12-13",
+  "total_jurisdictions": 52,
+  "breakdown": {
+    "states": 50,
+    "federal_district": 1,
+    "territory": 1
+  },
+  "pathway_counts": {
+    "legislature_and_ballot_initiative": 22,
+    "legislature_only": 28,
+    "district_council": 1,
+    "territorial_legislature": 1
+  },
+  "sources": [
+    "ALL_50_STATES_MASTER_V2.json (50/50 PRIMARY_GOV_VERIFIED)",
+    "art04_table_50_state_diagnostic.csv",
+    "Nevada Model Bill v6.6 & NV Workbook v13",
+    "Live primary check of code.dccouncil.gov (D.C. Code § 29-107.01(a))",
+    "Live primary check of senado.pr.gov, camara.pr.gov, sutra.oslpr.org, estado.pr.gov/corporaciones",
+    "Post-Dec 10 updates: NV Dec 15 R091-25 & Feb 8/15 2027 deadlines; MT I-194 Nov 30 certification & D. Mont. dockets; MS Butler v. Watson suspension; DE & IA 2/3 supermajority clauses"
+  ],
+  "disclaimer": "Not legal advice. Civic reference dataset for Getting Dark Money Out, by Nona Tobin (AI Grandma Nona LLC)."
+}

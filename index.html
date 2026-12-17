@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Getting Dark Money Out: 52-Jurisdiction Civic Action LIVE BETA</title>
+  <meta name="description" content="Find your state, D.C., or Puerto Rico legislators, inspect your corporate charter reservation clause, view a mapped draft bill, and build personalized citizen emails and 30-second phone scripts.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/vendor/chart.umd.min.js" defer></script>
+  <script src="js/zip-prefixes.js" defer></script>
+  <script src="js/civic-lookup.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/fixer-agent.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="top-banner" role="region" aria-label="Live beta status and book availability">
+    <div class="top-banner-inner">
+      <div>
+        <span class="top-banner-pill">LIVE BETA · 52 JURISDICTIONS</span>
+        <span> Single Version 2 Book Companion &amp; Cross-Party Citizen Action Tool</span>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px;">
+        <button type="button" class="btn btn-gold btn-sm fixer-trigger-btn" id="top-fixer-btn" data-open-fixer>
+          Speak a Bug or Idea (AI Fixer)
+        </button>
+        <a href="https://www.amazon.com/dp/B0HV36S81N" target="_blank" rel="noopener noreferrer">Getting Dark Money Out on Amazon (Edition 1 Live · v2 Coming)</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-grid">
+    <header>
+      <nav class="jump-nav" aria-label="Page sections">
+        <a class="jump-link jump-link-accent" href="#section-action">1. Find Legislators &amp; Scripts</a>
+        <a class="jump-link" href="#section-beta">2. Free NV Workbook &amp; Email List</a>
+        <a class="jump-link" href="#section-mechanism">3. How Charter Law Works</a>
+        <a class="jump-link" href="#section-evidence">4. Spending &amp; Voter Data</a>
+        <a class="jump-link" href="#section-courts">5. Federal Court Status</a>
+        <a class="jump-link" href="#section-roadmap">6. Book Tour &amp; Checklist</a>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <!-- HERO SECTION -->
+      <section class="hero-grid" aria-labelledby="hero-heading">
+        <div>
+          <p class="eyebrow">AI Grandma Nona LLC · Civic Action LIVE BETA</p>
+          <h1 id="hero-heading">Getting Dark Money Out: Your 52-Jurisdiction Citizen Action Engine</h1>
+          <p class="hero-lead">
+            States create corporations and business entities, and state laws reserve the authority to define what those charters can do. Enter your street address or 5-digit ZIP code below to find your legislators across all 50 states, Washington, D.C., and Puerto Rico, inspect your jurisdiction's charter authority, and send a personalized cross-party email or 30-second phone call in minutes.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#section-action">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              Find My Legislators Now
+            </a>
+            <a class="btn btn-gold" href="downloads/DMO_Nevada_Workbook_Evergreen_v2.pdf" download="DMO_Nevada_Workbook_Evergreen_v2.pdf" id="hero-nv-workbook-link">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Download Free Nevada Workbook (PDF)
+            </a>
+            <a class="btn btn-outline" href="#section-beta">Join Email List &amp; Beta Testers</a>
+          </div>
+        </div>
+
+        <aside class="card-wrapper" aria-label="Book edition summary">
+          <div class="dossier-card">
+            <div class="book-cover-wrap">
+              <img class="book-cover-img" src="assets/dmo-book-cover.jpg" width="118" height="189" alt="Getting Dark Money Out: How State Corporate Law Stops Dark Money by Nona Tobin">
+              <div>
+                <span class="dossier-pill">Version 2 Pilot · Edition 1 Live</span>
+                <h3>Getting Dark Money Out</h3>
+                <p style="margin: 0.3rem 0 0.6rem; font-size: 0.92rem; color: var(--on-surface-variant);">
+                  <em>How State Corporate Law Stops Dark Money</em>, by Nona Tobin
+                </p>
+                <a class="btn btn-secondary btn-sm" href="https://www.amazon.com/dp/B0HV36S81N" target="_blank" rel="noopener noreferrer">
+                  View on Amazon (ASIN B0HV36S81N)
+                </a>
+              </div>
+            </div>
+            <ul class="dossier-meta-list">
+              <li><strong>Book Editions:</strong> Edition 1 is live on Amazon Kindle; expanded Version 2 pairs this app with 52 state workbooks (starting with Nevada, then California, Arizona, and Florida).</li>
+              <li><strong>Publisher:</strong> AI Grandma Nona LLC (Nevada). Built for Democrat, Republican, and independent citizens and community clubs alike.</li>
+              <li><strong>Nevada 2027 Session:</strong> Mon, Feb 1 (convenes), Mon, Feb 8 (Day-8 extra BDR deadline), and Mon, Feb 15 (committee BDR cutoff).</li>
+            </ul>
+          </div>
+        </aside>
+      </section>
+
+      <!-- 4-KPI STRIP -->
+      <section aria-label="Key verified figures" style="margin-top: 2rem;">
+        <div class="kpi-grid">
+          <article class="kpi-card">
+            <div class="kpi-label">2024 Outside Spending</div>
+            <div class="kpi-value">$4.46B</div>
+            <p class="kpi-note">Up from ~$555M in 2008, including an estimated $1.9B in dark money (OpenSecrets).</p>
+          </article>
+          <article class="kpi-card">
+            <div class="kpi-label">Hawaii Act 11 (2026)</div>
+            <div class="kpi-value">50 to 1</div>
+            <p class="kpi-note">House vote (41 of 41 Democrats, 9 of 10 Republicans) and 24 to 0 in Senate (1 excused). Effective July 1, 2027.</p>
+          </article>
+          <article class="kpi-card">
+            <div class="kpi-label">Montana I-194 (2026)</div>
+            <div class="kpi-value">65.6% Yes</div>
+            <p class="kpi-note">Certified November 30, 2026 by Montana voters. Both Hawaii and Montana laws face pending federal lawsuits.</p>
+          </article>
+          <article class="kpi-card kpi-card-highlight">
+            <div class="kpi-label">Nevada 2027 Action Dates</div>
+            <div class="kpi-value">Feb 8 &amp; 15</div>
+            <p class="kpi-note">84th Regular Session opens Mon, Feb 1, 2027. Day-8 individual BDR deadline is Feb 8; committee BDR cutoff is Feb 15.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- SECTION 01: 52-JURISDICTION LOOKUP, MAPPED BILL & 3-PERSPECTIVE SCRIPT BUILDER -->
+      <section class="section-block" id="section-action" aria-labelledby="action-heading">
+        <div>
+          <p class="eyebrow">Section 01 · Interactive 52-Jurisdiction Action Hub</p>
+          <h2 id="action-heading">Find Your Legislators, Inspect Your Draft Bill, and Send Your Message</h2>
+          <p class="section-intro">
+            Type your street address or 5-digit ZIP code anywhere in the 50 states, Washington, D.C., or Puerto Rico. We match your districts using official U.S. Census boundaries and public legislator rosters, with instant offline fallback if Wi-Fi drops.
+          </p>
+        </div>
+
+        <div class="lookup-bar">
+          <search>
+            <form id="address-lookup-form" aria-labelledby="lookup-form-title" novalidate>
+              <h3 id="lookup-form-title" style="margin-bottom: 0.75rem;">Step 1: Enter Your Address or 5-Digit ZIP Code</h3>
+              <div class="lookup-form-grid">
+                <div class="field-group">
+                  <label class="field-label" for="address-input">Street address or 5-digit ZIP code</label>
+                  <span class="field-hint" id="address-hint">Works for all 50 states, D.C. (20001), and Puerto Rico (00901). Your address is never stored on a server.</span>
+                  <input
+                    class="field-input"
+                    type="text"
+                    id="address-input"
+                    name="address"
+                    autocomplete="street-address"
+                    enterkeyhint="search"
+                    placeholder="Example: 2450 Hampton Rd, Henderson, NV 89052 or 89052"
+                    aria-describedby="address-hint"
+                  >
+                </div>
+                <button class="btn btn-primary" type="submit" id="lookup-submit-btn">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                  Look Up Legislators
+                </button>
+              </div>
+            </form>
+          </search>
+
+          <div class="quick-examples" aria-label="Sample locations to test">
+            <span>Try an example:</span>
+            <button type="button" class="chip-btn" data-sample-address="2450 Hampton Rd, Henderson, NV 89052">Henderson, NV</button>
+            <button type="button" class="chip-btn" data-sample-address="1315 10th St, Sacramento, CA 95814">Sacramento, CA</button>
+            <button type="button" class="chip-btn" data-sample-address="1700 W Washington St, Phoenix, AZ 85007">Phoenix, AZ</button>
+            <button type="button" class="chip-btn" data-sample-address="400 S Monroe St, Tallahassee, FL 32399">Tallahassee, FL</button>
+          </div>
+
+          <div class="lookup-controls-row">
+            <div class="field-group">
+              <label class="field-label" for="jurisdiction-select">Or choose any of the 52 jurisdictions directly</label>
+              <select class="field-select" id="jurisdiction-select" name="jurisdiction">
+                <option value="NV">Loading 52 jurisdictions...</option>
+              </select>
+            </div>
+            <div>
+              <a class="btn btn-outline" id="official-lookup-btn" href="https://www.leg.state.nv.us/whosmylegislator/" target="_blank" rel="noopener noreferrer" style="width: 100%;">
+                Open Official Government Lookup Site
+              </a>
+            </div>
+          </div>
+
+          <div id="lookup-status" class="callout" role="status" aria-live="polite">
+            <p class="callout-title" id="lookup-status-title">Ready for your address or ZIP code</p>
+            <p style="margin: 0;" id="lookup-status-body">
+              Showing Nevada by default (starting state in our Nevada, California, Arizona, and Florida pilot). Enter any address above or pick any state, D.C., or Puerto Rico from the selector.
+            </p>
+          </div>
+
+          <div id="matched-legislators-wrap" hidden>
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem;">
+              <h3 id="matched-legislators-heading">Matched Legislators</h3>
+              <div id="district-badges" style="display: flex; flex-wrap: wrap; gap: 0.4rem;"></div>
+            </div>
+            <div class="legislator-grid" id="matched-legislators-grid"></div>
+          </div>
+        </div>
+
+        <!-- JURISDICTION PROFILE + MAPPED BILL + SCRIPT BUILDER -->
+        <div class="builder-grid">
+          <!-- LEFT COLUMN: Jurisdiction Facts & Mapped Draft Bill -->
+          <div style="display: flex; flex-direction: column; gap: 1rem;">
+            <article class="panel" aria-labelledby="jur-profile-title">
+              <div style="display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.5rem;">
+                <span class="tag tag-slate" id="jur-type-tag">State</span>
+                <span class="tag tag-positive" id="jur-pathway-tag">Legislature &amp; Ballot Initiative</span>
+              </div>
+              <h3 id="jur-profile-title">Nevada</h3>
+              <p style="margin: 0.35rem 0 0.75rem; font-size: 0.94rem; color: var(--on-surface-variant);" id="jur-legislature-name">
+                Nevada Legislature
+              </p>
+
+              <div class="callout callout-warm" style="margin-bottom: 0.9rem;">
+                <p class="callout-title">Verified Corporate Reservation Clause</p>
+                <p style="margin: 0; font-size: 0.94rem;" id="jur-reservation-clause"></p>
+              </div>
+
+              <p style="margin: 0 0 0.4rem; font-weight: 700; font-size: 0.94rem;">2027 Session Schedule &amp; Key Deadlines</p>
+              <p style="margin: 0 0 0.5rem; font-size: 0.92rem; color: var(--on-surface-variant);" id="jur-session-schedule"></p>
+              <ul class="deadlines-list" id="jur-deadlines-list"></ul>
+            </article>
+
+            <!-- MAPPED DRAFT BILL VIEWER -->
+            <details class="bill-details" id="mapped-bill-details" open>
+              <summary>
+                <span id="bill-summary-heading">Mapped Draft Bill Viewer</span>
+                <span class="tag tag-slate">Model Bill v6.6</span>
+              </summary>
+              <div style="padding: 1rem 1.15rem 1.2rem; display: flex; flex-direction: column; gap: 0.75rem;">
+                <h4 id="mapped-bill-title" style="font-size: 1.08rem;"></h4>
+                <p id="mapped-bill-summary" style="margin: 0; font-size: 0.94rem; color: var(--on-surface-variant);"></p>
+                <ol class="bill-sections-list" id="mapped-bill-sections"></ol>
+                <div class="cta-row">
+                  <button type="button" class="btn btn-secondary btn-sm" id="download-bill-btn">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    Download Mapped Draft Bill (.txt)
+                  </button>
+                </div>
+              </div>
+            </details>
+
+            <!-- OFFLINE-SAFE FULL ROSTER DIRECTORY -->
+            <details class="bill-details" id="roster-directory-details">
+              <summary>
+                <span id="roster-directory-heading">Browse Public Legislator Directory (Works Offline)</span>
+                <span class="tag tag-slate" id="roster-count-badge">Loading</span>
+              </summary>
+              <div style="padding: 1rem;">
+                <div class="roster-filter-row">
+                  <label class="visually-hidden" for="roster-filter-input">Filter legislators by name, district, or party</label>
+                  <input
+                    class="field-input"
+                    type="search"
+                    id="roster-filter-input"
+                    placeholder="Filter by name, district number, or party..."
+                    style="flex: 1; min-width: 0; width: 100%; max-width: 100%;"
+                  >
+                </div>
+                <div class="roster-scroll" id="roster-list"></div>
+              </div>
+            </details>
+          </div>
+
+          <!-- RIGHT COLUMN: 3-Perspective Personalized Script Builder -->
+          <article class="panel" aria-labelledby="script-builder-heading">
+            <p class="eyebrow">Step 2 · Personalize Your Outreach</p>
+            <h3 id="script-builder-heading">3-Perspective Email &amp; 30-Second Phone Script</h3>
+            <p style="margin: 0.35rem 0 1rem; font-size: 0.93rem; color: var(--on-surface-variant);">
+              Choose the voice that sounds most like you, fill in your name and city, and click a matched legislator (or type their name) to personalize every line.
+            </p>
+
+            <div style="display: flex; flex-direction: column; gap: 0.9rem;">
+              <div>
+                <p class="field-label" style="margin: 0 0 0.4rem;">1. Choose Framing Perspective</p>
+                <div class="toggle-group" role="group" aria-label="Message framing perspective">
+                  <button type="button" class="toggle-btn is-active" data-perspective="independent" aria-pressed="true">Independent</button>
+                  <button type="button" class="toggle-btn" data-perspective="conservative" aria-pressed="false">Conservative</button>
+                  <button type="button" class="toggle-btn" data-perspective="progressive" aria-pressed="false">Progressive</button>
+                </div>
+              </div>
+
+              <div>
+                <p class="field-label" style="margin: 0 0 0.4rem;">2. Choose Format</p>
+                <div class="toggle-group" role="group" aria-label="Message format">
+                  <button type="button" class="toggle-btn is-active" data-format="email" aria-pressed="true">Legislator Email</button>
+                  <button type="button" class="toggle-btn" data-format="phone" aria-pressed="false">30-Second Phone Script</button>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="field-group">
+                  <label class="field-label" for="script-user-name">Your Name</label>
+                  <input class="field-input" type="text" id="script-user-name" autocomplete="name" placeholder="Your full name">
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="script-user-city">Your City or District</label>
+                  <input class="field-input" type="text" id="script-user-city" autocomplete="address-level2" placeholder="Example: Henderson">
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="field-group">
+                  <label class="field-label" for="script-leg-name">Legislator Name</label>
+                  <input class="field-input" type="text" id="script-leg-name" placeholder="Example: Senator Danielle Gallant">
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="script-leg-email">Legislator Email (optional for mailto)</label>
+                  <input class="field-input" type="email" id="script-leg-email" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="legislator@state.gov">
+                </div>
+              </div>
+
+              <div id="script-subject-wrap">
+                <p class="field-label" style="margin: 0 0 0.3rem;">Email Subject Line</p>
+                <div class="subject-preview" id="script-subject-output"></div>
+              </div>
+
+              <div>
+                <p class="field-label" style="margin: 0 0 0.3rem;" id="script-body-label">Personalized Email Draft</p>
+                <div class="script-preview" id="script-body-output" tabindex="0" aria-live="polite"></div>
+              </div>
+
+              <div class="cta-row">
+                <button type="button" class="btn btn-primary" id="copy-script-btn">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  Copy Script Text
+                </button>
+                <a class="btn btn-secondary" id="mailto-script-link" href="mailto:">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                  Open Email Draft (mailto)
+                </a>
+                <a class="btn btn-outline" id="tel-script-link" href="tel:" hidden>
+                  Call Office
+                </a>
+              </div>
+              <p class="field-hint" id="copy-feedback" role="status" aria-live="polite" style="margin: 0; font-weight: 600; color: var(--positive);"></p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SECTION 02: FREE STATE WORKBOOK + EMAIL LIST & FOUNDING BETA SIGNUP -->
+      <section class="section-block" id="section-beta" aria-labelledby="beta-heading">
+        <div>
+          <p class="eyebrow">Section 02 · Free State Workbook &amp; Email List / Beta Signup</p>
+          <h2 id="beta-heading">Free Nevada Workbook (PDF) &amp; Email List / Beta Tester Signup</h2>
+          <p class="section-intro">
+            Download the complete, updated Free Nevada Civic-Action Workbook right now with one click, and join AI Grandma Nona's email list for Version 2 book updates and upcoming editions for California, Arizona, Florida, and nationwide readers.
+          </p>
+        </div>
+
+        <div class="beta-grid">
+          <!-- FREE NEVADA WORKBOOK CARD -->
+          <article class="workbook-feature-box" aria-labelledby="nv-wb-heading">
+            <span class="top-banner-pill" style="align-self: flex-start;">1-Click Free PDF · Evergreen v2 Companion</span>
+            <h3 id="nv-wb-heading">Free Nevada Civic-Action Workbook (Evergreen v2)</h3>
+            <p style="margin: 0; font-size: 0.96rem;" id="beta-wb-summary">
+              Grounded in Nevada Workbook v13 and Draft Bill v6.6 (mapped across 12 NRS entity chapters including Chapter 84 corporations sole) for the 2027 84th Regular Session, written for Democrat, Republican, and independent citizens.
+            </p>
+            <ul>
+              <li><strong>2027 84th Session Action Dates:</strong> Mon, Feb 1 convening, Mon, Feb 8 Day-8 extra BDR deadline (NRS 218D.150), and Mon, Feb 15 committee request cutoff.</li>
+              <li><strong>NELIS 8-Step Testimony Guide &amp; 2-Minute Script:</strong> Includes the mandatory NRS 218E.085 truthfulness reminder.</li>
+              <li><strong>3-Perspective Legislator Scripts &amp; Bill v6.6 Summary:</strong> Ready to copy, customize, and share with any Nevada legislator or community club.</li>
+              <li><strong>Next Pilot Editions:</strong> California, Arizona, and Florida workbooks ready to pair with the 52-jurisdiction Version 2 release.</li>
+            </ul>
+            <div class="cta-row" style="margin-top: 0.35rem;">
+              <a class="btn btn-gold" href="downloads/DMO_Nevada_Workbook_Evergreen_v2.pdf" download="DMO_Nevada_Workbook_Evergreen_v2.pdf" id="beta-nv-workbook-download">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Download Free Nevada Workbook (PDF)
+              </a>
+              <a class="btn btn-outline" href="https://www.amazon.com/dp/B0HV36S81N" target="_blank" rel="noopener noreferrer" style="background: #ffffff;">
+                Kindle Edition 1 (v2 Coming)
+              </a>
+            </div>
+          </article>
+
+          <!-- EMAIL LIST & FOUNDING BETA TESTER SIGNUP FORM -->
+          <article class="panel" aria-labelledby="signup-form-heading">
+            <h3 id="signup-form-heading" style="margin-bottom: 0.4rem;">Join Our Email List &amp; Founding Beta Testers</h3>
+            <p style="margin: 0 0 1rem; font-size: 0.93rem; color: var(--on-surface-variant);">
+              Get Version 2 book alerts, free state workbooks, and help AI Grandma Nona make this 52-jurisdiction tool effortless for any club or citizen.
+            </p>
+
+            <form id="beta-signup-form" aria-labelledby="signup-form-heading" novalidate>
+              <div style="display: flex; flex-direction: column; gap: 0.9rem;">
+                <div class="field-group">
+                  <label class="field-label" for="beta-name">Full Name <span aria-hidden="true">*</span></label>
+                  <span class="field-hint" id="beta-name-hint">Enter your full name for our Beta &amp; email list record.</span>
+                  <input class="field-input" type="text" id="beta-name" name="name" autocomplete="name" required aria-invalid="false" aria-describedby="beta-name-hint" data-error="beta-name-error" placeholder="Your full name">
+                  <div class="field-error" id="beta-name-error">Please enter your full name.</div>
+                </div>
+
+                <div class="field-group">
+                  <label class="field-label" for="beta-email">Email Address <span aria-hidden="true">*</span></label>
+                  <span class="field-hint" id="beta-email-hint">Format: you@example.com</span>
+                  <input class="field-input" type="email" id="beta-email" name="email" autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" required aria-invalid="false" aria-describedby="beta-email-hint" data-error="beta-email-error" placeholder="you@example.com">
+                  <div class="field-error" id="beta-email-error">Enter an email address in the format you@example.com.</div>
+                </div>
+
+                <div class="field-group">
+                  <label class="field-label" for="beta-state-zip">State and ZIP Code <span aria-hidden="true">*</span></label>
+                  <span class="field-hint" id="beta-state-zip-hint">Example: NV 89052, CA 95814, AZ 85007, or FL 32399.</span>
+                  <input class="field-input" type="text" id="beta-state-zip" name="state_zip" autocomplete="postal-code" required aria-invalid="false" aria-describedby="beta-state-zip-hint" data-error="beta-state-zip-error" placeholder="Example: NV 89052">
+                  <div class="field-error" id="beta-state-zip-error">Please enter your state and ZIP code.</div>
+                </div>
+
+                <div class="field-group">
+                  <label class="field-label" for="beta-source">Group, Club, or Referral Source (optional)</label>
+                  <span class="field-hint" id="beta-source-hint">Optional: tell us which club, event, or newsletter sent you.</span>
+                  <input class="field-input" type="text" id="beta-source" name="source_group" autocomplete="organization" aria-describedby="beta-source-hint" placeholder="Example: Multimedia Club, Community Club, Neighborhood Group, Email Reader">
+                </div>
+
+                <fieldset style="border: 1px solid var(--outline-variant); border-radius: var(--rounded); padding: 0.75rem 0.9rem; margin: 0;">
+                  <legend style="font-weight: 700; font-size: 0.9rem; padding: 0 0.35rem;">Choose Your Updates &amp; Invitations</legend>
+                  <label class="checkbox-row">
+                    <input type="checkbox" id="beta-book-v2-opt-in" name="book_v2_updates" checked>
+                    <span><strong>Yes, send me Getting Dark Money Out Version 2 book updates</strong> and new state workbooks.</span>
+                  </label>
+                  <label class="checkbox-row">
+                    <input type="checkbox" id="beta-opt-in" name="beta_tester" checked>
+                    <span><strong>Yes, count me as a Founding Beta Tester</strong> for the 52-jurisdiction Dark Money Out web app.</span>
+                  </label>
+                  <label class="checkbox-row">
+                    <input type="checkbox" id="beta-grassroots-skool" name="grassroots_skool">
+                    <span><strong>Optional:</strong> Send me an invite when the Dark Money Out grassroots Skool group opens.</span>
+                  </label>
+                  <label class="checkbox-row">
+                    <input type="checkbox" id="beta-grassroots-whatsapp" name="grassroots_whatsapp">
+                    <span><strong>Optional:</strong> Send me an invite when the grassroots WhatsApp action group opens.</span>
+                  </label>
+                </fieldset>
+
+                <button type="submit" class="btn btn-primary" id="beta-submit-btn">Join Email List &amp; Save Signup</button>
+
+                <div id="beta-signup-status" class="signup-status callout-positive" role="status" aria-live="polite"></div>
+
+                <p class="field-hint" style="margin: 0;">
+                  <strong>Beta Preview Privacy Notice:</strong> Saved only in this browser during Beta testing; nothing is transmitted online until AI Grandma Nona approves live email-list integration.
+                </p>
+
+                <div style="border-top: 1px solid var(--outline-variant); padding-top: 0.85rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem;">
+                  <span style="font-size: 0.88rem; font-weight: 600; color: var(--on-surface-variant);" id="beta-count-label">
+                    Saved in this browser: 0 signups
+                  </span>
+                  <div class="cta-row">
+                    <button type="button" class="btn btn-outline btn-sm" id="export-signups-json-btn">Export Signups JSON</button>
+                    <button type="button" class="btn btn-outline btn-sm" id="export-signups-csv-btn">Export Mailchimp-Ready CSV</button>
+                  </div>
+                </div>
+              </div>
+            </form>
+          </article>
+        </div>
+      </section>
+
+      <!-- SECTION 03: CORE MECHANISM & 6-ENTITY SCOPE INSPECTOR -->
+      <section class="section-block" id="section-mechanism" aria-labelledby="mech-heading">
+        <div>
+          <p class="eyebrow">Section 03 · How the Legal Architecture Works</p>
+          <h2 id="mech-heading">Charter Powers vs. Speech Limits (and Exactly Who Is Covered)</h2>
+          <p class="section-intro">
+            For 16 years, speech-restriction laws collided with federal campaign finance precedent. The Hawaii Act 11 model starts one step earlier: states write the corporate charter in the first place.
+          </p>
+        </div>
+
+        <div class="panel">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; margin-bottom: 1rem;">
+            <h3>Compare the Two Legal Approaches</h3>
+            <div class="toggle-group" role="group" aria-label="Legal approach selector">
+              <button type="button" class="toggle-btn is-active" id="mech-btn-charter" data-mechanism="charter" aria-pressed="true">Charter-Powers Model (Hawaii Act 11)</button>
+              <button type="button" class="toggle-btn" id="mech-btn-speech" data-mechanism="speech" aria-pressed="false">Traditional Speech-Cap Approach</button>
+            </div>
+          </div>
+
+          <div class="data-wrap">
+            <table class="comparison-grid">
+              <thead>
+                <tr>
+                  <th scope="col" style="width: 32%;">Dimension</th>
+                  <th scope="col">How It Works</th>
+                </tr>
+              </thead>
+              <tbody id="mechanism-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3 style="margin-bottom: 0.35rem;">6-Entity Scope Inspector (Click Any Group to Inspect)</h3>
+          <p style="margin: 0 0 1rem; font-size: 0.94rem; color: var(--on-surface-variant);">
+            See clearly what a charter-powers bill covers, what remains completely untouched, and which out-of-state rule is still legally untested.
+          </p>
+          <div class="coverage-grid" id="coverage-grid"></div>
+          <div class="callout" style="margin-top: 1rem;" aria-live="polite">
+            <p class="eyebrow" id="coverage-detail-tag" style="margin-bottom: 0.25rem;"></p>
+            <h4 id="coverage-detail-title" style="margin-bottom: 0.35rem;"></h4>
+            <p id="coverage-detail-body" style="margin: 0; font-size: 0.95rem;"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 04: DATA & EVIDENCE (CHART.JS) -->
+      <section class="section-block" id="section-evidence" aria-labelledby="evidence-heading">
+        <div>
+          <p class="eyebrow">Section 04 · Public Record Data &amp; Cross-Party Support</p>
+          <h2 id="evidence-heading">Why Voters Across Party Lines Are Demanding Action</h2>
+          <p class="section-intro">
+            Outside election spending jumped nearly 30-fold between 2008 and 2024, while public polling and 2026 votes in Hawaii and Montana show broad cross-party support for state charter reform.
+          </p>
+        </div>
+
+        <div class="split-two">
+          <figure class="figure-card" style="margin: 0;">
+            <div class="figure-label">Figure 01 · Federal Outside Spending Surge (USD Billions)</div>
+            <h3>From ~$555M (2008) to $4.46B (2024)</h3>
+            <div class="chart-box">
+              <canvas id="spending-chart" aria-label="Bar chart showing outside election spending rising from 0.144 billion dollars in 2008 to 1.9 billion dollars in estimated 2024 dark money and 4.2 billion dollars in total 2024 outside spending"></canvas>
+            </div>
+            <figcaption style="font-size: 0.86rem; color: var(--on-surface-variant);">
+              Source: OpenSecrets public campaign finance records as cited in Getting Dark Money Out.
+            </figcaption>
+          </figure>
+
+          <figure class="figure-card" style="margin: 0;">
+            <div class="figure-label">Figure 02 · Cross-Party Voter Polling &amp; 2026 Official Votes (%)</div>
+            <h3>Broad Support Across Independents, Democrats &amp; Republicans</h3>
+            <div class="chart-box">
+              <canvas id="support-chart" aria-label="Horizontal bar chart comparing YouGov polling support before and after hearing both sides, Montana I-194 at 65.6 percent yes, and the Hawaii House vote of 50 to 1 at 98.0 percent"></canvas>
+            </div>
+            <figcaption style="font-size: 0.86rem; color: var(--on-surface-variant);">
+              Hawaii House passed Act 11 by 50 to 1 (41 of 41 Democrats, 9 of 10 Republicans) and Hawaii Senate voted 24 to 0 (1 excused). Montana I-194 was certified Nov 30, 2026 at ~65.6% Yes.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- SECTION 05: HONEST FEDERAL COURT STATUS -->
+      <section class="section-block" id="section-courts" aria-labelledby="courts-heading">
+        <div>
+          <p class="eyebrow">Section 05 · Transparent Legal Status (Checked December 2026)</p>
+          <h2 id="courts-heading">Active Federal Lawsuits: No Spin, No Over-Promising</h2>
+          <p class="section-intro">
+            Citizens and lawmakers deserve straight facts. Both Hawaii Act 11 and Montana I-194 face active federal challenges. No court has issued a final ruling on the merits as of December 2026 public docket checks (public dockets can lag; verify live updates on CourtListener).
+          </p>
+        </div>
+
+        <div class="data-wrap">
+          <table class="docket-grid">
+            <thead>
+              <tr>
+                <th scope="col">Case Name &amp; Docket</th>
+                <th scope="col">Court &amp; Target Law</th>
+                <th scope="col">Filing Date</th>
+                <th scope="col">Status Checked Dec 2026</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="Case"><strong>Grassroot Institute of Hawaii v. Lopez</strong><br>No. 1:26-cv-00279</td>
+                <td data-label="Court">U.S. District Court, District of Hawaii (Hawaii Act 11)</td>
+                <td data-label="Filed">June 5, 2026</td>
+                <td data-label="Status">Pending; motions under advisement with no final merits ruling yet.</td>
+              </tr>
+              <tr>
+                <td data-label="Case"><strong>Chamber of Commerce of the U.S. v. Lopez</strong><br>No. 1:26-cv-00497</td>
+                <td data-label="Court">U.S. District Court, District of Hawaii (Hawaii Act 11)</td>
+                <td data-label="Filed">September 24, 2026</td>
+                <td data-label="Status">Pending; motions under advisement with no final merits ruling yet.</td>
+              </tr>
+              <tr>
+                <td data-label="Case"><strong>Frontier Institute v. Knudsen</strong> (No. 6:26-cv-00073) &amp; <strong>Chamber of Commerce of the U.S. v. Knudsen</strong> (No. 6:26-cv-00075)</td>
+                <td data-label="Court">U.S. District Court, District of Montana (Montana I-194, certified Nov 30, 2026)</td>
+                <td data-label="Filed">Nov 3 &amp; Nov 12, 2026 (combined Nov 13)</td>
+                <td data-label="Status">Pending federal challenge; no final merits ruling yet.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout callout-warm">
+          <p class="callout-title">Key Legal Caution: Section 14(4) Out-of-State Parity Trigger</p>
+          <p style="margin: 0; font-size: 0.95rem;">
+            Draft Bill v6.6 includes an out-of-state parity rule (Section 14) so foreign corporations do not gain an unfair edge over home-state businesses. Section 14(4) adds a whole-act trigger: if a final court ruling strikes down the out-of-state rule, the entire law becomes void. That trigger is legally untested, and every state's legislative counsel should review it carefully.
+          </p>
+        </div>
+      </section>
+
+      <!-- SECTION 06: BOOK CONTENTS TOUR & 5-STEP ACTION CHECKLIST -->
+      <section class="section-block" id="section-roadmap" aria-labelledby="roadmap-heading">
+        <div>
+          <p class="eyebrow">Section 06 · Inside the Book &amp; Your 5-Step Plan</p>
+          <h2 id="roadmap-heading">Book Contents Tour and Personal Action Checklist</h2>
+          <p class="section-intro">
+            Inspect each section of Getting Dark Money Out and track your own five steps. Progress saves automatically in this browser with zero sign-in required.
+          </p>
+        </div>
+
+        <div class="split-two">
+          <div style="display: flex; flex-direction: column; gap: 0.7rem;">
+            <h3>Book Contents Tour (Click Any Part)</h3>
+            <div id="chapters-container" style="display: flex; flex-direction: column; gap: 0.65rem;"></div>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 0.7rem;">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem;">
+              <h3>Your 5-Step Action Checklist</h3>
+              <span class="tag tag-slate" id="checklist-progress-badge">0 of 5 Done</span>
+            </div>
+            <div id="checklist-container" style="display: flex; flex-direction: column; gap: 0.6rem;"></div>
+            <div class="cta-row" style="margin-top: 0.35rem;">
+              <button type="button" class="btn btn-secondary btn-sm" id="export-checklist-btn">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Download My Action Plan (.txt)
+              </button>
+              <button type="button" class="btn btn-outline btn-sm" id="reset-checklist-btn">Reset Checklist</button>
+            </div>
+            <p class="field-hint" style="margin: 0;">Progress saves automatically in this browser.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="callout" style="margin-bottom: 0.25rem;">
+        <p class="callout-title">Questions? Call (702) 712-4070 (AI Information Line)</p>
+        <p style="margin: 0; font-size: 0.92rem;">
+          This line is answered by an AI assistant, not Nona Tobin. Calls are recorded and transcribed, and any name or contact details you share may be passed to Nona Tobin. Please do not share anything private.
+        </p>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 0.4rem;">
+        <button type="button" class="btn btn-gold btn-sm fixer-trigger-btn" id="footer-fixer-btn" data-open-fixer>
+          Speak a Bug or Idea (AI Fixer)
+        </button>
+      </div>
+      <p style="margin: 0;">
+        <strong>Not legal advice.</strong> Getting Dark Money Out is a civic education project published by <strong>AI Grandma Nona LLC</strong>. Researched and written largely with AI tools, including Claude and Gemini, from questions asked by Nona Tobin, who is not a lawyer.
+      </p>
+      <p style="margin: 0;">
+        Live Kindle Ebook: <a href="https://www.amazon.com/dp/B0HV36S81N" target="_blank" rel="noopener noreferrer">amazon.com/dp/B0HV36S81N</a> (Edition 1 live; Version 2 coming) · Live Citizen Action Hub: <a href="https://nonatobin.github.io/getting-dark-money-out/" target="_blank" rel="noopener noreferrer">Getting Dark Money Out (52-Jurisdiction App)</a>
+      </p>
+    </footer>
+  </div>
+
+  <dialog id="fixer-dialog" class="fixer-dialog" aria-labelledby="fixer-title">
+    <div class="fixer-head">
+      <div>
+        <span class="badge" style="background: var(--primary-container); color: var(--on-primary-container); padding: 0.25rem 0.6rem; font-weight: 700; border-radius: 4px;">BETA AI FIXER AGENT</span>
+        <h2 id="fixer-title" style="margin: 0.35rem 0 0;">Speak a Bug, Feature Idea, or Display Change</h2>
+      </div>
+      <button type="button" class="btn btn-outline btn-sm" id="fixer-close-btn">Close</button>
+    </div>
+
+    <p style="margin-top: 0;">
+      <strong>How this works:</strong> Display and draft changes (bigger text, high contrast, switching states, reading drafts aloud) apply <strong>immediately on your screen</strong>. Bug reports and new feature ideas get cleaned of private details and saved to our Gemini automated fix queue without risking the live site.
+    </p>
+
+    <div class="fixer-btn-row">
+      <button type="button" class="btn btn-primary" id="fixer-mic-btn">Start Voice Request</button>
+      <button type="button" class="btn btn-outline" id="fixer-undo-btn" hidden>Undo Last Live Fix</button>
+    </div>
+
+    <p id="fixer-status" class="fixer-status" role="status" aria-live="polite">
+      Tap Start Voice Request or type below, then choose Send to AI Fixer.
+    </p>
+
+    <div class="field-group" style="margin-top: 0.5rem;">
+      <label class="field-label" for="fixer-input">Spoken transcript or typed request</label>
+      <textarea id="fixer-input" class="fixer-textarea" placeholder="Example: Make the text bigger, Switch to California, Read my draft aloud, or The lookup link for Clark County needs a bigger label"></textarea>
+    </div>
+
+    <div class="fixer-btn-row">
+      <button type="button" class="btn btn-primary" id="fixer-submit-btn">Send to AI Fixer</button>
+      <button type="button" class="chip-btn" data-fixer-preset="Make the text bigger">Make the text bigger</button>
+      <button type="button" class="chip-btn" data-fixer-preset="Turn on high contrast">Turn on high contrast</button>
+      <button type="button" class="chip-btn" data-fixer-preset="Read my draft aloud">Read my draft aloud</button>
+      <button type="button" class="chip-btn" data-fixer-preset="Report a broken link in my state lookup">Report a broken link</button>
+    </div>
+
+    <div id="fixer-result" class="fixer-result" role="status" aria-live="polite" hidden></div>
+
+    <div style="margin-top: 1.15rem; border-top: 1.5px solid var(--outline-variant); padding-top: 0.9rem;">
+      <div class="fixer-ticket-head">
+        <h3 style="margin: 0;">Gemini Code-Fix &amp; Feature Queue</h3>
+        <span id="fixer-ticket-count" class="tag tag-slate">0 queued items</span>
+      </div>
+      <div class="fixer-btn-row">
+        <button type="button" class="btn btn-secondary btn-sm" id="fixer-copy-btn">Copy Latest Ticket for Gemini</button>
+        <button type="button" class="btn btn-outline btn-sm" id="fixer-export-btn">Export Fixer Queue (.json)</button>
+      </div>
+      <div id="fixer-ticket-list" class="fixer-ticket-list"></div>
+    </div>
+  </dialog>
+</body>
+</html>

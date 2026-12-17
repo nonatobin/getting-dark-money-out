@@ -1,0 +1,154 @@
+{
+  "code": "DC",
+  "name": "District of Columbia",
+  "legislature_name": "Council of the District of Columbia",
+  "official_lookup_url": "https://dccouncil.gov/councilmembers/",
+  "source": "openstates_cc0",
+  "retrieved_date": "2026-12-13",
+  "member_count": 13,
+  "members": [
+    {
+      "name": "Brianne Nadeau",
+      "title": "Councilmember",
+      "chamber": "legislature",
+      "district": "Ward 1",
+      "party": "Democratic",
+      "email": "bnadeau@dccouncil.gov",
+      "phone": "202-724-8181",
+      "url": "https://dccouncil.gov/council/brianne-nadeau/",
+      "vacant": false
+    },
+    {
+      "name": "Brooke Pinto",
+      "title": "Councilmember",
+      "chamber": "legislature",
+      "district": "Ward 2",
+      "party": "Democratic",
+      "email": "bpinto@dccouncil.gov",
+      "phone": "202-724-8058",
+      "url": "https://dccouncil.gov/council/ward-2-councilmember-brooke-pinto/",
+      "vacant": false
+    },
+    {
+      "name": "Matt Frumin",
+      "title": "Councilmember",
+      "chamber": "legislature",
+      "district": "Ward 3",
+      "party": "Democratic",
+      "email": "mfrumin@dccouncil.gov",
+      "phone": "202-724-8062",
+      "url": "https://dccouncil.gov/council/ward-3-councilmember-matthew-frumin/",
+      "vacant": false
+    },
+    {
+      "name": "Janeese Lewis George",
+      "title": "Councilmember",
+      "chamber": "legislature",
+      "district": "Ward 4",
+      "party": "Democratic",
+      "email": "jlewisgeorge@dccouncil.gov",
+      "phone": "202-724-8052",
+      "url": "https://dccouncil.gov/council/ward-4-councilmember-janeese-lewis-george/",
+      "vacant": false
+    },
+    {
+      "name": "Zachary Parker",
+      "title": "Councilmember",
+      "chamber": "legislature",
+      "district": "Ward 5",
+      "party": "Democratic",
+      "email": "zparker@dccouncil.gov",
+      "phone": "202-724-8028",
+      "url": "https://dccouncil.gov/council/ward-5-councilmember-zachary-parker/",
+      "vacant": false
+    },
+    {
+      "name": "Charles Allen",
+      "title": "Councilmember",
+      "chamber": "legislature",
+      "district": "Ward 6",
+      "party": "Democratic",
+      "email": "callen@dccouncil.gov",
+      "phone": "202-724-8072",
+      "url": "https://dccouncil.gov/council/councilmember-allen/",
+      "vacant": false
+    },
+    {
+      "name": "Wendell Felder",
+      "title": "Councilmember",
+      "chamber": "legislature",
+      "district": "Ward 7",
+      "party": "Democratic",
+      "email": "wfelder@dccouncil.gov",
+      "phone": "",
+      "url": "https://dccouncil.gov/council/ward-7-councilmember-wendell-felder/",
+      "vacant": false
+    },
+    {
+      "name": "Trayon White",
+      "title": "Councilmember",
+      "chamber": "legislature",
+      "district": "Ward 8",
+      "party": "Democratic",
+      "email": "twhite@dccouncil.gov",
+      "phone": "202-724-8045",
+      "url": "https://dccouncil.gov/council/councilmember-trayon-white-sr/",
+      "vacant": false
+    },
+    {
+      "name": "Anita Bonds",
+      "title": "Councilmember",
+      "chamber": "legislature",
+      "district": "At-Large",
+      "party": "Democratic",
+      "email": "abonds@dccouncil.gov",
+      "phone": "202-724-8064",
+      "url": "https://dccouncil.gov/council/anita-bonds/",
+      "vacant": false
+    },
+    {
+      "name": "Christina Henderson",
+      "title": "Councilmember",
+      "chamber": "legislature",
+      "district": "At-Large",
+      "party": "Independent",
+      "email": "chenderson@dccouncil.gov",
+      "phone": "202-724-8105",
+      "url": "https://dccouncil.gov/council/at-large-councilmember-christina-henderson/",
+      "vacant": false
+    },
+    {
+      "name": "Elissa Silverman",
+      "title": "Councilmember",
+      "chamber": "legislature",
+      "district": "At-Large",
+      "party": "Independent",
+      "email": "esilverman@dccouncil.gov",
+      "phone": "202-724-7772",
+      "url": "https://dccouncil.gov/council/elissa-silverman/",
+      "vacant": false
+    },
+    {
+      "name": "Robert White",
+      "title": "Councilmember",
+      "chamber": "legislature",
+      "district": "At-Large",
+      "party": "Democratic",
+      "email": "rwhite@dccouncil.gov",
+      "phone": "202-724-8174",
+      "url": "https://dccouncil.gov/council/councilmember-robert-c-white-jr/",
+      "vacant": false
+    },
+    {
+      "name": "Phil Mendelson",
+      "title": "Councilmember",
+      "chamber": "legislature",
+      "district": "Chairman",
+      "party": "Democratic",
+      "email": "pmendelson@dccouncil.gov",
+      "phone": "202-724-8032",
+      "url": "https://dccouncil.gov/council/phil-mendelson/",
+      "vacant": false
+    }
+  ]
+}
