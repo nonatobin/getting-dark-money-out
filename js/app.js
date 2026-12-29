@@ -121,8 +121,8 @@
       detail: "Shows how to identify your state's pathway (22 active initiative states plus legislature, 28 legislature-only states, D.C. Council, and Puerto Rico Legislative Assembly), recruit cross-party sponsors, and deliver concise 2-minute testimony."
     },
     {
-      part: "Edition 1 Nevada Workbook & Version 2 52-Jurisdiction Expansion",
-      detail: "Edition 1 (live now on Amazon Kindle) includes the Nevada worked example. The expanded Version 2 Edition pairs 52 dedicated jurisdiction workbooks (starting with Nevada, then California, Arizona, and Florida) with this LIVE BETA web app."
+      part: "Second Edition & State Workbooks",
+      detail: "The Second Edition (on Amazon now: Kindle $4.99, paperback $9.99) includes the Nevada worked example and an action directory for 52 jurisdictions. State workbooks (starting with Nevada, then California, Arizona, and Florida) pair with this LIVE BETA web app."
     }
   ];
 
@@ -1533,7 +1533,7 @@
     });
     lines.push("");
     lines.push("Not legal advice. Source: Getting Dark Money Out, by Nona Tobin (AI Grandma Nona LLC).");
-    lines.push("Kindle Ebook: https://www.amazon.com/dp/B0HV36S81N (Edition 1 live; Version 2 coming)");
+    lines.push("Buy the Second Edition: Kindle https://www.amazon.com/dp/B0HTK9T9HQ ($4.99) or paperback https://www.amazon.com/dp/B0HWQ5K5SG ($9.99)");
     triggerBlobDownload("DMO_My_Action_Plan.txt", lines.join("\n"), "text/plain;charset=utf-8");
   }
 
