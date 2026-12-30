@@ -206,7 +206,7 @@
     }
 
     // 5. Switch jurisdiction
-    if (/\b(switch to|change to|show me|go to|open)\b/.test(low)) {
+    if (/\b(switch to|change to|show me|go to|open)\b/.test(low) && !/\btracker\b/.test(low)) {
       var jurMatch = matchJurisdictionFromSpeech(low);
       if (jurMatch) {
         var select = document.getElementById("jurisdiction-select");
@@ -225,7 +225,7 @@
       { re: /\b(jump|go to|scroll).*(lookup|address|legislator)/, id: "section-action", label: "Address Lookup & Scripts" },
       { re: /\b(jump|go to|scroll).*(workbook|beta|sign up|signup|email list)/, id: "section-beta", label: "Free Nevada Workbook & Beta Signup" },
       { re: /\b(jump|go to|scroll).*(charter|law works|mechanism)/, id: "section-mechanism", label: "Charter Law vs. Speech Caps" },
-      { re: /\b(jump|go to|scroll).*(court|lawsuit)/, id: "section-courts", label: "Federal Court Status" },
+      { re: /\b(jump|go to|scroll).*(court|lawsuit|tracker)/, id: "section-courts", label: "Montana and Hawaii Tracker" },
       { re: /\b(jump|go to|scroll).*(checklist|book tour|roadmap)/, id: "section-roadmap", label: "Book Tour & 5-Step Checklist" }
     ];
     for (var i = 0; i < jumpMap.length; i++) {

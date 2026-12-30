@@ -11,6 +11,7 @@
   <script src="js/zip-prefixes.js" defer></script>
   <script src="js/civic-lookup.js" defer></script>
   <script src="js/app.js" defer></script>
+  <script src="js/tracker.js" defer></script>
   <script src="js/fixer-agent.js" defer></script>
 </head>
 <body>
@@ -39,7 +40,7 @@
         <a class="jump-link" href="#section-beta">2. Free NV Workbook &amp; Email List</a>
         <a class="jump-link" href="#section-mechanism">3. How Charter Law Works</a>
         <a class="jump-link" href="#section-evidence">4. Spending &amp; Voter Data</a>
-        <a class="jump-link" href="#section-courts">5. Federal Court Status</a>
+        <a class="jump-link" href="#section-courts">5. Montana &amp; Hawaii Tracker</a>
         <a class="jump-link" href="#section-roadmap">6. Book Tour &amp; Checklist</a>
       </nav>
     </header>
@@ -108,12 +109,12 @@
           <article class="kpi-card">
             <div class="kpi-label">Hawaii Act 11 (2026)</div>
             <div class="kpi-value">50 to 1</div>
-            <p class="kpi-note">House vote (41 of 41 Democrats, 9 of 10 Republicans) and 24 to 0 in Senate (1 excused). Effective July 1, 2027.</p>
+            <p class="kpi-note">House vote (41 of 41 Democrats, 9 of 10 Republicans) and 24 to 0 in Senate (1 excused). Set to start July 1, 2027. Being challenged in court: <a href="#section-courts">see where it stands</a>.</p>
           </article>
           <article class="kpi-card">
             <div class="kpi-label">Montana I-194 (2026)</div>
             <div class="kpi-value">65.6% Yes</div>
-            <p class="kpi-note">Certified November 30, 2026 by Montana voters. Both Hawaii and Montana laws face pending federal lawsuits.</p>
+            <p class="kpi-note">Passed by Montana voters and certified November 30, 2026. Being challenged in court: <a href="#section-courts">see where it stands</a>.</p>
           </article>
           <article class="kpi-card kpi-card-highlight">
             <div class="kpi-label">Nevada 2027 Action Dates</div>
@@ -541,44 +542,26 @@
       <!-- SECTION 05: HONEST FEDERAL COURT STATUS -->
       <section class="section-block" id="section-courts" aria-labelledby="courts-heading">
         <div>
-          <p class="eyebrow">Section 05 · Transparent Legal Status (Checked December 2026)</p>
-          <h2 id="courts-heading">Active Federal Lawsuits: No Spin, No Over-Promising</h2>
+          <p class="eyebrow">Section 05 · Montana and Hawaii Tracker</p>
+          <h2 id="courts-heading">Where the Montana and Hawaii Laws Stand</h2>
           <p class="section-intro">
-            Citizens and lawmakers deserve straight facts. Both Hawaii Act 11 and Montana I-194 face active federal challenges. No court has issued a final ruling on the merits as of December 2026 public docket checks (public dockets can lag; verify live updates on CourtListener).
+            Both laws are being challenged in federal court, and no court has made a final decision on either one. This page follows the court cases and what each legislature does next.
           </p>
         </div>
 
-        <div class="data-wrap">
-          <table class="docket-grid">
-            <thead>
-              <tr>
-                <th scope="col">Case Name &amp; Docket</th>
-                <th scope="col">Court &amp; Target Law</th>
-                <th scope="col">Filing Date</th>
-                <th scope="col">Status Checked Dec 2026</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td data-label="Case"><strong>Grassroot Institute of Hawaii v. Lopez</strong><br>No. 1:26-cv-00279</td>
-                <td data-label="Court">U.S. District Court, District of Hawaii (Hawaii Act 11)</td>
-                <td data-label="Filed">June 5, 2026</td>
-                <td data-label="Status">Pending; motions under advisement with no final merits ruling yet.</td>
-              </tr>
-              <tr>
-                <td data-label="Case"><strong>Chamber of Commerce of the U.S. v. Lopez</strong><br>No. 1:26-cv-00497</td>
-                <td data-label="Court">U.S. District Court, District of Hawaii (Hawaii Act 11)</td>
-                <td data-label="Filed">September 24, 2026</td>
-                <td data-label="Status">Pending; motions under advisement with no final merits ruling yet.</td>
-              </tr>
-              <tr>
-                <td data-label="Case"><strong>Frontier Institute v. Knudsen</strong> (No. 6:26-cv-00073) &amp; <strong>Chamber of Commerce of the U.S. v. Knudsen</strong> (No. 6:26-cv-00075)</td>
-                <td data-label="Court">U.S. District Court, District of Montana (Montana I-194, certified Nov 30, 2026)</td>
-                <td data-label="Filed">Nov 3 &amp; Nov 12, 2026 (combined Nov 13)</td>
-                <td data-label="Status">Pending federal challenge; no final merits ruling yet.</td>
-              </tr>
-            </tbody>
-          </table>
+        <div id="tracker-checked" aria-live="polite">
+        </div>
+        <noscript><p>This tracker needs JavaScript. You can look up the cases on CourtListener.com.</p></noscript>
+
+        <div class="tracker-grid" id="tracker-states"></div>
+
+        <div class="panel" id="tracker-timeline" hidden>
+          <h3>Dates to watch</h3>
+          <ul class="tracker-events" id="tracker-upcoming"></ul>
+          <details class="tracker-sources">
+            <summary>What has happened so far</summary>
+            <ul class="tracker-events" id="tracker-past"></ul>
+          </details>
         </div>
 
         <div class="callout callout-warm">

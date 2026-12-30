@@ -1,0 +1,111 @@
+{
+  "last_checked": "2026-12-30",
+  "court_note": "Note on court status (checked Dec 30, 2026): No final ruling on either law. On Dec 17, 2026 a federal judge barred Hawaii from enforcing Act 11 against one nonprofit while its case continues. Montana officials agreed not to enforce I-194 until March 1, 2027 or a ruling, whichever comes first.",
+  "states": [
+    {
+      "code": "HI",
+      "name": "Hawaii",
+      "law": "Act 11 (Senate Bill 2471)",
+      "status_label": "Partly blocked",
+      "status_tone": "caution",
+      "summary": "On December 17, 2026, a federal judge said the state may not enforce Act 11 against one nonprofit, the Grassroot Institute of Hawaii, while its lawsuit goes on. The judge found that the group is likely to win its free-speech claim. This is an early ruling, not the final one. For everyone else, the law is still set to start on July 1, 2027.",
+      "waiting_for": "The judge will decide whether to protect other Hawaii nonprofits too. Written arguments are due January 15 and February 1, 2027.",
+      "cases": [
+        {
+          "name": "Grassroot Institute of Hawaii v. Lopez",
+          "number": "1:26-cv-00279",
+          "court": "U.S. District Court, Hawaii",
+          "filed": "2026-06-05",
+          "status": "The judge granted a partial early order (a preliminary injunction) on December 17, 2026. It covers only the Grassroot Institute. The case continues.",
+          "docket_url": "https://www.courtlistener.com/docket/73450276/grassroot-institute-of-hawaii-v-lopez/"
+        },
+        {
+          "name": "Chamber of Commerce of the U.S. v. Lopez",
+          "number": "1:26-cv-00497",
+          "court": "U.S. District Court, Hawaii",
+          "filed": "2026-09-24",
+          "status": "Waiting for a ruling. The same judge canceled the November 19 hearing and will decide in writing.",
+          "docket_url": "https://www.courtlistener.com/docket/74847834/chamber-of-commerce-of-the-united-states-of-america-v-lopez/"
+        }
+      ],
+      "bill": {
+        "title": "In the Hawaii Legislature",
+        "text": "Senate Bill 2471 passed the House 50 to 1 and the Senate 24 to 0, and was signed on May 14, 2026. The next session opens January 20, 2027. Representative Scot Matayoshi has said he plans a bill to make clearer what nonprofits may still do under the law. We found no bill number yet."
+      },
+      "sources": [
+        { "label": "The December 17 court order (Justia)", "url": "https://docs.justia.com/cases/federal/district-courts/hawaii/hidce/1:2026cv00279/178485/56" },
+        { "label": "Aloha State Daily, Dec 18, 2026", "url": "https://alohastatedaily.com/2026/12/18/state-cant-enforce-corporate-spending-law-against-grassroot-judge-rules/" },
+        { "label": "Honolulu Civil Beat, Dec 2026", "url": "https://www.civilbeat.org/2026/12/the-sunshine-blog-setback-hawaii-bid-curb-political-spending/" },
+        { "label": "Star-Advertiser on the planned 2027 bill (copy at ACLU of Hawaii)", "url": "https://www.acluhi.org/news/star-advertiser-limits-nonprofits-elections-clarified/" },
+        { "label": "Case timeline by Indivisible Hawaii (supports the law)", "url": "https://indivisiblehawaii.org/resources/act-11-lawsuit-tracker/" },
+        { "label": "Case page by the Grassroot Institute (suing to stop the law)", "url": "https://www.grassrootinstitute.org/act-11-lawsuit/" }
+      ]
+    },
+    {
+      "code": "MT",
+      "name": "Montana",
+      "law": "Initiative 194 (I-194), \"The Montana Plan\"",
+      "status_label": "On hold",
+      "status_tone": "wait",
+      "summary": "Voters passed I-194 with about 65.6% Yes. It takes effect January 1, 2027, but the state has agreed not to enforce it until March 1, 2027 or until the judge rules, whichever comes first. The Attorney General says the law is unconstitutional and is not defending it. The group behind it, the Transparent Election Initiative, is defending it in court.",
+      "waiting_for": "Judge Brian Morris heard both sides on December 14, 2026 and said he hopes to decide in mid-February 2027.",
+      "cases": [
+        {
+          "name": "In re: Ballot Initiative 194 Litigation (Frontier Institute v. Knudsen)",
+          "number": "6:26-cv-00073",
+          "court": "U.S. District Court, Montana",
+          "filed": "2026-11-03",
+          "status": "Waiting for a ruling. This is the lead case; the two below were joined to it.",
+          "docket_url": "https://www.courtlistener.com/docket/75070283/frontier-institute-v-knudsen/"
+        },
+        {
+          "name": "Chamber of Commerce of the U.S. v. Knudsen",
+          "number": "6:26-cv-00075",
+          "court": "U.S. District Court, Montana",
+          "filed": "2026-11-12",
+          "status": "Joined to the lead case on November 13, 2026."
+        },
+        {
+          "name": "Young Americans for Liberty v. Knudsen",
+          "number": "6:26-cv-00081",
+          "court": "U.S. District Court, Montana",
+          "filed": "2026-11-16",
+          "status": "Joined to the lead case."
+        }
+      ],
+      "bill": {
+        "title": "In the Montana Legislature",
+        "text": "I-194 is a law passed by voters, not by lawmakers, and it was certified on November 30, 2026. The Legislature meets starting January 4, 2027, and lawmakers could vote to change or repeal it. No bill request naming I-194 turned up in the public list we checked, but early titles are often vague."
+      },
+      "sources": [
+        { "label": "Montana Free Press on the Dec 14 hearing", "url": "https://montanafreepress.org/2026/12/14/initiative-194-montana-plan-lawsuit-hearing/" },
+        { "label": "KTVH on the agreement not to enforce, Dec 21, 2026", "url": "https://www.ktvh.com/news/montana-politics/parties-await-judges-ruling-on-montana-political-spending-measure" },
+        { "label": "Bozeman Daily Chronicle on the March 1 date and court schedule", "url": "https://www.bozemandailychronicle.com/knudsen-backs-away-further-from-enforcing-montana-plan/article_846e1bcc-820c-462a-864d-9bc381237e48.html" },
+        { "label": "Court order joining the cases, Nov 13, 2026", "url": "https://app.midpage.ai/document/chamber-of-commerce-of-the--34e8b34e-d702-4a7b-9786-4788c2034b3d" },
+        { "label": "Montana bill requests (Montana Capitol Watch)", "url": "https://montanacapitolwatch.com/bills/" },
+        { "label": "Case page by the Institute for Free Speech (suing to stop the law)", "url": "https://www.ifs.org/cases/frontier-institute-et-al-v-knudsen-et-al/" }
+      ]
+    }
+  ],
+  "events": [
+    { "date": "2026-05-14", "state": "HI", "text": "Governor Josh Green signs Act 11." },
+    { "date": "2026-06-05", "state": "HI", "text": "The Grassroot Institute of Hawaii sues to stop Act 11." },
+    { "date": "2026-09-24", "state": "HI", "text": "The U.S. Chamber of Commerce files a second lawsuit against Act 11." },
+    { "date": "2026-10-13", "state": "HI", "text": "The judge hears arguments in the Grassroot case." },
+    { "date": "2026-11-03", "state": "MT", "text": "Voters pass I-194. The first lawsuit is filed the same night." },
+    { "date": "2026-11-30", "state": "MT", "text": "The I-194 result is certified." },
+    { "date": "2026-12-14", "state": "MT", "text": "Judge Morris hears about three hours of arguments on I-194." },
+    { "date": "2026-12-17", "state": "HI", "text": "Judge Leslie Kobayashi blocks the state from enforcing Act 11 against the Grassroot Institute only." },
+    { "date": "2026-12-18", "state": "MT", "text": "State officials have now agreed not to enforce I-194 until March 1, 2027 or a ruling, whichever comes first." },
+    { "date": "2027-01-01", "state": "MT", "text": "I-194 takes effect on paper. The state has agreed not to enforce it yet." },
+    { "date": "2027-01-04", "state": "MT", "text": "The Montana Legislature opens." },
+    { "date": "2027-01-15", "state": "HI", "text": "The Grassroot Institute's written argument is due on protecting other nonprofits." },
+    { "date": "2027-01-20", "state": "HI", "text": "The Hawaii Legislature opens." },
+    { "date": "2027-01-22", "state": "MT", "text": "Both sides' extra written arguments on I-194 are due." },
+    { "date": "2027-02-01", "state": "HI", "text": "The state's written answer is due on protecting other nonprofits." },
+    { "date": "2027-02-05", "state": "MT", "text": "Both sides' replies on I-194 are due." },
+    { "date": "2027-02-15", "state": "MT", "approx": "Mid-February 2027", "text": "Judge Morris hopes to rule on I-194 around now. This is a goal, not a deadline." },
+    { "date": "2027-03-01", "state": "MT", "text": "The agreement not to enforce I-194 ends, if the judge has not ruled sooner." },
+    { "date": "2027-07-01", "state": "HI", "text": "Act 11 is set to start for everyone the court has not protected." }
+  ]
+}
