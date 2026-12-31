@@ -147,7 +147,7 @@
     var page = pickPage(claim, json);
     if (!page || !page.extract) {
       return { verdict: "unverified", basis: "none", sources: [],
-        explanation: "I could not find a clear source about this. Please treat it as not confirmed, and try the fact checkers below." };
+        explanation: "This is outside the topics we check, so there is no rating. The fact checkers below may have an answer." };
     }
     var sentences = splitSentences(cleanExtract(page.extract)), first = sentences[0] || "";
 
