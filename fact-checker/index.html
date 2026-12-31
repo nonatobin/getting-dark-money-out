@@ -170,6 +170,8 @@
       <button id="shareBtn" type="button">Share</button>
       <button id="overBtn" type="button">Check another</button>
     </div>
+    <p id="voiceNote" class="note">Read in an AI copy of Nona's own voice.</p>
+    <p id="voiceMsg" class="note" role="status" aria-live="polite"></p>
     <p id="shareMsg" class="note" role="status" aria-live="polite"></p>
     <details><summary>Look it up at other fact checkers</summary>
       <p class="note">These open a search on another website, using the words you typed. They are not answers.</p>
@@ -226,6 +228,8 @@
 
 <script src="facts.js"></script>
 <script src="checker.js"></script>
+<script src="voice-lines.js"></script>
+<script src="voice.js"></script>
 <script src="../js/counts.js"></script>
 <script src="../js/gift-email.js"></script>
 <script>
@@ -234,8 +238,12 @@
   var $ = function (id) { return document.getElementById(id); };
   var count = function (e, d) { if (window.dmoCount) window.dmoCount(e, d); };
   var HOME = "https://nonatobin.github.io/getting-dark-money-out/fact-checker/";
-  var canTalk = "speechSynthesis" in window;
-  var current = null;
+  var canTalk = Boolean(window.VOICE_LINES && window.DmoVoice && window.Audio && new Audio().canPlayType("audio/mpeg"));
+  var reader = canTalk && window.DmoVoice.Reader(window.VOICE_LINES, function (problem) {
+    $("readBtn").textContent = "Read it to me";
+    $("voiceMsg").textContent = problem ? "The recording did not play. Please try again." : "";
+  });
+  var current = null, newest = 0;
 
   var casesLoaded = fetch("../data/cases.json", { cache: "no-cache" })
     .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
@@ -269,16 +277,19 @@
     return el;
   }
 
-  function hush() { if (canTalk) speechSynthesis.cancel(); $("readBtn").textContent = "Read it to me"; }
+  function hush() { if (reader) reader.stop(); }
 
   function check(text, tryId) {
     if (!text.trim()) { $("claim").focus(); return; }
     var btn = $("checkBtn");
     btn.disabled = true; btn.textContent = "Checking...";
     hush();
+    var mine = ++newest; // if the person starts another check, the older answer is dropped
     casesLoaded.then(function (cases) {
       return window.FactChecker.checkClaim(text, { topics: window.FACTS.TOPICS, cases: cases, fetchJson: fetchJson });
     }).then(function (r) {
+      if (mine !== newest) return;
+      hush();
       current = { result: r, tryId: tryId };
       $("badge").className = "badge v-" + r.verdict;
       $("badge").textContent = r.label;
@@ -289,14 +300,14 @@
       $("sources").replaceChildren.apply($("sources"), r.sources.map(li));
       $("sourceBox").hidden = !r.sources.length;
       $("yourself").replaceChildren.apply($("yourself"), r.checkYourself.map(li));
-      $("shareMsg").textContent = "";
+      $("shareMsg").textContent = $("voiceMsg").textContent = "";
       $("result").hidden = false;
       $("result").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
       $("result").focus({ preventScroll: true });
       count("check", tryId ? "tap-" + tryId : r.basis);
     }).catch(function () {
-      $("speakMsg").textContent = "Something went wrong. Please try again.";
-    }).finally(function () { btn.disabled = false; btn.textContent = "Check it"; });
+      if (mine === newest) $("speakMsg").textContent = "Something went wrong. Please try again.";
+    }).finally(function () { if (mine !== newest) return; btn.disabled = false; btn.textContent = "Check it"; });
   }
 
   // A button that fills in a claim and checks it. Claims with an id can also be opened by link.
@@ -325,18 +336,13 @@
     try { rec.start(); } catch (e) { $("speakMsg").textContent = "Please type in the box."; }
   });
 
-  $("readBtn").hidden = !canTalk;
+  $("readBtn").hidden = $("voiceNote").hidden = !canTalk;
   $("readBtn").addEventListener("click", function () {
     if (!current) return;
-    if (speechSynthesis.speaking) { hush(); return; }
-    // One sentence at a time, because some browsers cut off long readings.
-    var parts = (current.result.label + ". " + current.result.explanation).split(/(?<=[a-z0-9)"][.!?])\s+(?=[A-Z("])/);
-    parts.forEach(function (p, i) {
-      var u = new SpeechSynthesisUtterance(p);
-      u.rate = 0.9; if (i === parts.length - 1) u.onend = hush;
-      speechSynthesis.speak(u);
-    });
+    if (reader.isPlaying()) { reader.stop(); return; }
+    $("voiceMsg").textContent = "";
     this.textContent = "Stop reading";
+    reader.start(current.result.label, current.result.explanation);
   });
 
   $("shareBtn").addEventListener("click", function () {

@@ -179,12 +179,34 @@ const wikiClaims = [
   let r = await FC.checkClaim("A judge struck down Hawaii's Act 11.", { ...base, cases: moved });
   check("status change stops the rating", r.verdict, "record");
   check("status change shows the new news", /NEW HAWAII NEWS/.test(r.explanation), true);
+  const news = require("../voice.js").plan(r.label, r.explanation, require("../voice-lines.js"));
+  check("new court news is not read from an old recording", news.complete, false);
   r = await FC.checkClaim("A judge struck down Hawaii's Act 11.", { ...base, cases: null });
   check("no tracker data, no rating", r.verdict, "record");
   r = await FC.checkClaim("A judge struck down Hawaii's Act 11.", { ...base, isoToday: "2027-01-20" });
   check("court news older than 14 days, no rating", r.verdict, "record");
   r = await FC.checkClaim("Hawaii's Act 11 is in effect now.", { ...base, isoToday: "2027-07-02" });
   check("the July 1, 2027 answer expires", r.verdict, "record");
+
+  // Reading aloud. Every answer written by us must be fully recorded, so if you change an answer's words, this fails
+  // until the new words are recorded. Only Wikipedia quotes and new court news may be left for the reader.
+  const Voice = require("../voice.js"), LINES = require("../voice-lines.js");
+  const voiced = r => Voice.plan(r.label, r.explanation, LINES);
+  for (const id of Object.values(LINES)) check("recording exists: " + id, fs.existsSync(path.join(__dirname, "../voice", id + ".mp3")), true);
+  check("every recording is used", fs.readdirSync(path.join(__dirname, "../voice")).length, new Set(Object.values(LINES)).size);
+  const spoken = [...CLAIMS.map(c => c.text), ...TOPICS.flatMap(t => t.examples), ...fs.readFileSync(path.join(__dirname, "tricky-claims.txt"), "utf8").split("\n").filter(l => /^[TFN] \| /.test(l)).map(l => l.slice(4))];
+  for (const c of spoken) for (const isoToday of [base.isoToday, "2027-01-20", "2027-07-02"]) {
+    const a = await FC.checkClaim(c, { ...base, isoToday, fetchJson: WIKI.down });
+    check("fully recorded (" + isoToday + "): " + c, voiced(a).complete, true);
+  }
+  const byFile = Object.fromEntries(Object.entries(LINES).map(([k, v]) => [v, k]));
+  for (const c of CLAIMS) {
+    const a = await FC.checkClaim(c.text, base), said = voiced(a).files.map(f => byFile[f]).join(" ");
+    check("reads the words on the screen: " + c.text, said, (a.label + ". " + a.explanation).replace(/\(Court news checked [^)]+\)/g, "The date we last checked the court news is on the screen."));
+  }
+  const NOT_YET = LINES["Please read it on the screen."];
+  const quoted = voiced(await FC.checkClaim("The Eiffel Tower was built from 1887 to 1889.", { ...base, fetchJson: WIKI.eiffel }));
+  check("a Wikipedia quote is left for the reader", [quoted.complete, quoted.files[quoted.files.length - 1]].join(), "false," + NOT_YET);
 
   // Every tap-to-check claim must get a firm answer.
   for (const c of CLAIMS) { r = await FC.checkClaim(c.text, base); check("tap claim is rated: " + c.text, ["true", "false", "mixed"].includes(r.verdict), true); }
