@@ -240,6 +240,13 @@
     return out;
   }
 
+  // Wikipedia puts pronunciations in brackets. They read badly aloud, and phonetic letters look like noise.
+  function cleanExtract(text) {
+    return (text || "").replace(/\s*\(([^()]*)\)/g, function (all, inside) {
+      return /[\u0250-\u02AF]|\b[A-Z]{2,}-[a-z\u0259]/.test(inside) && !/\d{4}/.test(inside) ? "" : all;
+    });
+  }
+
   function pickPage(claim, json) {
     var pages = ((json && json.query && json.query.pages) || []).slice()
       .sort(function (a, b) { return (a.index || 0) - (b.index || 0); });
@@ -265,7 +272,7 @@
         explanation: "I could not find a clear source about this. Please treat it as not confirmed, and try the fact checkers below." };
     }
     var out = { basis: "wikipedia", sources: [{ title: "Wikipedia: " + page.title, url: "https://en.wikipedia.org/wiki/" + encodeURIComponent(page.title.replace(/ /g, "_")), date: "Read " + today }] };
-    var sentences = splitSentences(page.extract), first = sentences[0] || "";
+    var sentences = splitSentences(cleanExtract(page.extract)), first = sentences[0] || "";
     var lower = normalize(claim), nums = extractNumbers(lower), years = nums.filter(function (n) { return n.kind === "year"; });
     var answer = function (verdict, lead, quote) { out.verdict = verdict; out.explanation = lead + (quote ? " Wikipedia says: \"" + trim(quote) + "\"" : ""); return out; };
 
@@ -307,7 +314,12 @@
         }
       }
     }
-    return answer("unverified", "Wikipedia's summary does not settle this one.", first);
+    // Not settled: show the sentence closest to the claim, so the reader can judge.
+    var near = sentences.map(function (x) {
+      var xn = extractNumbers(x);
+      return { s: x, score: overlap(x) + (nums.some(function (n) { return xn.some(function (m) { return m.kind === n.kind && closeEnough(n.kind, n.value, m.value); }); }) ? 0.5 : 0) };
+    }).reduce(function (a, b) { return b.score > a.score ? b : a; }, { s: first, score: 0 });
+    return answer("unverified", "Wikipedia's summary does not settle this one.", near.s);
   }
 
   function trim(s) { s = (s || "").trim(); return s.length > 300 ? s.slice(0, 297).replace(/\s+\S*$/, "") + "..." : s; }
@@ -335,7 +347,7 @@
       result = checkFacts(claim, options.topics || [], options);
       if (!result && options.fetchJson) {
         try { result = checkWikipedia(claim, await options.fetchJson(wikipediaSearchUrl(claim)), today); }
-        catch (e) { result = { verdict: "unverified", explanation: "I could not reach the sources just now. Please try again in a minute.", basis: "error", sources: [] }; }
+        catch (e) { result = { verdict: "unverified", explanation: "This is outside the book's topics, and Wikipedia did not answer just now. Please try again in a minute.", basis: "error", sources: [] }; }
       }
     }
     result = result || { verdict: "unverified", explanation: "I could not check this.", basis: "none", sources: [] };

@@ -157,7 +157,14 @@
     this.textContent = on ? "Normal text" : "Bigger text";
   });
 
+  // Wikipedia sometimes turns a request away for a moment, so try once more before giving up.
   function fetchJson(url) {
+    return fetchOnce(url).catch(function () {
+      return new Promise(function (go) { setTimeout(go, 1500); }).then(function () { return fetchOnce(url); });
+    });
+  }
+
+  function fetchOnce(url) {
     var ctrl = new AbortController(), timer = setTimeout(function () { ctrl.abort(); }, 12000);
     return fetch(url, { signal: ctrl.signal }).then(function (r) {
       if (!r.ok) throw new Error("HTTP " + r.status);

@@ -12,6 +12,7 @@ const WIKI = {
   washington: wiki([["George Washington", "George Washington (February 22, 1732 \u2013 December 14, 1799) was a Founding Father and the first president of the United States, serving from 1789 to 1797."]]),
   titanic: wiki([["Titanic", "RMS Titanic was a British ocean liner. Titanic sank in the early hours of 15 April 1912 after striking an iceberg. Of the estimated 2,224 aboard, about 1,500 died."]]),
   wall: wiki([["Great Wall of China", "The Great Wall of China is a series of fortifications in China."]]),
+  eiffel: wiki([["Eiffel Tower", "The Eiffel Tower (  EYE-f\u0259l; French: Tour Eiffel [tu\u0281 \u025bf\u025bl] ) is a lattice tower in Paris, France. It is named after the engineer Gustave Eiffel, whose company designed and built the tower from 1887 to 1889."]]),
   none: wiki([]),
   down: async () => { throw new Error("network down"); }
 };
@@ -156,6 +157,9 @@ const wikiClaims = [
     check(claim, r.verdict, want);
     if (r.verdict !== "unverified" && !(r.sources || []).length) check("has a source: " + claim, "none", "source");
   }
+  const eiffel = await FC.checkClaim("The Eiffel Tower was completed in 1889", { ...base, fetchJson: WIKI.eiffel });
+  check("wiki: Eiffel is not overclaimed", eiffel.verdict, "unverified");
+  check("wiki: quotes the closest sentence, without phonetics", /1887 to 1889/.test(eiffel.explanation) && !/\u0259/.test(eiffel.explanation), true);
   for (const [w, claim, want] of wikiClaims) check("wiki: " + claim, (await FC.checkClaim(claim, { ...base, fetchJson: WIKI[w] })).verdict, want);
 
   // Court news moves. If the tracker's status changes, court claims must stop being rated.
