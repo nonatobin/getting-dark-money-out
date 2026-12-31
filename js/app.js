@@ -1340,7 +1340,7 @@
           labels: ["2008 Outside Spending", "2024 Dark Money (Est.)", "2024 Outside Spending"],
           datasets: [{
             label: "Billions (USD)",
-            data: [0.144, 1.9, 4.2],
+            data: [0.555, 1.9, 4.46],
             backgroundColor: [cContext, cData2, cData1],
             borderRadius: 2
           }]
