@@ -14,8 +14,6 @@
     "false": "Not correct",
     "mixed": "Partly correct",
     "record": "Not rated. Here is the record",
-    "likely-true": "Probably correct",
-    "likely-false": "Probably not correct",
     "unverified": "Can't verify"
   };
   var MAX_COURT_AGE_DAYS = 14;
@@ -79,6 +77,7 @@
     if (!c.question) {
       for (var i = 0; i < topics.length; i++) {
         var topic = topics[i];
+        if (topic.needs && !topic.needs.test(c.text)) continue;
         for (var j = 0; j < topic.forms.length; j++) {
           var f = topic.forms[j], m = f.re.exec(c.text);
           if (!m) continue;
@@ -99,7 +98,7 @@
     return record(about, c.question ? "That is a question, so there is no rating." : "We have not checked those exact words, so there is no rating.", options);
   }
 
-  /* ---------- 2. Wikipedia, for simple "X happened in YEAR" claims ---------- */
+  /* ---------- 2. Wikipedia: never a rating, only the closest sentence and a link ---------- */
 
   var STOP = new Set("a an the and or but of in on at to for from by with as is are was were be been it its this that these those there their they he she his her we our you your i my did does do has have had not no than then so very into out up down also who which what when where why how will would can could should may might must said says say".split(" "));
   function contentWords(text) {
@@ -143,48 +142,23 @@
     return best;
   }
 
-  // Events that happen once, so a different year in the same kind of sentence means the claim is off.
-  var EVENT = "founded|established|incorporated|signed|ratified|sank|invented|discovered|assassinated|completed|adopted|dissolved|crashed|erupted|premiered|born|died|decided";
-
   function checkWikipedia(claim, json, today) {
     var page = pickPage(claim, json);
     if (!page || !page.extract) {
       return { verdict: "unverified", basis: "none", sources: [],
         explanation: "I could not find a clear source about this. Please treat it as not confirmed, and try the fact checkers below." };
     }
-    var out = { basis: "wikipedia", sources: [{ title: "Wikipedia: " + page.title, url: "https://en.wikipedia.org/wiki/" + encodeURIComponent(page.title.replace(/ /g, "_")), date: "Read " + today }] };
     var sentences = splitSentences(cleanExtract(page.extract)), first = sentences[0] || "";
-    var answer = function (verdict, lead, quote) { out.verdict = verdict; out.explanation = lead + (quote ? " Wikipedia says: \"" + trim(quote) + "\"" : ""); return out; };
 
-    // Only "TITLE was EVENT in YEAR", with nothing before, between or after.
-    var title = canon(page.title.replace(/\(.*?\)/g, "")).text.replace(/[.$]/g, "\\$&");
-    var m = new RegExp("^" + title + "(?: (?:was|were|is))? (" + EVENT + ") in (\\d{4})$").exec(canon(claim).text);
-    if (m) {
-      var year = +m[2], found = null, quote = first, i;
-      if (m[1] === "born" || m[1] === "died") {
-        var life = first.match(/\(([^()]*?\b(\d{4})\b)\s*[\u2013-]\s*([^()]*?\b(\d{4})\b)[^()]*\)/), born = first.match(/\bborn\b[^()]*?\b(\d{4})\b/);
-        found = m[1] === "born" ? (life ? +life[2] : born ? +born[1] : null) : (life ? +life[4] : null);
-      } else if (m[1] === "decided") {
-        var cite = / v\.? /.test(page.title) && first.match(/\((\d{4})\)/);
-        found = cite ? +cite[1] : null;
-      } else {
-        for (i = 0; found === null && i < sentences.length; i++) {
-          var ys = (sentences[i].match(/\b1[0-9]{3}\b|\b20\d\d\b/g) || []).filter(function (x, k, a) { return a.indexOf(x) === k; });
-          var s = canon(sentences[i]).text;
-          if (ys.length === 1 && new RegExp("(?:^|^rms |^ss )(?:" + title + "|it) (?:was |were )?" + m[1] + "\\b[^.]*\\b" + ys[0] + "\\b").test(s)) { found = +ys[0]; quote = sentences[i]; }
-        }
-      }
-      if (found) return found === year ? answer("likely-true", "Wikipedia gives the same year.", quote) : answer("likely-false", "Wikipedia gives a different year, " + found + ".", quote);
-    }
-
-    // Not settled: show the sentence closest to the claim, so the reader can judge.
+    // Show the sentence closest to the claim, so the reader can judge.
     var titleStems = new Set(contentWords(page.title).map(stem));
     var other = contentWords(claim).filter(function (w) { return !titleStems.has(stem(w)); }).map(stem);
     var near = sentences.reduce(function (best, x) {
       var have = new Set(contentWords(x).map(stem)), score = other.filter(function (w) { return have.has(w); }).length;
       return score > best.score ? { s: x, score: score } : best;
     }, { s: first, score: 0 });
-    return answer("unverified", "This is outside the book's topics, and Wikipedia's summary does not settle it.", near.s);
+    return { verdict: "unverified", basis: "wikipedia", sources: [{ title: "Wikipedia: " + page.title, url: "https://en.wikipedia.org/wiki/" + encodeURIComponent(page.title.replace(/ /g, "_")), date: "Read " + today }],
+      explanation: "This is outside the topics we check, so there is no rating. Here is the closest thing Wikipedia says: \"" + trim(near.s) + "\"" };
   }
 
   function trim(s) { s = (s || "").trim(); return s.length > 300 ? s.slice(0, 297).replace(/\s+\S*$/, "") + "..." : s; }

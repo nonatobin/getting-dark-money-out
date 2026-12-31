@@ -393,3 +393,40 @@ F | Dark money only helps Democrats
 T | Dark money does not only help Democrats
 T | Hawaii's Act 11 is not in force yet
 T | An early version of Hawaii's corporate spending bill failed in 2025
+# From a second reviewer, same day. N = must not be rated.
+N | Citizens United is not a law.
+N | Citizens United is a law.
+N | A judge struck down a new Montana law.
+N | The governor signed a new Montana law.
+N | Montana lawmakers passed a new Montana law.
+N | A federal judge blocked Montana's new law.
+N | A court threw out the Montana Plan.
+N | The Montana Plan was rejected.
+N | The Montana Plan failed.
+N | Montana voters approved I-194 by 31 percent.
+N | Montana voters approved I-194 with nearly 67% of the vote.
+N | The Supreme Court struck down a Montana law in 2020.
+N | Montana's 1912 corporate spending ban was struck down in 2010.
+N | Montana's corporate spending ban was struck down in 2000.
+N | The governor vetoed the corporate spending bill.
+N | Act 11 was signed in 2012.
+N | The House passed Act 11 40-10.
+N | Voters approved Act 11.
+N | Hawaii's Act 11 passed the Senate 25-0.
+N | Hawaii's Act 11 passed the House 48-2.
+N | Businesses can give money to federal candidates.
+N | Companies can donate to candidates for Congress.
+N | Corporations can give money to candidates for Senate.
+N | Dark money just went to Republicans.
+N | The company fired 500 people.
+N | The Supreme Court decided the 2000 election.
+N | Alexander Hamilton was born in 1755.
+T | Dark money reached nearly $2 billion in 2024.
+T | Dark money hit $1.9 billion in the 2024 election.
+T | Dark money almost doubled from 2020 to 2024.
+T | Super PACs must disclose their donors.
+T | Corporations can donate to super PACs.
+T | Green card holders can donate to campaigns.
+F | Super PACs do not have to disclose their donors.
+F | Billionaires can give unlimited money to federal candidates.
+F | There is no limit on how much you can give to a federal candidate.

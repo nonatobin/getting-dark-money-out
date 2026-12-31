@@ -49,7 +49,7 @@ record | The Supreme Court ruled 5 to 4 in 2010 that corporations can spend $9 m
 record | The Supreme Court ruled 6 to 3 in 2010 that corporations can spend unlimited money on elections.
 true | The Supreme Court ruled 5 to 4 in 2010 that corporations can spend unlimited money on politics.
 mixed | Corporations are people.
-mixed | Citizens United said corporations are people.
+record | Citizens United said corporations are people.
 true | The Supreme Court ruled 5 to 4 that corporations can spend unlimited money on elections.
 record | Citizens United should be overturned.
 record | Citizens United ended the ban on corporate spending.
@@ -114,7 +114,7 @@ true | Super PACs can accept unlimited donations from corporations.
 mixed | Citizens United created super PACs.
 false | Super PACs can give money to candidates.
 false | Super PACs are illegal.
-mixed | Super PACs have to say who their donors are.
+true | Super PACs have to say who their donors are.
 false | Super PACs can take money from foreign countries.
 false | Foreign governments can donate to U.S. campaigns.
 false | Foreign nationals can give money to candidates for Congress.
@@ -129,15 +129,15 @@ record | dark money
 `.trim().split("\n").filter(l => l && l[0] !== "#").map(l => l.split(" | "));
 
 const wikiClaims = [
-  ["buckley", "Buckley v. Valeo was decided in 1976.", "likely-true"],
-  ["buckley", "Buckley v. Valeo was decided in 1990.", "likely-false"],
+  ["buckley", "Buckley v. Valeo was decided in 1976.", "unverified"],
+  ["buckley", "Buckley v. Valeo was decided in 1990.", "unverified"],
   ["buckley", "Buckley v. Valeo is about campaign finance.", "unverified"],
-  ["washington", "George Washington died in 1799.", "likely-true"],
-  ["washington", "George Washington died in 1732.", "likely-false"],
-  ["washington", "George Washington was born in 1732.", "likely-true"],
+  ["washington", "George Washington died in 1799.", "unverified"],
+  ["washington", "George Washington died in 1732.", "unverified"],
+  ["washington", "George Washington was born in 1732.", "unverified"],
   ["washington", "George Washington bought a horse in 1775.", "unverified"],
-  ["titanic", "The Titanic sank in 1912.", "likely-true"],
-  ["titanic", "The Titanic sank in 1915.", "likely-false"],
+  ["titanic", "The Titanic sank in 1912.", "unverified"],
+  ["titanic", "The Titanic sank in 1915.", "unverified"],
   ["titanic", "The Titanic did not sink in 1912.", "unverified"],
   ["titanic", "The Titanic movie came out in 1997.", "unverified"],
   ["wall", "The Great Wall of China is visible from the Moon.", "unverified"],
@@ -161,8 +161,9 @@ const wikiClaims = [
   for (const [w, claim, want] of wikiClaims) check("wiki: " + claim, (await FC.checkClaim(claim, { ...base, fetchJson: WIKI[w] })).verdict, want);
 
   // Tricky claims from an independent reviewer: never call a true one wrong or a false one right.
-  for (const line of fs.readFileSync(path.join(__dirname, "tricky-claims.txt"), "utf8").split("\n").filter(l => /^[TF] \| /.test(l))) {
+  for (const line of fs.readFileSync(path.join(__dirname, "tricky-claims.txt"), "utf8").split("\n").filter(l => /^[TFN] \| /.test(l))) {
     const claim = line.slice(4), v = (await FC.checkClaim(claim, base)).verdict;
+    if (line[0] === "N") { check("tricky: " + line, ["true", "false", "mixed"].includes(v), false); continue; }
     check("tricky: " + line, v === (line[0] === "T" ? "false" : "true") ? "WRONG RATING" : "safe", "safe");
   }
   // One stray word must cost the claim its rating.
