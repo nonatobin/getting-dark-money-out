@@ -430,3 +430,11 @@ T | Green card holders can donate to campaigns.
 F | Super PACs do not have to disclose their donors.
 F | Billionaires can give unlimited money to federal candidates.
 F | There is no limit on how much you can give to a federal candidate.
+# From a third check. Opinions must not be graded.
+N | Citizens United is a good law.
+N | Citizens United is still a good law
+N | I think Citizens United is a good law.
+N | Citizens United is not a good law.
+N | Citizens United is no longer a good law
+N | Dark money hit <$3 billion in 2024
+N | Dark money hit £1.9 billion in 2024

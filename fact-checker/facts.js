@@ -210,7 +210,7 @@
              "(?:corporations|unions|corporations and unions) can (?:give|donate|contribute)(?: money)? to super pacs",
              "(?:billionaires|corporations|unions|companies|corporations and unions) can (?:give|donate|contribute) unlimited money to super pacs"], SP_IND),
         no(["super pacs can not {TAKE} unlimited (?:money|donations|contributions)"], SP_IND),
-yes(["super pacs (?:have to|must) (?:disclose|report|name|reveal) (?:their )?donors", "super pacs (?:have to|must) say who (?:their donors are|gives to them)"], SP_DONORS, { sources: [SRC.clc] }),
+        yes(["super pacs (?:have to|must) (?:disclose|report|name|reveal) (?:their )?donors", "super pacs (?:have to|must) say who (?:their donors are|gives to them)"], SP_DONORS, { sources: [SRC.clc] }),
         no(["super pacs do not have to (?:disclose|report|name|reveal) (?:their )?donors", "super pacs do not have to say who (?:their donors are|gives to them)"], SP_DONORS, { sources: [SRC.clc] })
       ]),
       record: "Super PACs may accept unlimited contributions from people, corporations and unions, but only for spending that is independent of candidates. They may not take money from foreign nationals, federal contractors or national banks. They must disclose who gives to them, but when a nonprofit gives, only its name is shown. The ruling behind them, SpeechNow.org v. FEC, came on March 26, 2010.",
@@ -259,8 +259,8 @@ yes(["super pacs (?:have to|must) (?:disclose|report|name|reveal) (?:their )?don
           return vote !== year && g.y ? { verdict: "mixed", say: "Part of this is right and part is not. " + CU_SAY } : rate(vote && year, CU_SAY);
         }),
         no(["{CU} was unanimous(?: decision| ruling)?"], CU_SAY),
-        yes(["{CU} is (?:still law|(?:still )?(?:law of land|in effect|in force|good law))(?: today| now)?"], CU_LAW, { until: "2027-07-01" }),
-        no(["{CU} is (?:no longer (?:law|law of land|in effect|in force|good law)|not (?:still )?(?:law of land|in effect|in force|good law))(?: any more| anymore)?"], CU_LAW, { until: "2027-07-01" }),
+        yes(["{CU} is (?:still law|(?:still )?(?:law of land|in effect|in force))(?: today| now)?"], CU_LAW, { until: "2027-07-01" }),
+        no(["{CU} is (?:no longer (?:law|law of land|in effect|in force)|not (?:still )?(?:law of land|in effect|in force))(?: any more| anymore)?"], CU_LAW, { until: "2027-07-01" }),
         no(["{CU} (?:was|has been|got) (?:overturned|reversed|repealed|struck down|undone|canceled)(?: by (?:{SC}|congress))?(?: in \\d{4})?", "(?:{SC}|congress) (?:has )?(?:overturned|reversed|repealed|undid) {CU}(?: in \\d{4})?"], CU_LAW, { until: "2027-07-01" }),
         yes(["{CU} (?:was not|has not been|was never|has never been) (?:overturned|reversed|repealed|struck down)(?: yet)?"], CU_LAW, { until: "2027-07-01" }),
         yes(["{CU} (?:let|lets|allows|allowed) {CORP} (?:to )?{OWNSPEND}", "{SC} ruled (?:in 2010 |5 to 4 |5 to 4 in 2010 |in 2010 5 to 4 )?(?:that )?{CORP} (?:can|may) {OWNSPEND}"], CU_LIMIT),

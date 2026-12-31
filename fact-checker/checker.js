@@ -43,6 +43,7 @@
       .replace(/\.(?!\d)/g, " ").replace(/[^a-z0-9.$ ]/g, " ")
       .replace(/\b(?:a|an|the)\b/g, " ").replace(/\s+/g, " ").trim();
     t = t.replace(/^(?:(?:i|we) (?:heard|read|think|believe|saw)(?: that)?|(?:is it true|did you know|it is true)(?: that)?|(?:they|people|some people) say(?: that)?|someone (?:said|told me)(?: that)?|my \w+ (?:says|said)(?: that)?) /, "");
+    if (/[<>\u00a3\u20ac]/.test(text || "")) t = "";   // "<$3 billion" or another currency: never rate it
     return { text: t, question: question && /^(?:is|are|was|were|do|does|did|can|could|has|have|will|who|what|when|where|why|how|which)\b/.test(t) };
   }
 
