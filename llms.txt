@@ -1,0 +1,25 @@
+# Getting Dark Money Out
+
+> A free civic education website and a book by Nona Tobin, published by AI Grandma Nona LLC (Nevada). It explains how states can use the powers they grant to corporations to keep corporate money out of elections. Written for readers of any party.
+
+## Free tools
+
+- [Find your state lawmakers](https://nonatobin.github.io/getting-dark-money-out/): look up state lawmakers in 50 states, D.C. and Puerto Rico, read a sample bill, and write a short email or phone script.
+- [Fact Checker](https://nonatobin.github.io/getting-dark-money-out/fact-checker/): compares a claim about dark money, super PACs, Citizens United, Hawaii Act 11 or Montana I-194 with facts checked at the source. It gives no rating when it has not checked that claim. No sign-up.
+- [Nevada Civic-Action Workbook (PDF)](https://nonatobin.github.io/getting-dark-money-out/downloads/DMO_Nevada_Workbook_Evergreen_v2.pdf)
+
+## The book
+
+*Getting Dark Money Out: How Hawaii and Montana Voted to Pull Corporate Money Out of Elections, and How Your State Can Too*, Second Edition, December 18, 2026, by Nona Tobin.
+
+- [Kindle](https://www.amazon.com/dp/B0HTK9T9HQ)
+- [Paperback](https://www.amazon.com/dp/B0HWQ5K5SG)
+
+## Where the two laws stand
+
+Both laws are being challenged in court, and no final ruling has been made. The current status, with sources and the date it was last checked, is in [cases.json](https://nonatobin.github.io/getting-dark-money-out/data/cases.json) and on the [home page](https://nonatobin.github.io/getting-dark-money-out/#section-courts). Please read it there instead of relying on an older copy.
+
+## Notes
+
+- Not legal advice. Nona Tobin is not a lawyer. Written with AI tools and checked against the sources shown.
+- The model law is for states to adopt.

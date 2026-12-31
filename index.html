@@ -5,12 +5,105 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Getting Dark Money Out: 52-Jurisdiction Civic Action LIVE BETA</title>
   <meta name="description" content="Find your state, D.C., or Puerto Rico legislators, inspect your corporate charter reservation clause, view a mapped draft bill, and build personalized citizen emails and 30-second phone scripts.">
+  <link rel="canonical" href="https://nonatobin.github.io/getting-dark-money-out/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Getting Dark Money Out: find your lawmakers, check a claim, read the book">
+  <meta property="og:description" content="Look up your state lawmakers, try the free Fact Checker, and download the free Nevada workbook. By Nona Tobin.">
+  <meta property="og:url" content="https://nonatobin.github.io/getting-dark-money-out/">
+  <meta property="og:image" content="https://nonatobin.github.io/getting-dark-money-out/assets/share/fact-checker-card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Is it true? Free fact checker for money in politics, with the cover of Getting Dark Money Out">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/gift-email.css">
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Book",
+   "name": "Getting Dark Money Out: How Hawaii and Montana Voted to Pull Corporate Money Out of Elections, and How Your State Can Too",
+   "bookEdition": "Second Edition",
+   "datePublished": "2026-12-18",
+   "author": {
+    "@type": "Person",
+    "name": "Nona Tobin"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "AI Grandma Nona LLC"
+   },
+   "url": "https://nonatobin.github.io/getting-dark-money-out/",
+   "image": "https://nonatobin.github.io/getting-dark-money-out/assets/dmo-book-cover.jpg",
+   "workExample": [
+    {
+     "@type": "Book",
+     "bookFormat": "https://schema.org/EBook",
+     "url": "https://www.amazon.com/dp/B0HTK9T9HQ",
+     "offers": {
+      "@type": "Offer",
+      "price": "4.99",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock",
+      "url": "https://www.amazon.com/dp/B0HTK9T9HQ"
+     }
+    },
+    {
+     "@type": "Book",
+     "bookFormat": "https://schema.org/Paperback",
+     "url": "https://www.amazon.com/dp/B0HWQ5K5SG",
+     "offers": {
+      "@type": "Offer",
+      "price": "9.99",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock",
+      "url": "https://www.amazon.com/dp/B0HWQ5K5SG"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "WebApplication",
+   "name": "Getting Dark Money Out: 52-Jurisdiction Citizen Action Engine",
+   "url": "https://nonatobin.github.io/getting-dark-money-out/",
+   "applicationCategory": "CivicActionApplication",
+   "operatingSystem": "Any",
+   "isAccessibleForFree": true,
+   "description": "Free tool to look up state lawmakers in 50 states, D.C. and Puerto Rico, read a sample bill, and write a short email or phone script.",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "AI Grandma Nona LLC"
+   }
+  },
+  {
+   "@type": "WebApplication",
+   "name": "Free Fact Checker: Money in Politics",
+   "url": "https://nonatobin.github.io/getting-dark-money-out/fact-checker/",
+   "applicationCategory": "ReferenceApplication",
+   "operatingSystem": "Any",
+   "isAccessibleForFree": true,
+   "description": "Free fact checker for claims about dark money, super PACs, Citizens United, Hawaii Act 11 and Montana I-194. No sign-up.",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   }
+  }
+ ]
+}
+  </script>
   <script src="js/vendor/chart.umd.min.js" defer></script>
   <script src="js/zip-prefixes.js" defer></script>
   <script src="js/civic-lookup.js" defer></script>
   <script src="js/app.js" defer></script>
+  <script src="js/gift-email.js" defer></script>
   <script src="js/tracker.js" defer></script>
   <script src="js/fixer-agent.js" defer></script>
   <script src="js/counts.js" defer></script>
@@ -39,7 +132,7 @@
       <nav class="jump-nav" aria-label="Page sections">
         <a class="jump-link jump-link-accent" href="#section-action">1. Find Legislators &amp; Scripts</a>
         <a class="jump-link" href="fact-checker/">Free Fact Checker</a>
-        <a class="jump-link" href="#section-beta">2. Free NV Workbook &amp; Email List</a>
+        <a class="jump-link" href="#section-beta">2. Free Nevada Workbook</a>
         <a class="jump-link" href="#section-mechanism">3. How Charter Law Works</a>
         <a class="jump-link" href="#section-evidence">4. Spending &amp; Voter Data</a>
         <a class="jump-link" href="#section-courts">5. Montana &amp; Hawaii Tracker</a>
@@ -69,7 +162,8 @@
               <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
               Download Free Nevada Workbook (PDF)
             </a>
-            <a class="btn btn-outline" href="#section-beta">Join Email List &amp; Beta Testers</a>
+            <a class="btn btn-outline" href="fact-checker/">Try the Free Fact Checker</a>
+            <a class="btn btn-outline" href="#gift" data-email-on hidden>Email Me the Fact Checker</a>
           </div>
         </div>
 
@@ -353,13 +447,13 @@
         </div>
       </section>
 
-      <!-- SECTION 02: FREE STATE WORKBOOK + EMAIL LIST & FOUNDING BETA SIGNUP -->
+      <!-- SECTION 02: FREE STATE WORKBOOK + FACT CHECKER BY EMAIL -->
       <section class="section-block" id="section-beta" aria-labelledby="beta-heading">
         <div>
-          <p class="eyebrow">Section 02 · Free State Workbook &amp; Email List / Beta Signup</p>
-          <h2 id="beta-heading">Free Nevada Workbook (PDF) &amp; Email List / Beta Tester Signup</h2>
+          <p class="eyebrow">Section 02 · Free Nevada Workbook &amp; Fact Checker</p>
+          <h2 id="beta-heading">Free Nevada Workbook (PDF) and Free Fact Checker</h2>
           <p class="section-intro">
-            Download the complete, updated Free Nevada Civic-Action Workbook right now with one click, and join AI Grandma Nona's email list for Version 2 book updates and upcoming editions for California, Arizona, Florida, and nationwide readers.
+            Download the free Nevada Civic-Action Workbook with one click, and check what you hear about money in politics. Both are free, and you don't need to sign up.
           </p>
         </div>
 
@@ -391,81 +485,29 @@
             </div>
           </article>
 
-          <!-- EMAIL LIST & FOUNDING BETA TESTER SIGNUP FORM -->
-          <article class="panel" aria-labelledby="signup-form-heading">
-            <h3 id="signup-form-heading" style="margin-bottom: 0.4rem;">Join Our Email List &amp; Founding Beta Testers</h3>
-            <p style="margin: 0 0 1rem; font-size: 0.93rem; color: var(--on-surface-variant);">
-              Get Version 2 book alerts, free state workbooks, and help AI Grandma Nona make this 52-jurisdiction tool effortless for any club or citizen.
-            </p>
-
-            <form id="beta-signup-form" aria-labelledby="signup-form-heading" novalidate>
-              <div style="display: flex; flex-direction: column; gap: 0.9rem;">
-                <div class="field-group">
-                  <label class="field-label" for="beta-name">Full Name <span aria-hidden="true">*</span></label>
-                  <span class="field-hint" id="beta-name-hint">Enter your full name for our Beta &amp; email list record.</span>
-                  <input class="field-input" type="text" id="beta-name" name="name" autocomplete="name" required aria-invalid="false" aria-describedby="beta-name-hint" data-error="beta-name-error" placeholder="Your full name">
-                  <div class="field-error" id="beta-name-error">Please enter your full name.</div>
-                </div>
-
-                <div class="field-group">
-                  <label class="field-label" for="beta-email">Email Address <span aria-hidden="true">*</span></label>
-                  <span class="field-hint" id="beta-email-hint">Format: you@example.com</span>
-                  <input class="field-input" type="email" id="beta-email" name="email" autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" required aria-invalid="false" aria-describedby="beta-email-hint" data-error="beta-email-error" placeholder="you@example.com">
-                  <div class="field-error" id="beta-email-error">Enter an email address in the format you@example.com.</div>
-                </div>
-
-                <div class="field-group">
-                  <label class="field-label" for="beta-state-zip">State and ZIP Code <span aria-hidden="true">*</span></label>
-                  <span class="field-hint" id="beta-state-zip-hint">Example: NV 89052, CA 95814, AZ 85007, or FL 32399.</span>
-                  <input class="field-input" type="text" id="beta-state-zip" name="state_zip" autocomplete="postal-code" required aria-invalid="false" aria-describedby="beta-state-zip-hint" data-error="beta-state-zip-error" placeholder="Example: NV 89052">
-                  <div class="field-error" id="beta-state-zip-error">Please enter your state and ZIP code.</div>
-                </div>
-
-                <div class="field-group">
-                  <label class="field-label" for="beta-source">Group, Club, or Referral Source (optional)</label>
-                  <span class="field-hint" id="beta-source-hint">Optional: tell us which club, event, or newsletter sent you.</span>
-                  <input class="field-input" type="text" id="beta-source" name="source_group" autocomplete="organization" aria-describedby="beta-source-hint" placeholder="Example: Multimedia Club, Community Club, Neighborhood Group, Email Reader">
-                </div>
-
-                <fieldset style="border: 1px solid var(--outline-variant); border-radius: var(--rounded); padding: 0.75rem 0.9rem; margin: 0;">
-                  <legend style="font-weight: 700; font-size: 0.9rem; padding: 0 0.35rem;">Choose Your Updates &amp; Invitations</legend>
-                  <label class="checkbox-row">
-                    <input type="checkbox" id="beta-book-v2-opt-in" name="book_v2_updates" checked>
-                    <span><strong>Yes, send me Getting Dark Money Out Version 2 book updates</strong> and new state workbooks.</span>
-                  </label>
-                  <label class="checkbox-row">
-                    <input type="checkbox" id="beta-opt-in" name="beta_tester" checked>
-                    <span><strong>Yes, count me as a Founding Beta Tester</strong> for the 52-jurisdiction Dark Money Out web app.</span>
-                  </label>
-                  <label class="checkbox-row">
-                    <input type="checkbox" id="beta-grassroots-skool" name="grassroots_skool">
-                    <span><strong>Optional:</strong> Send me an invite when the Dark Money Out grassroots Skool group opens.</span>
-                  </label>
-                  <label class="checkbox-row">
-                    <input type="checkbox" id="beta-grassroots-whatsapp" name="grassroots_whatsapp">
-                    <span><strong>Optional:</strong> Send me an invite when the grassroots WhatsApp action group opens.</span>
-                  </label>
-                </fieldset>
-
-                <button type="submit" class="btn btn-primary" id="beta-submit-btn">Join Email List &amp; Save Signup</button>
-
-                <div id="beta-signup-status" class="signup-status callout-positive" role="status" aria-live="polite"></div>
-
-                <p class="field-hint" style="margin: 0;">
-                  <strong>Beta Preview Privacy Notice:</strong> Saved only in this browser during Beta testing; nothing is transmitted online until AI Grandma Nona approves live email-list integration.
-                </p>
-
-                <div style="border-top: 1px solid var(--outline-variant); padding-top: 0.85rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem;">
-                  <span style="font-size: 0.88rem; font-weight: 600; color: var(--on-surface-variant);" id="beta-count-label">
-                    Saved in this browser: 0 signups
-                  </span>
-                  <div class="cta-row">
-                    <button type="button" class="btn btn-outline btn-sm" id="export-signups-json-btn">Export Signups JSON</button>
-                    <button type="button" class="btn btn-outline btn-sm" id="export-signups-csv-btn">Export Mailchimp-Ready CSV</button>
-                  </div>
-                </div>
-              </div>
-            </form>
+          <!-- FACT CHECKER, OPEN NOW, AND BY EMAIL ONCE THE EMAIL IS SWITCHED ON (js/gift-email.js) -->
+          <article class="panel" aria-labelledby="gift-open-heading">
+            <h3 id="gift-open-heading">The free Fact Checker is open now</h3>
+            <p>Heard something about dark money, super PACs or Citizens United? Type it or say it. You get a plain answer in large print, with the source.</p>
+            <div class="cta-row">
+              <a class="btn btn-secondary" href="fact-checker/">Check a claim</a>
+            </div>
+            <div id="gift" data-email-on hidden>
+            <h3 id="gift-heading" style="margin-top: 1.4rem;">Want it in your inbox?</h3>
+            <p>I will send you the link in one email, so you can find it again.</p>
+            <form class="gift-form" data-gift-source="home" aria-labelledby="gift-heading" novalidate>
+      <label class="field-label" for="gift-email">Your email address</label>
+      <input class="field-input" id="gift-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" required aria-describedby="gift-error" placeholder="you@example.com">
+      <p class="gift-error" id="gift-error" hidden>Please type an email address like you@example.com.</p>
+      <label class="field-label" for="gift-name">First name (optional)</label>
+      <input class="field-input" id="gift-name" name="name" type="text" autocomplete="given-name" maxlength="40">
+      <div class="gift-trap" aria-hidden="true"><label>Leave this empty <input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+      <label class="gift-check"><input name="updates" type="checkbox"> <span>Also send me news about the book. (Optional)</span></label>
+      <button class="btn btn-gold" type="submit">Email me the free Fact Checker</button>
+      <p class="gift-status" role="status" aria-live="polite"></p>
+      <p class="field-hint">We keep your email address, and your name if you give it, in a private list. We use them to send this one email, and book news only if you tick the box. We don't sell or share them. Reply "unsubscribe" at any time.</p>
+    </form>
+            </div>
           </article>
         </div>
       </section>

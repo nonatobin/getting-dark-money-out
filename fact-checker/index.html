@@ -16,6 +16,78 @@
 <meta property="og:image:alt" content="Is it true? Free fact checker for money in politics, with the cover of Getting Dark Money Out">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:,">
+<link rel="stylesheet" href="../css/gift-email.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "name": "Free Fact Checker: Money in Politics",
+   "url": "https://nonatobin.github.io/getting-dark-money-out/fact-checker/",
+   "applicationCategory": "ReferenceApplication",
+   "operatingSystem": "Any",
+   "isAccessibleForFree": true,
+   "description": "Free fact checker for claims about dark money, super PACs, Citizens United, Hawaii Act 11 and Montana I-194. No sign-up.",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "author": {
+    "@type": "Person",
+    "name": "Nona Tobin"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "AI Grandma Nona LLC"
+   }
+  },
+  {
+   "@type": "Book",
+   "name": "Getting Dark Money Out: How Hawaii and Montana Voted to Pull Corporate Money Out of Elections, and How Your State Can Too",
+   "bookEdition": "Second Edition",
+   "datePublished": "2026-12-18",
+   "author": {
+    "@type": "Person",
+    "name": "Nona Tobin"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "AI Grandma Nona LLC"
+   },
+   "url": "https://nonatobin.github.io/getting-dark-money-out/",
+   "image": "https://nonatobin.github.io/getting-dark-money-out/assets/dmo-book-cover.jpg",
+   "workExample": [
+    {
+     "@type": "Book",
+     "bookFormat": "https://schema.org/EBook",
+     "url": "https://www.amazon.com/dp/B0HTK9T9HQ",
+     "offers": {
+      "@type": "Offer",
+      "price": "4.99",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock",
+      "url": "https://www.amazon.com/dp/B0HTK9T9HQ"
+     }
+    },
+    {
+     "@type": "Book",
+     "bookFormat": "https://schema.org/Paperback",
+     "url": "https://www.amazon.com/dp/B0HWQ5K5SG",
+     "offers": {
+      "@type": "Offer",
+      "price": "9.99",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock",
+      "url": "https://www.amazon.com/dp/B0HWQ5K5SG"
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
 <style>
   :root { --ink:#17181a; --soft:#4a4c50; --paper:#faf9f5; --card:#fff; --tint:#f1efe8; --line:#d6d1c4; --edge:#8b8679; --spruce:#0f3a3a; --gold:#f2b705;
     --serif:"Source Serif 4", Georgia, Cambria, "Times New Roman", serif; --sans:system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
@@ -125,6 +197,23 @@
     </div>
   </section>
 
+  <section id="gift" class="panel" data-email-on hidden>
+    <h2 id="gift-heading">Want this in your inbox?</h2>
+    <p>I will send you the link in one email, so you can find it again.</p>
+    <form class="gift-form" data-gift-source="fact-checker" aria-labelledby="gift-heading" novalidate>
+      <label for="gift-email">Your email address</label>
+      <input id="gift-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" required aria-describedby="gift-error" placeholder="you@example.com">
+      <p class="gift-error" id="gift-error" hidden>Please type an email address like you@example.com.</p>
+      <label for="gift-name">First name (optional)</label>
+      <input id="gift-name" name="name" type="text" autocomplete="given-name" maxlength="40">
+      <div class="gift-trap" aria-hidden="true"><label>Leave this empty <input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+      <label class="gift-check"><input name="updates" type="checkbox"> <span>Also send me news about the book. (Optional)</span></label>
+      <button class="gold wide" type="submit">Email me the free Fact Checker</button>
+      <p class="gift-status" role="status" aria-live="polite"></p>
+      <p class="note">We keep your email address, and your name if you give it, in a private list. We use them to send this one email, and book news only if you tick the box. We don't sell or share them. Reply "unsubscribe" at any time.</p>
+    </form>
+  </section>
+
   <section class="panel">
     <h2>Do something about it</h2>
     <p>Find your state lawmakers and send them a short note. It is free.</p>
@@ -133,7 +222,7 @@
 
   <section class="note">
     <p><strong>How it decides.</strong> It compares your words with facts we read at the source: court records, the Federal Election Commission, state legislatures and news reports. It rates a claim only when your whole sentence matches one we have checked. If the words are different, it gives no rating and shows you the record instead. For other topics it gives no rating and shows what Wikipedia says.</p>
-    <p><strong>Your privacy.</strong> We don't save what you type or say. Words on other topics are sent to Wikipedia to search. If you use "Say it instead", your browser may send the sound to its maker to turn it into words. Words you look up at another fact checker go to that website. We count visits, button taps and which post or link brought people here. We don't collect names or addresses.</p>
+    <p><strong>Your privacy.</strong> We don't save what you type or say. Words on other topics are sent to Wikipedia to search. If you use "Say it instead", your browser may send the sound to its maker to turn it into words. Words you look up at another fact checker go to that website. We count visits, button taps and which post or link brought people here. <span data-email-off>We don't collect names or addresses.</span><span data-email-on hidden>We keep an email address only if you ask us to email you.</span></p>
     <p>Not legal advice. Published by AI Grandma Nona LLC. Made with AI tools and checked against the sources shown.</p>
   </section>
 </main>
@@ -141,6 +230,7 @@
 <script src="facts.js"></script>
 <script src="checker.js"></script>
 <script src="../js/counts.js"></script>
+<script src="../js/gift-email.js"></script>
 <script>
 (function () {
   "use strict";

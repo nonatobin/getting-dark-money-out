@@ -9,7 +9,8 @@
   var page = /\/fact-checker\//.test(location.pathname) ? "fact-checker" : "home";
   var source = "direct";
   try {
-    var tag = (new URLSearchParams(location.search).get("from") || "").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 24);
+    var q = new URLSearchParams(location.search);
+    var tag = (q.get("from") || q.get("utm_source") || "").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 24);
     if (tag) sessionStorage.setItem("dmo-from", tag);
     source = sessionStorage.getItem("dmo-from") || "direct";
   } catch (e) { /* private browsing: stay "direct" */ }

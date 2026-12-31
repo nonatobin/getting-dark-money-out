@@ -149,8 +149,8 @@
     },
     {
       id: "chk-beta",
-      title: "Join the Email List & Beta Tester group and share with one neighbor",
-      note: "Sign up in Section 02 to get Version 2 book updates and invite a civic-minded friend or club member to try the tool."
+      title: "Share this with one neighbor",
+      note: "Send a friend or club member the free Fact Checker or the Nevada workbook in Section 02."
     }
   ];
 
