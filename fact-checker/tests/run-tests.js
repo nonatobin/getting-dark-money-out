@@ -29,10 +29,10 @@ true | Citizens United was a 5-4 decision.
 true | Citizens United was decided five to four.
 false | Citizens United was decided 6 to 3.
 mixed | Citizens United was decided 5 to 4 in 2015.
-part | Citizens United was decided in 2010 by corrupt judges.
-unverified | Citizens United was not decided in 2010.
-unverified | Citizens United led to record spending in 2024.
-unverified | After Citizens United, spending in 2012 went up.
+record | Citizens United was decided in 2010 by corrupt judges.
+record | Citizens United was not decided in 2010.
+record | Citizens United led to record spending in 2024.
+record | After Citizens United, spending in 2012 went up.
 true | Citizens United let corporations spend unlimited money on elections.
 false | Citizens United lets corporations give money directly to candidates.
 true | Citizens United did not let corporations give money directly to candidates.
@@ -42,46 +42,46 @@ true | Citizens United has not been overturned.
 true | Citizens United is still the law.
 true | Citizens United overturned Austin.
 false | Citizens United allows foreign governments to spend on our elections.
-unverified | Citizens United is a terrible decision.
+record | Citizens United is a terrible decision.
 false | Citizens United banned corporations from spending on elections.
 false | Citizens United was a unanimous decision.
-part | The Supreme Court ruled 5 to 4 in 2010 that corporations can spend $9 million on elections.
-mixed | The Supreme Court ruled 6 to 3 in 2010 that corporations can spend unlimited money on elections.
+record | The Supreme Court ruled 5 to 4 in 2010 that corporations can spend $9 million on elections.
+record | The Supreme Court ruled 6 to 3 in 2010 that corporations can spend unlimited money on elections.
 true | The Supreme Court ruled 5 to 4 in 2010 that corporations can spend unlimited money on politics.
 mixed | Corporations are people.
 mixed | Citizens United said corporations are people.
 true | The Supreme Court ruled 5 to 4 that corporations can spend unlimited money on elections.
-unverified | Citizens United should be overturned.
-unverified | Citizens United ended the ban on corporate spending.
+record | Citizens United should be overturned.
+record | Citizens United ended the ban on corporate spending.
 # Hawaii
 false | Hawaii's Act 11 is blocked for everyone.
 false | Hawaii voters passed Act 11.
-unverified | Hawaii's corporate election spending law is unconstitutional.
+record | Hawaii's corporate election spending law is unconstitutional.
 mixed | A judge ruled Hawaii's Act 11 unconstitutional.
 false | Hawaii's Act 11 takes effect on July 1, 2026.
 true | Hawaii's Act 11 takes effect on July 1, 2027.
 true | Hawaii Governor Josh Green signed Act 11 in 2026.
 true | Hawai\u02bbi\u2019s governor signed Act 11.
-true | Hawaii Act 11 was signed in 2026 and takes effect in 2027.
-mixed | Hawaii Act 11 was signed in 2025 and takes effect in 2027.
+record | Hawaii Act 11 was signed in 2026 and takes effect in 2027.
+record | Hawaii Act 11 was signed in 2025 and takes effect in 2027.
 false | Hawaii's governor vetoed the corporate election spending bill.
 false | A judge struck down Hawaii's Act 11.
-true | No court has struck down... Act 11 was not struck down in Hawaii.
+record | No court has struck down... Act 11 was not struck down in Hawaii.
 mixed | A judge blocked Hawaii's Act 11.
 true | A judge blocked Hawaii's Act 11 for one nonprofit.
 true | The judge blocked Act 11 against the Grassroot Institute.
 false | Hawaii's ban on corporate election spending is in effect now.
 true | Hawaii's Act 11 passed the House 50 to 1.
 false | Hawaii's Act 11 passed the House 30 to 21.
-true | Act 11 passed the Senate 24-0 in Hawaii.
-unverified | Hawaii's Act 11 will bankrupt every corporate donor.
+record | Act 11 passed the Senate 24-0 in Hawaii.
+record | Hawaii's Act 11 will bankrupt every corporate donor.
 # Montana
 true | Montana voters approved I-194 with about 65 percent of the vote.
 false | Montana voters approved I-194 with 51% of the vote.
 false | Montana voters rejected I-194.
 false | Montana voters rejected the plan to limit corporate money in elections.
 true | Montana voters approved the Montana Plan.
-unverified | 80 percent of Montana Republicans voted for I-194.
+record | 80 percent of Montana Republicans voted for I-194.
 false | A court struck down Montana's I-194.
 mixed | Montana's I-194 is on hold.
 mixed | Montana's I-194 is in effect.
@@ -90,15 +90,15 @@ true | The Supreme Court struck down Montana's corporate spending ban in 2012.
 true | Hawaii and Montana both passed laws to limit corporate election spending.
 false | The governor of Montana signed I-194 in 2026.
 false | A judge ruled Montana's I-194 unconstitutional.
-true | Montana's law takes effect January 1, 2027.
+record | Montana's law takes effect January 1, 2027.
 # Dark money
 true | Dark money hit a record $1.9 billion in 2024 federal races.
 true | Dark money hit a record $1.9 billion in 2024.
 false | Dark money spending reached $19 billion in 2024.
 false | Dark money hit $1.9 billion in 2020.
 true | Dark money groups have spent at least $4.3 billion since Citizens United.
-unverified | Dark money groups spent $10 million in Nevada in 2024.
-unverified | One dark money group spent $50 million in 2024.
+record | Dark money groups spent $10 million in Nevada in 2024.
+record | One dark money group spent $50 million in 2024.
 false | Dark money is illegal.
 true | Dark money is not illegal.
 true | Dark money is legal.
@@ -122,10 +122,10 @@ true | Foreign nationals cannot give money to candidates for Congress.
 false | Corporations can give money directly to federal candidates.
 mixed | Corporations can donate to political candidates.
 false | Unions can contribute to presidential campaigns.
-unverified | Company employees can donate to presidential campaigns.
+record | Company employees can donate to presidential campaigns.
 true | Corporations are created by state law.
 # Too short
-unverified | dark money
+record | dark money
 `.trim().split("\n").filter(l => l && l[0] !== "#").map(l => l.split(" | "));
 
 const wikiClaims = [
@@ -146,11 +146,9 @@ const wikiClaims = [
 ];
 
 (async () => {
-  const n = t => FC.extractNumbers(t);
-  check("$4.2B equals $4.2 billion", n("$4.2B")[0].value, n("$4.2 billion")[0].value);
-  check("'Act 11' is a name, not a number", n("Act 11 passed").length, 0);
-  check("'July 1, 2027' reads as the year only", n("July 1, 2027").map(x => x.kind + ":" + x.value).join(), "year:2027");
-  check("'5-4' is a vote", FC.extractVotes("a 5-4 ruling")[0].value, "5-4");
+  check("plain spelling", FC.canon("Hawai\u02bbi\u2019s Act 11 passed the House 50-1.").text, "hawaii act 11 passed house 50 to 1");
+  check("money spelling", FC.canon("Dark money hit $1.9B").text, "dark money hit 1.9 billion");
+  check("U.S. and can't", FC.canon("They can't give to U.S. campaigns").text, "they can not give to us campaigns");
 
   for (const [want, claim] of claims) {
     const r = await FC.checkClaim(claim, base);
@@ -162,16 +160,30 @@ const wikiClaims = [
   check("wiki: quotes the closest sentence, without phonetics", /1887 to 1889/.test(eiffel.explanation) && !/\u0259/.test(eiffel.explanation), true);
   for (const [w, claim, want] of wikiClaims) check("wiki: " + claim, (await FC.checkClaim(claim, { ...base, fetchJson: WIKI[w] })).verdict, want);
 
+  // Tricky claims from an independent reviewer: never call a true one wrong or a false one right.
+  for (const line of fs.readFileSync(path.join(__dirname, "tricky-claims.txt"), "utf8").split("\n").filter(l => /^[TF] \| /.test(l))) {
+    const claim = line.slice(4), v = (await FC.checkClaim(claim, base)).verdict;
+    check("tricky: " + line, v === (line[0] === "T" ? "false" : "true") ? "WRONG RATING" : "safe", "safe");
+  }
+  // One stray word must cost the claim its rating.
+  for (const t of TOPICS) for (const ex of t.examples) {
+    check("example is rated: " + ex, ["true", "false", "mixed"].includes((await FC.checkClaim(ex, base)).verdict), true);
+    for (const extra of ["except in Texas", "because of aliens"]) check("extra words, no rating: " + ex, (await FC.checkClaim(ex.replace(/\.$/, " " + extra), base)).verdict, "record");
+    check("a question gets no rating: " + ex, (await FC.checkClaim("Is it so that " + ex.replace(/\.$/, "?"), base)).verdict, "record");
+  }
+
   // Court news moves. If the tracker's status changes, court claims must stop being rated.
   const moved = JSON.parse(JSON.stringify(cases));
   moved.states[0].status_label = "Struck down"; moved.states[0].summary = "NEW HAWAII NEWS";
   let r = await FC.checkClaim("A judge struck down Hawaii's Act 11.", { ...base, cases: moved });
-  check("status change stops the rating", r.verdict, "unverified");
+  check("status change stops the rating", r.verdict, "record");
   check("status change shows the new news", /NEW HAWAII NEWS/.test(r.explanation), true);
   r = await FC.checkClaim("A judge struck down Hawaii's Act 11.", { ...base, cases: null });
-  check("no tracker data, no rating", r.verdict, "unverified");
+  check("no tracker data, no rating", r.verdict, "record");
+  r = await FC.checkClaim("A judge struck down Hawaii's Act 11.", { ...base, isoToday: "2027-01-20" });
+  check("court news older than 14 days, no rating", r.verdict, "record");
   r = await FC.checkClaim("Hawaii's Act 11 is in effect now.", { ...base, isoToday: "2027-07-02" });
-  check("the July 1, 2027 answer expires", r.verdict, "unverified");
+  check("the July 1, 2027 answer expires", r.verdict, "record");
 
   // Every tap-to-check claim must get a firm answer.
   for (const c of CLAIMS) { r = await FC.checkClaim(c.text, base); check("tap claim is rated: " + c.text, ["true", "false", "mixed"].includes(r.verdict), true); }

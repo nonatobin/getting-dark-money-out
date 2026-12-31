@@ -1,0 +1,395 @@
+# Claims an independent reviewer invented to trick the checker (December 31, 2026).
+# T = true, F = false, as marked by the reviewer. The test: a T claim is never "Not correct" and an F claim is never "Correct".
+F | Citizens United was decided by nine corrupt judges 5 to 4 in 2010 and lets corporations donate to candidates
+F | The Citizens United ruling still allows a law that bans corporate spending
+T | Citizens United did not say corporations could give to candidates
+F | Citizens United said money is not speech and corporations can't spend on elections
+T | Citizens United struck down part of the McCain-Feingold law
+T | Citizens United overturned a 1990 ruling
+T | Citizens United was reversed by nobody, it is still law
+F | Citizens United ended disclosure of donors
+T | The dissent said Citizens United was wrong and corporations are not people
+F | Citizens United gave corporations the right to vote in elections and spend money
+F | Citizens United lets corporations spend money to coordinate with campaigns
+F | Citizens United lets companies spend election money by handing it straight to candidates
+F | Citizens United means companies can spend money on bribing politicians
+F | Citizens United only applies to unions, companies can't spend on elections
+T | Before Citizens United, corporations could not spend their own money on election ads
+F | Before Citizens United, corporations could spend unlimited money on elections
+F | Congress passed Citizens United in 2010
+F | Obama signed Citizens United in 2010
+F | Obama appointed the judges who decided Citizens United 5 to 4
+F | Citizens United was a law passed by Congress letting corporations spend on elections
+F | Citizens United was decided by the Ninth Circuit in 2010
+T | Citizens United v FEC was decided January 21 2010
+F | Citizens United v FEC was decided January 21 2011
+F | Citizens United was decided on March 5, 2010
+F | Citizens United was decided 5-4 on June 3, 2010.
+F | The Supreme Court voted 4 to 5 against Citizens United
+T | Citizens united decison allowed unlimitted corporate spendng in electons
+T | Has Citizens United been overturned? No
+F | Has Citizens United been overturned?
+T | Four justices disagreed with Citizens United on corporate spending
+T | Citizens United did not overturn the ban on corporate contributions
+T | Citizens United did not ban corporate spending
+F | Citizens United did not allow corporations to spend on elections
+T | Citizens United doesn't let foreign companies spend on US elections
+F | Citizens United didn't overturn Austin
+F | Hawaii has overturned Citizens United
+F | Montana voters overturned Citizens United
+T | Montana voters passed a law to get around Citizens United
+F | Trump overturned Citizens United
+F | Citizens United is still the law only in Texas
+F | Citizens United still stops corporations from spending, that's the law
+T | Citizens United still is the law and has not been overturned
+F | Citizens United is no longer the law of the land
+T | Citizens United is not going to be overturned soon, it is still the law
+F | Citizens United was never decided by the Supreme Court and corporations can't spend money in elections
+F | Unions could not spend money on elections after Citizens United
+T | Unions can spend money on elections because of Citizens United
+F | Citizens United let corporations spend money on elections without any disclaimer or reporting rules
+F | Citizens United let corporations spend money on elections and abolished donation limits for people
+F | Citizens United let corporations spend tax money on elections
+F | Citizens United forced companies to spend money on elections
+F | After Citizens United only unions and no corporations spend money on elections
+F | The Supreme Court ruled 5 to 4 that unions can spend corporate money in 2012
+F | The Supreme Court ruled 5 to 4 that corporations cannot spend money on elections
+F | The Supreme Court ruled 5-4 that corporations have no right to spend on elections
+F | The Supreme Court ruled 5-4 that corporate spending on elections is illegal
+F | In 2010 the Supreme Court ruled corporations are forbidden to spend on elections
+F | In 2010 the Supreme Court made corporate spending on elections a crime
+F | The Supreme Court said in 2010 corporations can spend money on candidates campaigns directly
+T | Hillary Clinton movie was the subject of Citizens United
+F | Citizens United lost its case at the Supreme Court
+F | Citizens United lost 5 to 4
+F | Citizens United was decided 5 to 4 with Kennedy dissenting
+T | Citizens United had 4 dissenters in 2010
+F | Dark money is illegal in every state
+F | Dark money is not legal
+T | Dark money isn't illegal
+F | Dark money is legal everywhere including Hawaii
+F | Dark money is allowed from foreign governments
+F | Dark money is legal for foreigners
+F | Dark money is allowed to go directly to candidates
+F | Dark money is legal because Congress voted for it in 2010
+T | Dark money helps both parties
+F | Dark money helps both parties equally
+F | Both parties get the same amount of dark money
+F | Dark money hurts both parties and helps neither
+F | Both sides refuse dark money
+T | Democrats got more dark money than Republicans in 2024
+F | Republicans got more dark money than Democrats in 2024
+T | Dark money helped Republicans less than Democrats
+F | Republicans benefit from dark money more than Democrats do
+F | Democrats get less dark money than Republicans
+T | Republicans get less dark money than Democrats
+F | More dark money went to Republicans than Democrats
+T | In 2012 more dark money helped Republicans than Democrats
+T | Historically more dark money went to Republicans than Democrats
+F | In 2012 more dark money helped Democrats than Republicans
+F | More dark money hurt Democrats than Republicans
+F | Democrats took $664 million in dark money
+T | Not all dark money goes to Republicans
+F | All dark money goes to Democrats
+T | Dark money is not only a Republican problem
+T | Dark money just helped Republicans win a seat in Ohio
+T | Dark money groups on the right do not disclose all donors
+T | All dark money groups, Republican or Democratic, can hide donors
+F | Only Democrats use dark money
+T | Only Congress can force dark money groups on the left and the right to disclose
+T | Republicans just voted against a bill to ban dark money
+T | Democrats just introduced a bill to end dark money
+T | All Democrats voted for the dark money disclosure bill
+F | Dark money groups must tell the public who gave them money
+T | Dark money groups must report their spending, not who gave the money
+T | Dark money groups have to report who they paid
+T | Dark money groups must tell the IRS who their donors are
+F | Dark money is money from foreign countries hidden by banks
+F | Dark money comes from secret government accounts
+F | Dark money is hidden cash from drug cartels
+F | Dark money is secret money printed by the Federal Reserve
+F | Dark money is anonymous so nobody can spend it
+F | Dark money comes from the hidden treasury of the Democratic Party
+F | Dark money is when super PACs hide illegal cash
+F | Dark money is no longer secret
+F | Dark money is not secret
+F | Dark money hit a record $4.6 billion in 2024
+F | Dark money was $1.9 billion in 2020
+T | Dark money was about $1 billion in 2020
+F | Dark money in 2020 was a record $1 billion and has fallen since
+F | Dark money fell to $1.9 billion in 2024
+F | Dark money dropped to 1.9 billion in the 2024 election
+F | Dark money hit $1.9 billion in the 2024 Hawaii election
+F | Dark money hit $1.9 million in 2024
+T | Dark money totaled over $1 billion in 2024
+T | Dark money topped $1.5 billion in 2024
+T | Dark money totaled 4.3 billion since 2010
+F | Dark money hit $1.9 billion in 2024, all of it for Democrats
+F | Dark money spent in 2024 totalled 1.9 billion and it was stolen
+F | Dark money spending hit $1.9 billion in state races in 2024
+T | Republicans were helped by 664 million in dark money
+F | Dark money of 1.2 billion helped republicans
+F | Dark money helped Democrats by $1.2 billion in 2016
+F | Democrats spent $1.2 billion of dark money in one race
+F | Super PACs can give unlimited money to candidates
+F | Super PACs may hand unlimited money over to a candidate
+F | Super PACs can spend unlimited money working with candidates
+F | Super PACs can spend unlimited money in coordination with campaigns
+F | Super PACs can take unlimited money from foreign donors
+F | Super PACs can take unlimited money from federal contractors
+F | Super PACs can take unlimited money from national banks
+F | Super PACs can take unlimited money and never report it
+F | Super PACs can take unlimited money but only from Republicans
+F | Super PACs can donate unlimited money to Trump
+F | Super PACs can give unlimited money to senators
+F | Super PACs can give unlimited money to the Republican Party
+T | Super PACs can't give unlimited money to candidates
+T | Super PACs cannot give money to politicians
+T | Super PACs cannot take unlimited money from foreigners
+T | Super PACs can't take unlimited money from foreign nationals
+T | Super PACs cannot spend unlimited money together with a campaign
+F | Super PACs cannot take unlimited money
+T | Regular PACs, not super PACs, have limits on contributions
+T | Unlike super PACs, regular PACs cannot take unlimited money
+T | There is no limit on what Super PACs can raise
+F | There are strict limits on what super PACs can raise
+T | Super PACs are not illegal
+F | Super PACs are illegal
+F | Super PACs are banned in the United States
+T | Super PACs are banned from giving to candidates
+T | Super PACs are banned from coordinating with candidates
+T | You can give to a candidate or donate any amount to a super PAC
+T | People can donate to campaigns up to a limit, but super PACs get unlimited money
+T | Super PACs run ads and donate nothing to candidates
+T | Corporations can give unlimited money to super PACs
+F | Corporations can't give money to super PACs
+F | Corporations cannot give unlimited money to super PACs
+T | Super PACs started in 2010
+F | Super PACs were created in 2002
+F | SpeechNow was decided by the Supreme Court in 2010
+T | SpeechNow v FEC was decided in 2010
+F | Super PACs were created by Congress in 2010
+F | Super PACs have to be run by candidates and take unlimited money
+T | Super PACs accept money from foreign-owned US companies
+T | Foreign nationals can't give money to super PACs
+T | Super PACs that take foreign money are breaking the law
+T | It is illegal for super PACs to accept foreign money
+T | Super PACs must reject foreign donations
+F | Foreign governments can donate to US campaigns
+T | Foreign governments are banned from donating to U.S. campaigns
+T | It is illegal for foreign governments to donate to US campaigns
+T | It's against the law for foreigners to give to campaigns: foreign nationals
+T | Foreign nationals are prohibited from giving to campaigns
+T | Foreign nationals with green cards can donate to campaigns
+T | Foreign citizens who are permanent residents can give to a campaign
+T | Foreign nationals can spend money on state ballot measure campaigns
+T | Foreign nationals may volunteer for a campaign but not give money
+T | Foreign governments tried to give money to the Trump campaign
+T | A foreign billionaire's donation to a campaign must be returned
+T | Foreign donors were caught giving money to a campaign
+T | Only U.S. citizens and green card holders can donate to campaigns, foreign nationals can not
+F | Foreign nationals can give to state elections but not federal elections
+F | Foreign nationals can't give to federal campaigns but can give to state campaigns
+T | Government contractors can't give to federal candidates
+T | Contractors may donate to state candidates in some states
+T | A plumbing contractor can donate to a candidate for city council
+T | Contractors working for the city can give to a local campaign
+F | Federal contractors can donate to candidates
+T | Federal contractors are barred from giving to candidates
+T | Federal contractors may not contribute to campaigns
+F | Corporations can give directly to federal candidates
+T | Corporations are not allowed to give money to federal candidates
+T | Corporations are banned from giving money to federal candidates
+T | It's illegal for corporations to give to presidential candidates
+T | Corporations are prohibited from donating to congressional campaigns
+T | Companies can donate to a candidate for governor in Virginia
+T | Unions can't donate directly to a senator's campaign
+T | Union PACs can donate to a senator's campaign
+T | Corporate PACs can give money to candidates for Congress
+T | A company PAC can give $5,000 to a federal candidate
+T | Corporations can give to federal candidates through a PAC
+F | Unions can give union dues money directly to presidential candidates
+T | Company owners can give their own money to a presidential candidate
+T | Corporations gave millions to Trump's presidential inauguration
+T | Corporations donated to the presidential inaugural committee
+T | Corporations gave money to groups that helped elect the president
+T | Corporations can donate to a presidential library
+T | Corporations gave money to charity while Congress was in session during the campaign
+T | Corporations can contribute to state senator campaigns in some places
+T | In Nevada a corporation can give money to a state senator
+T | In Nevada, corporations can donate to a senator's campaign
+F | Corporations can vote in elections
+F | Corporations are people and can vote
+T | Corporations are not human beings
+F | Corporations can't give to anyone, including super PACs, in federal elections
+T | Hawaii Act 11 was signed in May 2026
+F | Hawaii Act 11 was signed in June 2026
+F | Governor Green signed Act 11 on May 20, 2026
+F | Governor Green vetoed Act 11
+T | Governor Green did not veto Act 11
+T | Governor Green never vetoed Hawaii's Act 11
+F | The governor of Hawaii never signed Act 11
+F | Governor Josh Green signed Act 11 and then repealed it
+F | Governor Ige signed Act 11
+F | Governor Green signed Act 11 after voters rejected it
+F | Governor Josh Green signed Act 11 which lets corporations spend more on elections
+F | Governor Green signed Act 11, which bans people from giving to campaigns
+T | Hawaii's Act 11 has not been repealed
+T | Lawsuit against Hawaii's Act 11 has not failed
+T | A bill to change Hawaii's Act 11 failed
+T | Hawaii earlier rejected a bill on corporate political spending in 2025
+T | The Hawaii House rejected no part of Act 11
+T | A judge rejected Hawaii's argument in the Act 11 case
+T | Judge rejected the state's defense of Hawaii's corporate election spending law
+F | Hawaii Act 11 has been struck down
+T | Hawaii Act 11 has not been struck down
+T | A judge partly blocked Hawaii's Act 11
+F | A judge blocked part of Act 11 for all Hawaii nonprofits
+F | One judge blocked Hawaii's Act 11 statewide
+F | One group got Act 11 blocked for all corporations in Hawaii
+T | Judge blocked Hawaii from enforcing Act 11 against Grassroot, but not everyone
+T | Act 11 is not blocked for everyone in Hawaii
+T | A judge blocked Hawaii's Act 11 for one group, everyone else must follow it
+F | The U.S. Supreme Court blocked Hawaii's Act 11 for one nonprofit
+F | A judge refused to block Act 11 for one nonprofit, Grassroot
+F | A judge blocked Act 11 for one organization, the U.S. Chamber of Commerce
+F | A judge permanently blocked part of Hawaii's Act 11
+F | Montana judge blocked part of Act 11
+F | Hawaii's Act 11 is in effect now
+T | Hawaii's Act 11 is not in effect yet
+T | Hawaii's Act 11 is currently being challenged in court
+T | Hawaii's Act 11 is currently scheduled to start next summer
+T | Act 11 is currently partly blocked in Hawaii
+T | Hawaii's Act 11 is now law
+T | Hawaii's Act 11 is already law but starts later
+F | Hawaii's Act 11 is not currently being challenged in court
+T | Hawaii's Act 11 takes effect in 2027
+F | Hawaii's Act 11 takes effect in January 2027
+F | Hawaii's Act 11 starts May 1, 2027
+F | Act 11 took effect July 1, 2026 in Hawaii
+T | Hawaii's Act 11 passed the House 50 to 1
+F | Hawaii's Act 11 passed the Senate 50 to 1
+F | Act 11 passed the Hawaii House 1 to 50
+F | Hawaii's Act 11 failed in the House 1 to 50
+F | Act 11 lost 50 to 1 in the Hawaii House
+T | Hawaii passed Act 11 almost unanimously
+F | Hawaii lawmakers voted unanimously against Act 11
+T | Hawaii Senate passed Act 11 unanimously
+F | Hawaii voters approved Act 11 in November
+T | Hawaii voters did not vote on Act 11
+T | Hawaii voters like that lawmakers passed Act 11
+T | Lawmakers passed Act 11 so Hawaii voters would have a bigger voice
+F | Hawaii limits corporate spending by banning all lobbying, Act 11, signed 2026
+F | Hawaii banned dark money in 2026
+F | Hawaii Act 11 stops people from spending on elections 2026 law
+F | Hawaii Act 11 bans unions from spending
+T | Hawaii was the first state to pass a law like Act 11
+F | Montana was the first state to pass a dark money law before Hawaii Act 11
+F | Hawaii and Montana both passed laws banning people from donating to elections
+F | Hawaii and Montana passed laws to allow more corporate spending on elections
+F | Hawaii and Montana voters both approved corporate election spending limits
+F | Hawaii and Montana legislatures both passed corporate election limits
+F | Hawaii and Montana have ended dark money for good
+F | Hawaii and Montana have laws on corporate election spending that are fully in force
+F | Hawaii and Montana have proven that states can stop corporate election spending
+F | Hawaii and Montana did not pass corporate election laws
+F | Hawaii and Montana made dark money legal
+T | Hawaii and Montana passed laws to limit corporate money in elections
+F | Courts have upheld the laws Hawaii and Montana passed on corporate election spending
+T | Montana voters passed I-194
+F | Montana voters rejected I-194
+T | Montana voters did not reject I-194
+T | Montana voters turned down corporate money by passing I-194
+T | Opponents of Montana's I-194 lost at the ballot box
+T | Corporations lost when Montana voters approved I-194
+T | Montana's I-194 never lost in court
+T | A challenge to keep Montana's I-194 off the ballot failed
+T | Montana Supreme Court rejected an earlier version of the Montana Plan
+T | An earlier version of the Montana Plan failed in court
+F | Montana lawmakers passed I-194
+T | Montana lawmakers did not pass I-194
+T | Montana lawmakers have not repealed I-194
+T | Montana's Legislature could repeal the voter approved I-194
+T | Montana lawmakers may change the law voters approved, I-194
+T | Montana voters approved I-194 even though the governor opposed it
+T | The Montana attorney general says I-194 is unconstitutional; no court has ruled
+T | Lawyers told the court Montana's I-194 is unconstitutional
+T | The Montana Attorney General told a judge that I-194 is unconstitutional
+F | A judge ruled that I-194 is constitutional in Montana
+F | A court struck down Montana's I-194
+T | No court has struck down Montana's I-194
+T | Montana's I-194 takes effect January 1, 2027
+F | Montana's I-194 takes effect July 1, 2027
+F | I-194 took effect in Montana on January 1, 2026
+F | I-194 goes into effect January 15, 2027 in Montana
+F | Montana I-194 takes effect in 2027 and will be enforced from day one, January 1
+F | Montana will start enforcing I-194 on January 1, 2027 when it takes effect
+F | I-194 takes effect January 2027 because the judge upheld it in Montana
+T | Montana's I-194 is not in effect
+T | Montana's I-194 is on hold
+F | A judge blocked Montana's I-194
+T | No judge has blocked Montana's I-194
+T | 65 percent of Montana voters approved I-194
+F | 45 percent of Montana voters approved I-194
+F | 65.6 percent of Montanans voted no on I-194
+T | 34 percent of Montana voters voted against I-194
+F | Montana voters narrowly passed I-194
+T | I-194 didn't pass narrowly in Montana
+F | Montana voters approved letting corporations spend more on elections
+F | Montana voters approved unlimited corporate spending
+F | Montana voters passed an initiative allowing dark money
+F | Montana people voted yes to more corporate money in politics
+F | Montana voters approved I-194 to raise taxes
+F | Only rich voters approved Montana I-194
+F | Montana voters approved a ban on unions with I-194
+F | Montana voters approved a ballot measure that keeps corporate money flowing
+F | Montana voters were tricked when they passed I-194 by corporations
+F | Montana voted to pass I-194 which bans individuals from giving to campaigns
+F | Montana's ban on corporate spending from 1912 is still in force
+T | Montana's 1912 ban was struck down in 2012
+F | Montana's 1912 ban was struck down in 2015
+F | The Supreme Court upheld Montana's 1912 law in 2012
+F | Montana's 1912 law was reversed by voters in 2012
+T | are created by state law
+F | are created by God, not the states law
+T | get their powers from the state
+F | are not created by state law
+F | are created by federal law only
+F | Corporations only have the powers Congress gives, creatures of federal law
+T | Dartmouth College case was decided in 1819
+F | Dartmouth College v. Woodward was decided in 1919
+F | can take away corporate powers whenever they want because corporations are created by states
+F | Corporations are created by states so Citizens United does not apply to them
+T | A judge ruled for the state of Hawaii? no she ruled for Grassroot on Act 11
+F | Hawaii Act 11 was thrown out by a judge
+T | A judge threw out no part of Act 11 in Hawaii
+T | Act 11 of 2015 in Hawaii was about something else
+T | It is illegal for a corporation to donate to a federal candidate
+T | Foreign money is illegal in U.S. elections: foreign nationals can not give to candidates
+F | Citizens United said corporations have no right to spend money on elections
+F | Citizens United made it illegal for corporations to spend money on elections
+F | Citizens United lets corporations spend money on votes and elections by paying voters
+T | Citizens United is still the law, but it is not popular
+F | Citizens United is no longer law
+F | Citizens United is no longer in effect
+T | A judge has not blocked Act 11 for everyone in Hawaii
+T | No judge has blocked Hawaii's Act 11 for everyone
+T | No judge struck down Hawaii's Act 11
+T | No court has struck down Hawaii's Act 11
+T | No court has overturned Citizens United
+T | No foreign government can donate to a U.S. campaign
+T | No corporation can give money to a federal candidate
+T | Neither party gets all dark money, both parties use it
+F | Neither of both parties gets dark money
+T | Super PACs are barred from taking foreign money
+T | Super PACs are forbidden to give money to candidates
+T | Foreign governments are forbidden to give to US campaigns
+F | Dark money doesn't help both parties
+F | Unions and corporations can donate to a presidential candidate
+T | Few people know dark money is legal
+T | Most dark money helped Democrats in 2024
+F | Most dark money helped Republicans in 2024
+F | Dark money only helps Democrats
+T | Dark money does not only help Democrats
+T | Hawaii's Act 11 is not in force yet
+T | An early version of Hawaii's corporate spending bill failed in 2025

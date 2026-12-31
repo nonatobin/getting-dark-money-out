@@ -48,11 +48,12 @@
   .claims button { width:100%; text-align:left; background:var(--tint); border-color:var(--edge); font-weight:600; }
   #result { border:2px solid var(--ink); scroll-margin-top:.6rem; }
   #result h2 { font-size:1.1rem; margin-top:1.2rem; }
+  summary { min-height:48px; padding:.7rem 0; cursor:pointer; text-decoration:underline; }
   .badge { display:inline-block; font-size:1.35rem; font-weight:800; padding:.25rem .8rem; border-radius:5px; }
   .v-true, .v-likely-true { background:#d9f0e2; color:#0f3d24; }
   .v-false, .v-likely-false { background:#f7dcdc; color:#6d0f1c; }
   .v-mixed, .v-part { background:#f5e6c4; color:#4d3203; }
-  .v-unverified { background:#e6e2d6; color:#2d2924; }
+  .v-unverified, .v-record { background:#e6e2d6; color:#2d2924; }
   .quote { color:var(--soft); }
   .links { margin:.3rem 0; padding-left:1.2rem; }
   .links li { margin:.5rem 0; }
@@ -86,10 +87,11 @@
     <p id="speakMsg" class="note" role="status" aria-live="polite"></p>
   </section>
 
-  <section id="result" class="panel" tabindex="-1" aria-live="polite" hidden>
+  <section id="result" class="panel" tabindex="-1" aria-label="Answer" hidden>
     <span id="badge" class="badge"></span>
     <p id="claimShown" class="quote"></p>
     <p id="explain"></p>
+    <div id="exampleBox" hidden><h2>Claims like this that we have checked</h2><ul id="examples" class="claims"></ul></div>
     <div id="sourceBox"><h2>Where this comes from</h2><ul id="sources" class="links"></ul></div>
     <div class="row">
       <button id="readBtn" type="button">Read it to me</button>
@@ -97,8 +99,8 @@
       <button id="overBtn" type="button">Check another</button>
     </div>
     <p id="shareMsg" class="note" role="status" aria-live="polite"></p>
-    <details><summary class="note">Look it up at other fact checkers</summary>
-      <p class="note">These open a search. They are not answers.</p>
+    <details><summary>Look it up at other fact checkers</summary>
+      <p class="note">These open a search on another website, using the words you typed. They are not answers.</p>
       <ul id="yourself" class="links"></ul>
     </details>
   </section>
@@ -114,7 +116,7 @@
     <div>
       <div class="words">
         <h2>The story behind these answers</h2>
-        <p>Hawaii and Montana found a new way to pull corporate money out of elections. <em>Getting Dark Money Out</em> explains how it works, in plain English, for readers of any party.</p>
+        <p>Hawaii and Montana are trying a new way to pull corporate money out of elections. <em>Getting Dark Money Out</em> explains the idea in plain English, for readers of any party.</p>
       </div>
       <div class="row">
         <a class="btn gold" id="fc-kindle" href="https://www.amazon.com/dp/B0HTK9T9HQ" target="_blank" rel="noopener">Get the Kindle book</a>
@@ -130,8 +132,8 @@
   </section>
 
   <section class="note">
-    <p><strong>How it decides.</strong> It compares your words with facts we read at the source: court records, the Federal Election Commission, state legislatures and news reports. It says "Correct" only when a source says the same thing. For other topics it compares dates and numbers with Wikipedia. When it is not sure, it says "Can't verify".</p>
-    <p><strong>Your privacy.</strong> We don't save what you type or say. Words on other topics are sent to Wikipedia to search. If you use "Say it instead", your browser may send the sound to its maker to turn it into words. We count visits and button taps, not people.</p>
+    <p><strong>How it decides.</strong> It compares your words with facts we read at the source: court records, the Federal Election Commission, state legislatures and news reports. It rates a claim only when your whole sentence matches one we have checked. If the words are different, it gives no rating and shows you the record instead. For other topics it can check simple dates against Wikipedia.</p>
+    <p><strong>Your privacy.</strong> We don't save what you type or say. Words on other topics are sent to Wikipedia to search. If you use "Say it instead", your browser may send the sound to its maker to turn it into words. Words you look up at another fact checker go to that website. We count visits, button taps and which post or link brought people here. We don't collect names or addresses.</p>
     <p>Not legal advice. Published by AI Grandma Nona LLC. Made with AI tools and checked against the sources shown.</p>
   </section>
 </main>
@@ -195,6 +197,8 @@
       $("badge").textContent = r.label;
       $("claimShown").textContent = "\u201c" + r.claim + "\u201d";
       $("explain").textContent = r.explanation;
+      $("examples").replaceChildren.apply($("examples"), r.examples.filter(function (x) { return x !== r.claim; }).map(claimButton));
+      $("exampleBox").hidden = !r.examples.length;
       $("sources").replaceChildren.apply($("sources"), r.sources.map(li));
       $("sourceBox").hidden = !r.sources.length;
       $("yourself").replaceChildren.apply($("yourself"), r.checkYourself.map(li));
@@ -203,18 +207,24 @@
       $("result").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
       $("result").focus({ preventScroll: true });
       count("check", tryId ? "tap-" + tryId : r.basis);
+    }).catch(function () {
+      $("speakMsg").textContent = "Something went wrong. Please try again.";
     }).finally(function () { btn.disabled = false; btn.textContent = "Check it"; });
+  }
+
+  // A button that fills in a claim and checks it. Claims with an id can also be opened by link.
+  function claimButton(text) {
+    var item = document.createElement("li"), b = document.createElement("button");
+    var known = window.FACTS.CLAIMS.filter(function (c) { return c.text === text; })[0];
+    b.type = "button"; b.textContent = text;
+    b.addEventListener("click", function () { $("claim").value = text; check(text, known && known.id); });
+    item.appendChild(b); return item;
   }
 
   $("checkBtn").addEventListener("click", function () { check($("claim").value); });
   $("claim").addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); check(this.value); } });
 
-  window.FACTS.CLAIMS.forEach(function (c) {
-    var item = document.createElement("li"), b = document.createElement("button");
-    b.type = "button"; b.textContent = c.text;
-    b.addEventListener("click", function () { $("claim").value = c.text; check(c.text, c.id); });
-    item.appendChild(b); $("claims").appendChild(item);
-  });
+  window.FACTS.CLAIMS.forEach(function (c) { $("claims").appendChild(claimButton(c.text)); });
 
   var Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
   $("speakBtn").addEventListener("click", function () {
@@ -223,7 +233,7 @@
     rec.lang = "en-US"; rec.interimResults = false;
     $("speakMsg").textContent = "Listening. Say what you heard.";
     rec.onresult = function (e) { heard = true; $("claim").value = e.results[0][0].transcript; $("speakMsg").textContent = "Is that right? Fix it if you need to, then tap Check it."; };
-    rec.onerror = function () { heard = true; $("speakMsg").textContent = "I couldn't hear that. Please try again, or type it."; };
+    rec.onerror = function (e) { heard = true; $("speakMsg").textContent = e.error === "not-allowed" ? "Your browser is not letting this page use the microphone. Please type it in the box." : "I couldn't hear that. Please try again, or type it."; };
     rec.onend = function () { if (!heard) $("speakMsg").textContent = "I didn't hear anything. Please try again, or type it."; };
     try { rec.start(); } catch (e) { $("speakMsg").textContent = "Please type in the box."; }
   });
@@ -232,9 +242,13 @@
   $("readBtn").addEventListener("click", function () {
     if (!current) return;
     if (speechSynthesis.speaking) { hush(); return; }
-    var u = new SpeechSynthesisUtterance(current.result.label + ". " + current.result.explanation);
-    u.rate = 0.9; u.onend = u.onerror = hush;
-    speechSynthesis.speak(u);
+    // One sentence at a time, because some browsers cut off long readings.
+    var parts = (current.result.label + ". " + current.result.explanation).split(/(?<=[a-z0-9)"][.!?])\s+(?=[A-Z("])/);
+    parts.forEach(function (p, i) {
+      var u = new SpeechSynthesisUtterance(p);
+      u.rate = 0.9; if (i === parts.length - 1) u.onend = hush;
+      speechSynthesis.speak(u);
+    });
     this.textContent = "Stop reading";
   });
 

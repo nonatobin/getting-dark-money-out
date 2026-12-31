@@ -22,7 +22,8 @@ If nobody has checked for more than 14 days, the page tells readers so.
 
 `fact-checker/` is the free Fact Checker at https://nonatobin.github.io/getting-dark-money-out/fact-checker/. It needs no keys and no AI calls.
 
-* `facts.js`: the checked facts and their sources. Link only pages you have opened and read.
-* `checker.js`: the checking logic. `tests/run-tests.js`: run `node fact-checker/tests/run-tests.js` before publishing.
-* Court status comes from `data/cases.json`. If a `status_label` there changes, the Fact Checker stops rating court claims about that state and shows the new summary, until the matching `needsStatus` rules in `facts.js` are updated.
+* `facts.js`: the checked facts, their sources, and the exact sentence forms that get a rating. Link only pages you have opened and read.
+* `checker.js`: the checking logic. A claim is rated only when the whole sentence matches a form. Any leftover word means no rating, and the reader sees the record and similar claims we have checked.
+* `tests/run-tests.js`: run `node fact-checker/tests/run-tests.js` before publishing. `tests/tricky-claims.txt` holds claims an independent reviewer wrote to trick it. Add any wrong rating people report.
+* Court status comes from `data/cases.json`. Court claims are rated only while the `status_label` there is the one the form expects and `last_checked` is no more than 14 days old. After that the page shows the latest summary with no rating.
 * `js/counts.js` counts visits, claims checked and book taps with no personal details. Add `?from=facebook` (or `linkedin`, `x`, `instagram`, `tiktok`, `email`) to a link to see which post brought people. `?try=one-party` opens a ready-made claim; the ids are in `CLAIMS` in `facts.js`.

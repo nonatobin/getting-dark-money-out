@@ -2,15 +2,18 @@
  * Facts for the Fact Checker. Every source below was opened and read on December 25 or 31, 2026.
  *
  * Each topic has:
- *   match   word groups; a claim belongs to the topic when every group has a hit
- *   rules   whole-claim answers, tried in order ("all" must match, "none" must not)
- *   years, votes, amounts, percents   numbers to compare
- *   known   extra words that are fine to see in a claim about this topic
- *   record  what the record says, in plain words
+ *   match     patterns that show a claim is about this topic
+ *   forms     whole-sentence patterns. A claim is rated only when one of these matches it from the
+ *             first word to the last. checker.js first rewrites the claim in one plain spelling:
+ *             lower case, no "a", "an" or "the", no 's, "can't" as "can not", "50-1" as "50 to 1",
+ *             "$1.9B" as "1.9 billion", "U.S." as "us", "I-194" as "i 194".
+ *   record    what the record says, shown when a claim is about the topic but is not rated
+ *   examples  claims that do get a rating, offered as buttons
  *
- * Court status comes from ../data/cases.json. A rule with "needsStatus" is used only while the
- * tracker still shows that status. When the tracker changes, the checker stops rating those
- * claims and shows the tracker's new summary until someone updates the rule.
+ * Adding a form: keep it narrow, then run tests/run-tests.js. Never add a form that ends in a wildcard.
+ *
+ * Court status comes from ../data/cases.json. A form with "needsStatus" is used only while the
+ * tracker shows that status and was checked in the last 14 days. After that, no rating.
  */
 (function (root) {
   "use strict";
@@ -36,246 +39,247 @@
     tracker: { title: "This site's Montana and Hawaii court tracker, with links to each case", url: "../index.html#section-courts", date: "" }
   };
 
-  var CORP = /\b(corporation|corporations|corporate|company|companies|business|businesses|compan(y|ies)'s)\b/;
-  var GIVE = /\b(give|gives|giving|gave|donate|donates|donated|donating|donation|donations|contribute|contributes|contributed|contributing|contribution|contributions)\b/;
-  var CANDIDATE = /\b(candidate|candidates|campaign|campaigns|politician|politicians|congressman|congresswoman|senator|senators|president|presidential)\b/;
-  var FEDERAL = /\b(federal|federally|congress|congressional|congressman|congresswoman|u\.?s\.? (senate|house)|senate candidate|senator|president|presidential|citizens united)\b/;
-  var OVERTURNED = /\b(overturned|reversed|repealed|struck down|thrown out|no longer|undone|gone|cancell?ed|void)\b/;
-  var STRUCK = /\b(struck down|strikes down|overturned|overturns|thrown out|threw out|voided|killed|invalidated)\b/;
-  var UNCONST = [/\bunconstitutional\b/, /\b(judge|court|courts|ruled|declared|found|held)\b/];
-  var BLOCKED = /\b(block|blocked|blocks|blocking|on hold|halted|paused|stopped|frozen|injunction|suspended)\b/;
-  var IN_EFFECT = /\b(in effect|in force|being enforced|is enforced|already (applies|started|law)|now (applies|bans|stops)|is now (the )?law|currently)\b/;
+
+  // Small shared pieces for the patterns.
+  var P = {
+    CU: "citizens united(?: v (?:fec|federal election commission))?(?: (?:decision|ruling|case))?",
+    SC: "(?:us )?supreme court",
+    CORP: "(?:big )?(?:corporations|companies|businesses)(?: and unions)?",
+    OWNSPEND: "spend (?:unlimited |as much )?(?:money )?(?:as they want )?(?:on|in) (?:us |our )?(?:elections|politics|election ads|political ads)",
+    GIVE: "(?:legally )?(?:give|donate|contribute)(?: money)?(?: directly| straight)? to",
+    GIVING: "(?:giving|donating|contributing)(?: money)?(?: directly| straight)? to",
+    BAN: "(?:not allowed|not permitted|forbidden|prohibited|banned|barred)(?: to| from)",
+    FOREIGN: "foreign (?:governments|nationals|countries)",
+    ANYRACE: "(?:us |american |our |federal |political )*(?:campaigns|elections|candidates|politicians)(?: for (?:congress|president|senate))?",
+    FEDRACE: "(?:federal (?:candidates|campaigns)|candidates for (?:congress|president|senate|federal office)|presidential (?:candidates|campaigns)|congressional (?:candidates|campaigns))",
+    TAKE: "(?:legally )?(?:take|accept|raise|get|receive|collect)(?: in)?",
+    ONEPARTY: "(?:republicans|democrats|republican party|democratic party|gop|left|right|one party|one side)",
+    HELP: "(?:helps|benefits|supports|backs|favors|goes to|helped|benefited|supported|backed|favored|went to)",
+    ACT: "(?:hawaii )?act 11|hawaii (?:new )?(?:law|ban) on corporate (?:election |political |campaign )?(?:spending|money)(?: in elections)?|hawaii (?:new )?corporate (?:election |political |campaign )?spending (?:law|ban)",
+    I194: "(?:montana )?(?:(?:i|initiative|ballot initiative) 194|montana plan|new montana law|montana new law)",
+    JUDGE: "(?:federal |us )?(?:judge|court)",
+    MANYBLOCK: "(?:for everyone|for everybody|for all corporations|for all companies|entirely|completely)"
+  };
+  // F("...") builds a pattern that must match the whole claim. {CU} and the like are filled in from P.
+  function F(text) {
+    return new RegExp("^(?:" + text.replace(/\{([A-Z][A-Z0-9]*)\}/g, function (_, k) { if (!P[k]) throw new Error("No piece " + k); return "(?:" + P[k] + ")"; }) + ")$");
+  }
+  function yes(patterns, say, more) { return make("true", patterns, "This matches the record. " + say, more); }
+  function no(patterns, say, more) { return make("false", patterns, "This does not match the record. " + say, more); }
+  function partly(patterns, say, more) { return make("mixed", patterns, say, more); }
+  function make(verdict, patterns, say, more) {
+    return [].concat(patterns).map(function (p) { return Object.assign({ re: F(p), verdict: verdict, say: say }, more || {}); });
+  }
+  // A form with a year, vote or amount in it. "judge" compares it and returns the verdict, or null for no rating.
+  function judged(patterns, judge, more) { return [].concat(patterns).map(function (p) { return Object.assign({ re: F(p), judge: judge }, more || {}); }); }
+  function rate(ok, say) { return ok ? { verdict: "true", say: "This matches the record. " + say } : { verdict: "false", say: "This does not match the record. " + say }; }
+  function flat(list) { return [].concat.apply([], list); }
+
+  var CU_SAY = "The U.S. Supreme Court decided Citizens United v. Federal Election Commission on January 21, 2010. The vote on corporate spending was 5 to 4.";
+  var CU_LIMIT = "The Court ruled that the government may not ban independent political spending by corporations and unions. They still may not give money directly to federal candidates.";
+  var CU_LAW = "Citizens United, decided in 2010, is still the law. We found no ruling or amendment that undoes it, as of December 31, 2026. Hawaii's and Montana's new laws are being argued in court right now because of it.";
+  var FOREIGN_SAY = "Federal law bars foreign nationals from giving or spending money in federal, state or local candidate elections. People with green cards may give. State rules on ballot measures differ.";
+  var CORP_FED = "Corporations and unions may not give their own money directly to federal candidates. They may spend on their own, or give to a Super PAC.";
+  var SP_IND = "Super PACs may accept unlimited contributions from people, corporations and unions, as long as they spend the money independently of candidates.";
+  var SP_GIVE = "A Super PAC is a committee that spends only on its own, apart from candidates. That is why it may take unlimited money.";
+  var SP_FOREIGN = "Super PACs may not accept money from foreign nationals.";
+  var DM_LEGAL = "Dark money is mostly legal. Certain nonprofits can spend on elections without naming their donors.";
+  var DM_BOTH = "Dark money backs both parties. In 2024 federal races, about $1.2 billion helped Democrats and about $664 million helped Republicans.";
+  var ACT_SIGNED = "Governor Josh Green signed Act 11 on May 14, 2026.";
+  var ACT_STARTS = "Act 11 is signed, but it is not set to start until July 1, 2027.";
+  var ACT_VOTES = "The final votes on Act 11 were 24 to 0 in the Senate and 50 to 1 in the House.";
+  var MT_VOTE = "Montana voters approved Initiative 194 in November 2026. About 65.6 percent voted yes and 34.4 percent voted no.";
+  var HI = { needsStatus: "Partly blocked", status: true, sources: [SRC.hiCourt, SRC.tracker] };
+  var MT = { needsStatus: "On hold", status: true, sources: [SRC.mtHold, SRC.mtHearing, SRC.tracker] };
 
   var TOPICS = [
     {
       id: "corporate-people",
       name: "Are corporations people?",
-      match: [["corporations are people", "corporation is a person", "corporations are persons", "corporations are not people", "corporations aren't people", "companies are people", "corporations people"]],
-      rules: [
-        { all: [/./], verdict: "mixed", negated: "mixed",
-          say: "It depends what you mean. Federal law says the word \"person\" includes corporations and other groups, unless the context shows otherwise. That is a legal shortcut, so a company can be sued or sign a contract. It does not mean a corporation is a human being.", sources: [SRC.usc] }
-      ],
-      record: "Federal law says the word \"person\" includes corporations, unless the context shows otherwise.",
+      match: [/\b(corporations?|compan(y|ies))\b[^.]{0,20}\b(people|persons?)\b/, /^(?!.*(citizens united|montana|hawaii|dark money|super pac|give|donat|contribut)).*$/],
+      forms: partly(["(?:{CU} (?:says|said|ruled|decided)(?: that)? )?(?:corporations|companies) (?:are|are legally|are not|count as) (?:people|persons)", "corporation is(?: not)?(?: legally)? person"],
+        "It depends what you mean. Federal law says the word \"person\" includes corporations and other groups, unless the context shows otherwise. That is a legal shortcut, so a company can be sued or sign a contract. It does not mean a corporation is a human being."),
+      record: "Federal law says the word \"person\" includes corporations, unless the context shows otherwise. That is a legal shortcut. It does not mean a corporation is a human being.",
+      examples: ["Corporations are people."],
       sources: [SRC.usc]
     },
     {
       id: "montana-1912",
       name: "Montana's 1912 law",
-      match: [["montana"], ["1912", "corrupt practices", "american tradition", "bullock", "2012"]],
-      years: [
-        { value: 2012, cue: /struck|reversed|overturned|ruled|decided|threw|decision/, text: "the Supreme Court ruled on June 25, 2012" },
-        { value: 1912, cue: /since|passed|adopted|enacted|dates|dated/, text: "Montana's older law dated from 1912" }
-      ],
-      known: "supreme court struck down reversed overturned montana montana's law old older state ban banned corporate corporations political spending election elections contributions american tradition partnership bullock corrupt practices act since u.s us",
-      record: "Montana banned corporate political spending from 1912 until June 25, 2012, when the U.S. Supreme Court reversed the state court ruling that had upheld the ban. Montana's new law, Initiative 194, takes a different route: it changes the powers the state gives corporations.",
+      match: [/montana/, /1912|corrupt practices|american tradition|bullock|2012/],
+      forms: judged([
+        "{SC} (?:struck down|threw out|overturned) montana (?:1912 )?(?:corporate (?:election |political |campaign )?spending |corrupt practices )?(?:ban|law|act) in (?<y>\\d{4})",
+        "montana (?:1912 (?:corporate (?:election |political |campaign )?spending )?|corporate (?:election |political |campaign )?spending |corrupt practices )(?:ban|law|act) was (?:struck down|thrown out|overturned)(?: by {SC})? in (?<y>\\d{4})"
+      ], function (g) { return rate(+g.y === 2012, "On June 25, 2012, the U.S. Supreme Court reversed the state court ruling that had upheld Montana's 1912 ban on corporate spending in candidate elections."); }),
+      record: "Montana's 1912 law barred corporations from spending to support or oppose candidates and parties. On June 25, 2012, the U.S. Supreme Court reversed the state court ruling that had upheld it. Montana's new law, Initiative 194, takes a different route: it changes the powers the state gives corporations.",
+      examples: ["The Supreme Court struck down Montana's corporate spending ban in 2012."],
       sources: [SRC.atp]
     },
     {
       id: "both-states",
       name: "Hawaii and Montana",
-      match: [["hawaii", "hawai'i"], ["montana"]],
-      rules: [
-        { all: [/\b(pass|passed|passes|approved|adopted|enacted|have|made|voted)\b/, /\b(corporat\w*|dark money|act 11|i-?194|election)\b/], none: [STRUCK, BLOCKED, /\b(reject\w*|fail\w*|lost|defeat\w*|repeal\w*|first|only)\b|\d{4}/], verdict: "true",
-          say: "This matches the record. Hawaii's lawmakers passed Act 11 in May 2026, and Montana's voters passed Initiative 194 in November 2026. Both limit corporate spending on elections, and both are being challenged in federal court.",
-          sources: [SRC.hiAct, SRC.mtVote] }
-      ],
-      record: "Hawaii's lawmakers passed Act 11 in May 2026, and Montana's voters passed Initiative 194 in November 2026. Both are being challenged in federal court.",
+      match: [/hawaii/, /montana/],
+      forms: yes(["(?:hawaii and montana|montana and hawaii) (?:have )?(?:both )?(?:passed|adopted|enacted|approved) (?:new )?(?:laws|measures) (?:to limit|limiting|against|restricting|to restrict|to ban|banning) corporate (?:money|spending|election spending|political spending|money in elections|money in politics|spending on elections|spending in elections)"],
+        "Hawaii's lawmakers passed Act 11 in May 2026, and Montana's voters passed Initiative 194 in November 2026. Both limit corporate spending on elections, and both are being challenged in federal court.", { sources: [SRC.hiAct, SRC.mtVote, SRC.tracker] }),
+      record: "Hawaii's lawmakers passed Act 11 in May 2026, and Montana's voters passed Initiative 194 in November 2026. Both limit corporate spending on elections, and both are being challenged in federal court. Neither is being fully enforced yet.",
+      examples: ["Hawaii and Montana both passed laws to limit corporate election spending."],
       sources: [SRC.hiAct, SRC.mtVote, SRC.tracker]
     },
     {
       id: "hawaii-act-11",
       name: "Hawaii's Act 11",
       state: "HI",
-      match: [["hawaii", "hawai'i", "act 11", "act eleven"], ["act 11", "act eleven", "sb 2471", "sb2471", "bill 2471", "corporat", "dark money", "election spending", "political spending", "grassroot"]],
-      rules: [
-        { all: [/\bvetoed\b|\brepealed\b|\brejected\b|\bfailed\b|\bdefeated\b/], verdict: "false", negated: "unverified",
-          say: "This does not match the record. Governor Josh Green signed Act 11 into law on May 14, 2026, and it is set to start on July 1, 2027.", sources: [SRC.hiAct] },
-        { all: UNCONST, needsStatus: "Partly blocked", verdict: "mixed", negated: "mixed",
-          say: "There is no final ruling.", status: true, sources: [SRC.hiCourt, SRC.tracker] },
-        { all: [BLOCKED, /\b(everyone|everybody|all (groups|corporations|companies)|entirely|completely|the (whole|entire))\b/], needsStatus: "Partly blocked", verdict: "false", negated: "true",
-          say: "The early order covers one nonprofit, not everyone.", sayNegated: "This matches the record. The early order covers one nonprofit, not everyone.", status: true, sources: [SRC.hiCourt, SRC.tracker] },
-        { all: [/\bvoters\b/, /\b(passed|approved|voted|adopted)\b/], none: [/\bmontana\b/], verdict: "false",
-          say: "This does not match the record. Hawaii's lawmakers passed Act 11, not voters at the ballot box. The final votes were 24 to 0 in the Senate and 50 to 1 in the House, and the governor signed it on May 14, 2026.", sources: [SRC.hiVotes, SRC.hiAct] },
-        { all: [BLOCKED, /\b(part|partly|partially|grassroot|one (nonprofit|group|organization))\b/], needsStatus: "Partly blocked", verdict: "true", negated: "false",
-          say: "This matches the record.", status: true, sources: [SRC.hiCourt, SRC.tracker] },
-        { all: [STRUCK], needsStatus: "Partly blocked", verdict: "false", negated: "true",
-          say: "No court has struck down Act 11.", sayNegated: "This matches the record. No court has struck down Act 11.", status: true, sources: [SRC.hiCourt, SRC.tracker] },
-        { all: [BLOCKED], none: [/\b(corporations?|companies|dark money) (from )?(being )?(blocked|stopped)\b|\b(blocks?|blocking|stopped|stops) (corporat|compan|dark)/], needsStatus: "Partly blocked", verdict: "mixed", negated: "mixed",
-          say: "Part of this is right.", status: true, sources: [SRC.hiCourt, SRC.tracker] },
-        { all: [IN_EFFECT], none: [/\d{4}/], needsStatus: "Partly blocked", verdict: "false", negated: "true", until: "2027-07-01",
-          say: "This is not right yet. Act 11 is signed, but it does not start until July 1, 2027.", sayNegated: "This matches the record. Act 11 is signed, but it does not start until July 1, 2027.", sources: [SRC.hiAct] },
-        { all: [/\b(vote|votes|voted|passed|unanimous\w*)\b/, /\bunanimous/], verdict: "mixed",
-          say: "Part of this is right. The final Senate vote was unanimous, 24 to 0. The House had one no vote, 50 to 1.", sources: [SRC.hiVotes] },
-        { all: [/\b(governor|green|josh)\b/, /\bsigned\b/], none: [/\d{4}/], verdict: "true",
-          say: "This matches the record. Governor Josh Green signed Act 11 on May 14, 2026.", sources: [SRC.hiAct] }
-      ],
-      years: [
-        { value: 2026, cue: /sign|signed|enacted|passed|passes|pass|approved|adopted|became|law/, text: "it was signed on May 14, 2026" },
-        { value: 2027, cue: /effect|effective|start|starts|started|begin|begins|kick|kicks|apply|applies|force/, text: "it is set to take effect on July 1, 2027" }
-      ],
-      votes: [
-        { value: "50-1", cue: /house|representatives/, text: "the final House vote was 50 to 1" },
-        { value: "24-0", cue: /senate/, text: "the final Senate vote was 24 to 0" }
-      ],
-      known: "hawaii hawaii's hawai'i governor josh green act law bill sb senate house vote final signed passed takes take effect effective starts start begin begins july may enacted approved adopted became corporate corporations election elections spending political artificial person persons state legislature lawmakers limits limiting stop stops ban bans banning",
-      record: "Governor Josh Green signed Hawaii's Act 11 (Senate Bill 2471) on May 14, 2026. It passed the Senate 24 to 0 and the House 50 to 1, and it is set to take effect on July 1, 2027. It stops corporations and similar entities from spending on elections and ballot issues in Hawaii.",
-      sources: [SRC.hiAct, SRC.hiVotes]
+      match: [/hawaii|act 11|act eleven/, /act 11|act eleven|sb ?2471|bill 2471|corporat|dark money|election spending|political spending|grassroot/],
+      forms: flat([
+        yes(["(?:hawaii )?(?:governor|governor josh green|governor green|josh green) signed {ACT}(?: into law)?(?: in (?:may )?2026| on may 14(?: 2026)?)?", "{ACT} was signed(?: into law)?(?: in (?:may )?2026| on may 14 2026)?(?: by (?:governor )?josh green)?"], ACT_SIGNED, { sources: [SRC.hiAct] }),
+        judged(["(?:hawaii )?governor(?: josh green| green)? signed {ACT}(?: into law)? in (?<y>\\d{4})", "{ACT} was signed(?: into law)? in (?<y>\\d{4})"], function (g) { return +g.y === 2026 ? null : rate(false, ACT_SIGNED); }, { sources: [SRC.hiAct] }),
+        no(["(?:hawaii )?governor(?: josh green| green)? (?:vetoed|did not sign|refused to sign) (?:{ACT}|corporate (?:election |political )?spending (?:bill|law))", "{ACT} was vetoed"], ACT_SIGNED, { sources: [SRC.hiAct] }),
+        judged(["{ACT} (?:takes effect|goes into effect|starts|begins|will take effect|will start)(?: in| on)? (?:july )?(?:1 )?(?<y>\\d{4})"], function (g) { return rate(+g.y === 2027, "Act 11 is set to start on July 1, 2027."); }, { needsStatus: "Partly blocked", sources: [SRC.hiAct] }),
+        no(["{ACT} is (?:already |now |currently )?in (?:effect|force)(?: now| already| today)?"], ACT_STARTS, { needsStatus: "Partly blocked", until: "2027-07-01", sources: [SRC.hiAct] }),
+        yes(["{ACT} is not (?:yet )?in (?:effect|force)(?: yet)?", "{ACT} has not (?:started|taken effect) yet"], ACT_STARTS, { needsStatus: "Partly blocked", until: "2027-07-01", sources: [SRC.hiAct] }),
+        judged(["{ACT} passed (?:hawaii |state )?(?<h>house|senate)(?: by| with)?(?: vote of)? (?<a>\\d+) to (?<b>\\d+)", "(?:hawaii |state )?(?<h>house|senate) passed {ACT}(?: by| with)?(?: vote of)? (?<a>\\d+) to (?<b>\\d+)"],
+          function (g) { return rate(g.h === "house" ? +g.a === 50 && +g.b === 1 : +g.a === 24 && +g.b === 0, ACT_VOTES); }, { sources: [SRC.hiVotes] }),
+        yes(["{ACT} passed (?:hawaii |state )?senate unanimously", "(?:hawaii |state )?senate passed {ACT} unanimously"], ACT_VOTES, { sources: [SRC.hiVotes] }),
+        no(["{ACT} passed (?:hawaii |state )?house unanimously", "(?:hawaii |state )?house passed {ACT} unanimously"], ACT_VOTES, { sources: [SRC.hiVotes] }),
+        partly(["{ACT} passed unanimously", "{ACT} was unanimous", "hawaii (?:lawmakers|legislature) passed {ACT} unanimously"], "Part of this is right. The final Senate vote was unanimous, 24 to 0. The House had one no vote, 50 to 1.", { sources: [SRC.hiVotes] }),
+        no(["(?:hawaii )?voters (?:passed|approved|voted for|adopted) {ACT}"], "Hawaii's lawmakers passed Act 11, not voters at the ballot box. " + ACT_VOTES + " The governor signed it on May 14, 2026.", { sources: [SRC.hiVotes, SRC.hiAct] }),
+        yes(["hawaii (?:lawmakers|legislators|legislature) (?:passed|approved) {ACT}(?: in (?:may )?2026)?"], ACT_VOTES + " " + ACT_SIGNED, { sources: [SRC.hiVotes, SRC.hiAct] }),
+        yes(["{JUDGE} (?:has )?blocked {ACT} (?:for|against) (?:only )?(?:one (?:nonprofit|group|organization)|grassroot institute(?: of hawaii)?)", "{ACT} is (?:partly|partially) blocked", "{ACT} is blocked for (?:only )?one (?:nonprofit|group|organization)"], "The early order covers one nonprofit.", HI),
+        no(["{JUDGE} (?:has )?blocked {ACT} {MANYBLOCK}", "{ACT} (?:is|was|has been) blocked {MANYBLOCK}"], "The early order covers one nonprofit, not everyone.", HI),
+        partly(["{JUDGE} (?:has )?blocked {ACT}", "{ACT} (?:is|was|has been) (?:blocked|on hold)(?: by {JUDGE})?"], "Part of this is right.", HI),
+        no(["{JUDGE} (?:has )?(?:struck down|threw out|overturned) {ACT}", "{ACT} (?:was|has been) (?:struck down|thrown out|overturned)(?: by {JUDGE})?", "{SC} (?:has )?(?:struck down|threw out|overturned) {ACT}"], "No court has struck down Act 11.", HI),
+        yes(["no (?:judge|court) (?:has )?struck down {ACT}", "{ACT} (?:was not|has not been) struck down"], "No court has struck down Act 11.", HI),
+        partly(["{JUDGE} (?:has )?(?:ruled|declared|found) {ACT} (?:is |was )?unconstitutional", "{ACT} was (?:ruled|declared|found) unconstitutional"], "There is no final ruling.", HI),
+        yes(["{ACT} is (?:being |now being |currently being )?challenged in (?:federal )?court"], "The case is in federal court.", HI)
+      ]),
+      record: "Governor Josh Green signed Hawaii's Act 11 (Senate Bill 2471) on May 14, 2026. It passed the Senate 24 to 0 and the House 50 to 1, and it is set to start on July 1, 2027. It stops corporations and similar entities from spending on elections and ballot issues in Hawaii.",
+      examples: ["A judge blocked Hawaii's Act 11.", "Hawaii's Act 11 is in effect now.", "Hawaii voters passed Act 11."],
+      sources: [SRC.hiAct, SRC.hiVotes, SRC.tracker]
     },
     {
       id: "montana-i-194",
       name: "Montana's Initiative 194",
       state: "MT",
-      also: [/\bmontana's (new )?(law|plan)\b/],
-      match: [["montana", "i-194", "i 194", "i194"], ["i-194", "i 194", "i194", "initiative 194", "montana plan", "corporat", "dark money", "ballot measure", "initiative"]],
-      rules: [
-        { all: [/\b(rejected|voted down|defeated|failed|turned down|lost|did not pass|didn't pass|never passed)\b/], verdict: "false", negated: "unverified",
-          say: "This does not match the record. Montana voters approved Initiative 194 in November 2026, with 65.6 percent voting yes.", sources: [SRC.mtVote] },
-        { all: UNCONST, needsStatus: "On hold", verdict: "false", negated: "true",
-          say: "No court has ruled on Initiative 194 yet.", sayNegated: "This matches the record. No court has ruled on Initiative 194 yet.", status: true, sources: [SRC.mtHearing, SRC.tracker] },
-        { all: [/\b(governor|gianforte|legislature|lawmakers)\b/, /\b(signed|passed|approved|enacted)\b/], verdict: "false",
-          say: "This does not match the record. Montana's voters passed Initiative 194 themselves in November 2026. It did not go through the governor or the Legislature.", sources: [SRC.mtVote] },
-        { all: [STRUCK], needsStatus: "On hold", verdict: "false", negated: "true",
-          say: "No court has ruled on Initiative 194 yet.", sayNegated: "This matches the record. No court has ruled on Initiative 194 yet.", status: true, sources: [SRC.mtHearing, SRC.tracker] },
-        { all: [/\b(takes?|took|goes|went) (into )?effect\b|\beffective\b|\bstarts\b/, /\bjan(uary)?\b.*\b2027\b|\b2027\b/], none: [/\b(feb|mar|apr|may|june|july|aug|sep|oct|nov|dec)\w*\b/], needsStatus: "On hold", verdict: "true", negated: "unverified",
-          say: "This matches the date in the law, but there is more to know.", status: true, sources: [SRC.mtHold, SRC.tracker] },
-        { all: [BLOCKED], none: [/\b(blocks?|blocking|stops?|stopping) (corporat|compan|dark)/], needsStatus: "On hold", verdict: "mixed", negated: "mixed",
-          say: "Part of this is right. No judge has blocked it, but the state has agreed not to enforce it for now.", status: true, sources: [SRC.mtHold, SRC.tracker] },
-        { all: [IN_EFFECT], none: [/\d{4}/], needsStatus: "On hold", verdict: "mixed", negated: "mixed",
-          say: "Part of this is right.", status: true, sources: [SRC.mtHold, SRC.tracker] },
-        { all: [/\b(voters|voted|vote|people)\b/, /\b(approved|passed|adopted|yes|won|supported|approve|pass)\b/], none: [/\d/, /\b(narrowly|barely|unanimous\w*)\b/], verdict: "true",
-          say: "This matches the record. Montana voters approved Initiative 194 in November 2026, with 65.6 percent voting yes.", sources: [SRC.mtVote] },
-        { all: [/\b(narrowly|barely)\b/, /\b(approved|passed|won)\b/], verdict: "false",
-          say: "It was not close. Montana voters approved Initiative 194 with 65.6 percent voting yes, almost two to one.", sources: [SRC.mtVote] }
-      ],
-      years: [
-        { value: 2026, cue: /approved|passed|voted|voters|vote|election|adopted|won/, text: "voters approved it in November 2026" },
-        { value: 2027, cue: /effect|effective|starts|start|begins/, text: "it was written to take effect on January 1, 2027" }
-      ],
-      percents: [
-        { value: 65.6, not: /\b(no|against|opposed|oppose|rejected)\b/, text: "65.6 percent voted yes" },
-        { value: 34.4, when: /\b(no|against|opposed|oppose)\b/, text: "34.4 percent voted no" }
-      ],
-      known: "montana montana's montanans voters voter voted vote votes approved passed yes no against won initiative i-194 i194 plan ballot measure election elections november corporate corporations spending political law takes take effect state almost nearly about over around more than percent",
-      record: "Montana voters approved Initiative 194 in November 2026, with 65.6 percent voting yes and 34.4 percent voting no. It aims to keep corporate money out of elections, and it is being challenged in federal court.",
+      match: [/montana|i-? ?194/, /i-? ?194|initiative|montana plan|corporat|dark money|ballot measure|montana's (new )?(law|plan)/],
+      forms: flat([
+        judged(["montana voters (?:approved|passed|adopted|voted for|said yes to) {I194}(?: in (?:november )?(?<y>\\d{4}))?(?: (?:with|by) (?:about |nearly |almost |around )?(?<p>\\d+(?:\\.\\d+)?) percent(?: of vote| voting yes| yes)?)?",
+                "{I194} passed(?: in (?:november )?(?<y>\\d{4}))?(?: with (?:about |nearly |almost |around )?(?<p>\\d+(?:\\.\\d+)?) percent(?: of vote| voting yes| yes)?)?"],
+          function (g) { return rate((!g.y || +g.y === 2026) && (!g.p || Math.abs(+g.p - 65.6) <= 1), MT_VOTE); }, { sources: [SRC.mtVote] }),
+        no(["montana voters (?:rejected|voted down|turned down|defeated|voted against|voted no on) (?:{I194}|(?:plan|initiative|measure) to limit corporate (?:money|spending) (?:in|on) (?:elections|politics))", "{I194} (?:failed|was defeated|was rejected|lost)(?: at ballot box)?"], MT_VOTE, { sources: [SRC.mtVote] }),
+        yes(["montana voters (?:approved|passed|voted for) (?:plan|initiative|measure) to limit corporate (?:money|spending) (?:in|on) (?:elections|politics)"], MT_VOTE, { sources: [SRC.mtVote] }),
+        no(["montana voters (?:narrowly|barely) (?:approved|passed) {I194}", "{I194} (?:narrowly|barely) passed"], "It was not close. " + MT_VOTE, { sources: [SRC.mtVote] }),
+        no(["(?:montana )?(?:governor|governor gianforte|governor of montana) signed {I194}(?: in 2026)?", "montana (?:legislature|lawmakers) (?:passed|approved) {I194}"], "Montana's voters passed Initiative 194 themselves in November 2026. It did not go through the governor or the Legislature.", { sources: [SRC.mtVote] }),
+        partly(["{I194} (?:takes effect|goes into effect|starts|took effect|went into effect)(?: in| on)? (?:january )?(?:1 )?2027"], "January 1, 2027 is the date in the law, but there is more to know.", MT),
+        partly(["{I194} is (?:now |already |currently )?(?:on hold|blocked|paused|in effect|in force)(?: now)?", "{JUDGE} (?:has )?blocked {I194}"], "It is more complicated. No judge has blocked it, but the state has agreed not to enforce it for now.", MT),
+        no(["{JUDGE} (?:has )?(?:struck down|threw out|overturned) {I194}", "{I194} (?:was|has been) (?:struck down|thrown out|overturned)(?: by {JUDGE})?", "{JUDGE} (?:has )?(?:ruled|declared|found) {I194} (?:is |was )?unconstitutional"], "No court has ruled on Initiative 194 yet.", MT),
+        yes(["no (?:judge|court) (?:has )?struck down {I194}", "{I194} (?:was not|has not been) struck down"], "No court has ruled on Initiative 194 yet.", MT),
+        yes(["{I194} is (?:being |now being |currently being )?challenged in (?:federal )?court"], "The case is in federal court.", MT)
+      ]),
+      record: "Montana voters approved Initiative 194 in November 2026, with about 65.6 percent voting yes and 34.4 percent voting no. It aims to keep corporate money out of elections, and it is being challenged in federal court.",
+      examples: ["Montana voters approved I-194.", "Montana's I-194 is on hold.", "A judge struck down Montana's I-194."],
       sources: [SRC.mtVote, SRC.mtHearing, SRC.tracker]
     },
     {
       id: "super-pacs",
       name: "Super PACs",
-      match: [["super pac", "superpac", "super-pac", "speechnow"]],
-      rules: [
-        { all: [/\b(created|creates|started|invented|led to|gave (us|rise)|made)\b/, /\bcitizens united\b/], verdict: "mixed",
-          say: "Part of this is right. Citizens United opened the door in January 2010. The ruling that let groups take unlimited money for independent spending was SpeechNow.org v. FEC, from a federal appeals court two months later, on March 26, 2010.", sources: [SRC.speechNow, SRC.cuFec] },
-        { all: [/\bforeign\b/], none: [/subsidiar|foreign-owned|foreign owned/], verdict: "false", negated: "true",
-          say: "This does not match the rules. Super PACs may not accept money from foreign nationals.", sayNegated: "This matches the rules. Super PACs may not accept money from foreign nationals.", sources: [SRC.superPacs] },
-        { all: [/\bsuper ?-?pacs? (are|is) (illegal|against the law|banned)\b/], verdict: "false",
-          say: "This does not match the record. Super PACs have been legal since a federal appeals court ruling on March 26, 2010.", sources: [SRC.speechNow, SRC.superPacs] },
-        { all: [GIVE, /\b(to|directly to) (a |the |any |federal |their |political )*(candidate|campaign|politician)/], verdict: "false", negated: "true",
-          say: "This does not match the rules. A Super PAC is a committee that spends only on its own, apart from candidates. That is why it may take unlimited money.", sayNegated: "This matches the rules. A Super PAC is a committee that spends only on its own, apart from candidates. That is why it may take unlimited money.", sources: [SRC.superPacs, SRC.speechNow] },
-        { all: [/\b(unlimited|any amount|as much as|no limits?|without limits?)\b/, /\b(accept|take|raise|receive|collect|get|give|donate|contribute|spend|money|donations?|contributions?)\b/], none: [/\b(to|directly to|with) (a |the |any |federal |their )?(candidate|campaign|politician)/], verdict: "true", negated: "false",
-          say: "This matches the rules. Super PACs may accept unlimited contributions from people, corporations and unions, as long as they spend the money independently of candidates.", sayNegated: "This does not match the rules. Super PACs may accept unlimited contributions from people, corporations and unions, as long as they spend the money independently of candidates.", sources: [SRC.superPacs, SRC.speechNow] },
-        { all: [/\b(disclose|reveal|report|name|list|secret|hide|anonymous|say who|tell)\w*\b/, /\b(donor|donors|contributor|contributors|who (gives|gave|funds)|money)\b/], verdict: "mixed",
-          say: "It is more complicated. Super PACs must disclose who gives to them. But when a nonprofit gives the money, only the nonprofit's name is shown, so the people behind it can stay hidden.", sources: [SRC.clc] }
-      ],
-      years: [{ value: 2010, cue: /speechnow|decided|ruled|ruling|decision|began|created|started|allowed|since/, text: "the ruling that allowed Super PACs came on March 26, 2010" }],
-      known: "super pac pacs speechnow speechnow.org fec decided ruled ruling decision allowed court appeals march created started began since",
-      record: "Super PACs may accept unlimited contributions from people, corporations and unions, but only for spending that is independent of candidates. The ruling behind them, SpeechNow.org v. FEC, came on March 26, 2010.",
+      match: [/super ?-?pac|speechnow/],
+      forms: flat([
+        partly(["{CU} (?:created|started|led to|gave us) super pacs"], "Part of this is right. Citizens United opened the door in January 2010. The ruling that let groups take unlimited money for independent spending was SpeechNow.org v. FEC, from a federal appeals court two months later, on March 26, 2010.", { sources: [SRC.speechNow, SRC.cuFec] }),
+        no(["super pacs can {TAKE} (?:unlimited )?(?:money|donations|contributions) from {FOREIGN}"], SP_FOREIGN, { sources: [SRC.superPacs] }),
+        yes(["super pacs (?:can not|are {BAN}) {TAKE} (?:money|donations|contributions) from {FOREIGN}", "super pacs are (?:banned|barred|prohibited|forbidden) from (?:taking|accepting) (?:money|donations|contributions) from {FOREIGN}"], SP_FOREIGN, { sources: [SRC.superPacs] }),
+        no(["super pacs are (?:illegal|against law|banned)"], "Super PACs have been legal since a federal appeals court ruling on March 26, 2010.", { sources: [SRC.speechNow, SRC.superPacs] }),
+        yes(["super pacs are legal"], "Super PACs have been legal since a federal appeals court ruling on March 26, 2010.", { sources: [SRC.speechNow, SRC.superPacs] }),
+        no(["super pacs can {GIVE} (?:federal |political )?(?:candidates|campaigns|politicians)"], SP_GIVE),
+        yes(["super pacs (?:can not|are {BAN}) {GIVE} (?:federal |political )?(?:candidates|campaigns|politicians)", "super pacs are (?:banned|barred|prohibited|forbidden) from {GIVING} (?:federal |political )?(?:candidates|campaigns|politicians)"], SP_GIVE),
+        yes(["super pacs (?:can|are allowed to) {TAKE} (?:unlimited|unlimited amounts of|any amount of|as much) (?:money|donations|contributions|cash)(?: from (?:people|individuals|billionaires|corporations|companies|unions|corporations and unions|people corporations and unions))?", "super pacs can (?:raise and )?spend unlimited money(?: on elections)?",
+             "(?:billionaires|corporations|unions|companies|corporations and unions) can (?:give|donate|contribute) unlimited money to super pacs"], SP_IND),
+        no(["super pacs can not {TAKE} unlimited (?:money|donations|contributions)"], SP_IND),
+        partly(["super pacs (?:have to|must|do not have to) (?:disclose|report|name|reveal|say who) (?:who )?(?:their donors(?: are)?|gives to them|donors)"], "It is more complicated. Super PACs must disclose who gives to them. But when a nonprofit gives the money, only the nonprofit's name is shown, so the people behind it can stay hidden.", { sources: [SRC.clc] })
+      ]),
+      record: "Super PACs may accept unlimited contributions from people, corporations and unions, but only for spending that is independent of candidates. They may not take money from foreign nationals, federal contractors or national banks. The ruling behind them, SpeechNow.org v. FEC, came on March 26, 2010.",
+      examples: ["Super PACs can take unlimited money.", "Super PACs can give money to candidates.", "Super PACs have to disclose their donors."],
       sources: [SRC.superPacs, SRC.speechNow]
     },
     {
       id: "dark-money",
-      name: "Dark money in federal elections",
-      match: [["dark money"]],
-      rules: [
-        { all: [/\b(illegal|against the law|a crime|criminal|banned|outlawed)\b/], none: [/\b(hawaii|montana|should|foreign)\b/], verdict: "false", negated: "true",
-          say: "This does not match the record. Dark money is mostly legal. Certain nonprofits can spend on elections without naming their donors.", sayNegated: "This matches the record. Dark money is mostly legal. Certain nonprofits can spend on elections without naming their donors.", sources: [SRC.brennan, SRC.clc] },
-        { all: [/\b(is|are|it's) (perfectly |mostly |totally |completely )?(legal|allowed)\b/], verdict: "true", negated: "false",
-          say: "This matches the record. Dark money is mostly legal. Certain nonprofits can spend on elections without naming their donors.", sayNegated: "This does not match the record. Dark money is mostly legal.", sources: [SRC.brennan, SRC.clc] },
-        { all: [/\b(only|just|all)\b/, /\b(republicans?|gop|democrats?|democratic|one (side|party)|the (left|right))\b/], none: [/\d/], verdict: "false", negated: "true",
-          say: "This does not match the record. Dark money backs both parties. In 2024 federal races, about $1.2 billion helped Democrats and about $664 million helped Republicans.", sayNegated: "This matches the record. In 2024 federal races, about $1.2 billion in dark money helped Democrats and about $664 million helped Republicans.", sources: [SRC.brennan] },
-        { all: [/\bboth (parties|sides)\b|\bdemocrats and republicans\b|\brepublicans and democrats\b/], none: [/\d/], verdict: "true", negated: "false",
-          say: "This matches the record. In 2024 federal races, about $1.2 billion in dark money helped Democrats and about $664 million helped Republicans.", sayNegated: "This does not match the record. In 2024 federal races, about $1.2 billion in dark money helped Democrats and about $664 million helped Republicans.", sources: [SRC.brennan] },
-        { all: [/\bmore\b.*\b(democrats?|democratic)\b.*\b(than|over)\b.*\brepublicans?\b/], none: [/\$|billion|million/], verdict: "true",
-          say: "This matches the record for 2024. In federal races, about $1.2 billion in dark money helped Democrats and about $664 million helped Republicans.", sources: [SRC.brennan] },
-        { all: [/\bmore\b.*\brepublicans?\b.*\b(than|over)\b.*\bdemocrats?\b/], none: [/\$|billion|million/], verdict: "false",
-          say: "This does not match the record for 2024. In federal races, about $1.2 billion in dark money helped Democrats and about $664 million helped Republicans.", sources: [SRC.brennan] },
-        { all: [/\b(must|have to|has to|required|need to)\b/, /\b(disclose|reveal|name|report|list|say)\b/, /\b(donors?|who)\b/], verdict: "false", negated: "true",
-          say: "This does not match the record. Dark money groups are the ones that do not have to name their donors.", sayNegated: "This matches the record. Dark money groups are the ones that do not have to name their donors.", sources: [SRC.clc, SRC.brennan] },
-        { all: [/\b(means|is|comes from)\b/, /\b(secret|hidden|undisclosed|don't (say|name|disclose|have)|unknown|anonymous)\b/], none: [/\d/], verdict: "true",
-          say: "This matches how experts use the term. Dark money is election spending by groups that do not have to say who gave them the money.", sources: [SRC.clc, SRC.brennan] }
-      ],
-      amounts: [
-        { value: 1.2e9, when: /democrat/, not: /republican|2020/, text: "about $1.2 billion helped Democrats in 2024" },
-        { value: 664e6, when: /republican/, not: /democrat|2020/, text: "about $664 million helped Republicans in 2024" },
-        { value: 1.0e9, when: /2020/, not: /democrat|republican/, text: "the 2020 figure was about $1 billion" },
-        { value: 4.3e9, when: /since|total|altogether|in all|overall/, not: /2024|2020|democrat|republican/, text: "at least $4.3 billion since Citizens United" },
-        { value: 1.9e9, when: /2024|record|last (presidential )?election/, not: /2020|since|democrat|republican/, text: "about $1.9 billion in 2024 federal races" }
-      ],
-      contextYears: [2024, 2020, 2010],
-      known: "dark money spending spent groups hit hits reached record high federal races race election elections since citizens united least about nearly almost over around more than total helped backed democrats democratic republicans year last presidential cycle",
-      record: "The Brennan Center for Justice found that dark money reached a record of about $1.9 billion in 2024 federal races, up from about $1 billion in 2020. Since Citizens United in 2010, it adds up to at least $4.3 billion.",
+      name: "Dark money",
+      match: [/dark money/],
+      forms: flat([
+        no(["dark money is (?:illegal|against law|crime|not legal)"], DM_LEGAL),
+        yes(["dark money is (?:mostly |usually )?legal", "dark money is not (?:illegal|against law)"], DM_LEGAL),
+        no(["dark money (?:only|just) {HELP} {ONEPARTY}", "only {ONEPARTY} (?:use|uses|take|takes|benefit from|benefits from|get|gets) dark money", "all dark money {HELP} {ONEPARTY}"], DM_BOTH),
+        yes(["dark money {HELP} both (?:parties|sides|democrats and republicans|republicans and democrats)", "both (?:parties|sides) (?:use|benefit from|take|get help from) dark money"], DM_BOTH),
+        yes(["in 2024 (?:more )?dark money helped democrats more than republicans", "(?:in 2024 )?more dark money (?:helped|went to|backed|supported) democrats than republicans in 2024", "in 2024 more dark money (?:helped|went to|backed|supported) democrats than republicans", "dark money helped democrats more than republicans in 2024"], DM_BOTH),
+        no(["in 2024 dark money helped republicans more than democrats", "more dark money (?:helped|went to|backed|supported) republicans than democrats in 2024", "in 2024 more dark money (?:helped|went to|backed|supported) republicans than democrats", "dark money helped republicans more than democrats in 2024"], DM_BOTH),
+        no(["dark money(?: groups)? (?:must|have to|has to) (?:disclose|name|reveal|report) (?:their |its )?donors"], "Dark money groups are the ones that do not have to name their donors."),
+        yes(["dark money(?: groups)? (?:do not|does not) have to (?:disclose|name|reveal|report) (?:their |its )?donors", "dark money is (?:money|spending|political spending|election spending|political money) from (?:secret|hidden|undisclosed|anonymous|unnamed) (?:donors|sources)", "dark money comes from (?:secret|hidden|undisclosed|anonymous|unnamed) (?:donors|sources)"], "Dark money is election spending by groups that do not have to say who gave them the money."),
+        judged(["dark money(?: spending)? (?:hit|reached|was|totaled|set)(?: record)?(?: high)?(?: of)?(?: about| nearly| almost| around)? (?<n>\\d+(?:\\.\\d+)?) billion in (?<y>2024|2020)(?: federal (?:races|elections))?",
+                "in (?<y>2024|2020) dark money(?: spending)? (?:hit|reached|was|totaled)(?: record)?(?: high)?(?: of)?(?: about| nearly| almost| around)? (?<n>\\d+(?:\\.\\d+)?) billion"], function (g) {
+          var fact = g.y === "2024" ? 1.9 : 1, n = +g.n;
+          if (Math.abs(n - fact) <= fact * 0.05) return rate(true, "The Brennan Center for Justice found about $1.9 billion in dark money in 2024 federal races, a record, up from about $1 billion in 2020.");
+          return n > fact ? rate(false, "The Brennan Center for Justice found about $1.9 billion in dark money in 2024 federal races, up from about $1 billion in 2020.") : null;
+        }),
+        judged(["dark money(?: groups)? (?:have |has )?(?:spent|totaled|adds up to)(?: at least| about| more than| over)? (?<n>\\d+(?:\\.\\d+)?) billion since (?:{CU}|2010)"], function (g) {
+          return Math.abs(+g.n - 4.3) <= 0.2 ? rate(true, "The Brennan Center for Justice counted at least $4.3 billion in dark money since Citizens United in 2010.") : null;
+        })
+      ]),
+      record: "Dark money is election spending by groups that do not have to say who gave them the money. The Brennan Center for Justice found a record of about $1.9 billion in 2024 federal races, up from about $1 billion in 2020. About $1.2 billion of it helped Democrats and about $664 million helped Republicans. It adds up to at least $4.3 billion since Citizens United in 2010.",
+      examples: ["Dark money only helps one party.", "Dark money is illegal.", "Dark money hit a record $1.9 billion in 2024."],
       sources: [SRC.brennan]
     },
     {
       id: "citizens-united",
-      name: "Citizens United v. FEC",
-      match: [["citizens united"]],
-      also: [/\bsupreme court\b/, /\bcorporat\w*|\bunions?\b/, /\bspend\w*\b/, /\b2010\b|\b5( to |-)4\b/],
-      rules: [
-        { all: [/citizens united (v\.? ?(fec|federal election commission) )?(decision |ruling |case )?(has |was |is |got |hasn't |wasn't |isn't )(not |never )?(now |already |just |recently )?(been )?(not )?(overturned|reversed|repealed|struck down|thrown out|no longer|undone|void)/], verdict: "false", negated: "true",
-          say: "This does not match the record. Citizens United, decided in 2010, is still the law. We found no ruling or amendment that undoes it, as of December 31, 2026. Hawaii's and Montana's new laws are being argued in court right now because of it.",
-          sayNegated: "This matches the record. Citizens United, decided in 2010, is still the law as of December 31, 2026.", sources: [SRC.cuFec, SRC.hiCourt] },
-        { all: [/\bunanimous/], verdict: "false", negated: "true",
-          say: "This does not match the record. The vote on corporate spending was 5 to 4.", sayNegated: "This matches the record. The vote on corporate spending was 5 to 4.", sources: [SRC.cuCornell] },
-        { all: [/citizens united (v\.? ?fec )?(decision |ruling )?(bans?|banned|stops?|stopped|prohibits?|prohibited|limits?|limited|restricts?|restricted|prevents?|prevented|bars?|barred)\b/, /\b(corporat\w*|compan\w*|unions?|spending|money)\b/], verdict: "false",
-          say: "This is the opposite of what the Court ruled. Citizens United said the government may not ban independent political spending by corporations and unions.", sources: [SRC.cuFec, SRC.cuCornell] },
-        { all: [/\b(still|remains?)\b/, /\b(law|stands|in effect|in force)\b/], none: [/\d/], verdict: "true", negated: "false",
-          say: "This matches the record. Citizens United, decided in 2010, is still the law as of December 31, 2026.", sayNegated: "This does not match the record. Citizens United is still the law as of December 31, 2026.", sources: [SRC.cuFec] },
-        { all: [/\b(overturned|overruled|reversed)\b/, /\baustin\b/], verdict: "true",
-          say: "This matches the record. Citizens United overruled an earlier case, Austin v. Michigan Chamber of Commerce.", sources: [SRC.cuFec, SRC.cuCornell] },
-        { all: [/\b(disclos\w*|secret\w*|hide|hidden|anonymous\w*|reveal\w*)\b/], verdict: "mixed",
-          say: "It is more complicated. The Court upheld the rules that make groups report and label their election spending. The secrecy comes from a gap: some nonprofits can spend on elections without naming their donors.", sources: [SRC.cuFec, SRC.clc] },
-        { all: [/\bforeign\b/], none: [/subsidiar|foreign-owned|foreign owned/], verdict: "false", negated: "true",
-          say: "This does not match the record. Federal law bars foreign nationals from giving or spending money in any federal, state or local election.", sayNegated: "This matches the record. Federal law bars foreign nationals from giving or spending money in any federal, state or local election.", sources: [SRC.whoCanGive] },
-        { all: [CORP, GIVE, CANDIDATE], verdict: "false", negated: "true",
-          say: "This does not match the record. Citizens United let corporations spend on their own, apart from candidates. It did not change the ban on corporations giving money directly to federal candidates.", sayNegated: "This matches the record. Corporations still may not give money directly to federal candidates. Citizens United let them spend on their own, apart from candidates.", sources: [SRC.cuFec, SRC.whoCanGive] },
-        { all: [/\b(corporations?|companies|businesses|unions?)\b/, /\b(spend|spending)\b/, /\b(unlimited|election|elections|political|politics|as much|independent\w*|money|campaigns?|ads?)\b/], none: [/\b(?!2010)\d{4}\b|\$\s?\d|\b(?!5\b)\d+( to |-)\d+/, /\b(all|only|every|require\w*|ban|bans|banned|bar|bars|barred|stop\w*|limits?|limited|restrict\w*|prohibit\w*|prevent\w*|foreign)\b/], verdict: "true", negated: "false",
-          say: "This matches the record, with one limit. The Court ruled that the government may not ban independent political spending by corporations and unions. They still may not give money directly to federal candidates.", sayNegated: "This does not match the record. The Court ruled that the government may not ban independent political spending by corporations and unions.", sources: [SRC.cuFec, SRC.cuCornell] }
-      ],
-      years: [{ value: 2010, cue: /decided|decide|decision|ruled|ruling|rule|handed|issued|happened|came|since|case|passed/, text: "it was decided on January 21, 2010" }],
-      votes: [{ value: "5-4", text: "the vote on corporate spending was 5 to 4" }],
-      known: "citizens united fec federal election commission supreme court u.s us decided decision ruled ruling rule case vote split close january was came down handed since",
-      record: "The U.S. Supreme Court decided Citizens United v. Federal Election Commission on January 21, 2010, by a 5 to 4 vote. It ruled that the government may not ban independent political spending by corporations and unions.",
+      name: "Citizens United",
+      match: [/citizens united|supreme court.*(corporat|compan|election|spend)|(corporat|compan).*supreme court/],
+      forms: flat([
+        judged(["{CU} was (?:decided|ruled|handed down) in (?:january )?(?<y>\\d{4})", "{SC} decided {CU} in (?:january )?(?<y>\\d{4})", "{CU} was (?<y>\\d{4}) (?:decision|ruling|case)", "{CU} happened in (?<y>\\d{4})"], function (g) { return rate(+g.y === 2010, CU_SAY); }),
+        yes(["{CU} was decided on january 21 2010", "{SC} decided {CU} on january 21 2010"], CU_SAY),
+        judged(["{CU} was(?: decided)?(?: by)? (?<a>\\d+) to (?<b>\\d+)(?: vote| decision| ruling)?(?: in (?<y>\\d{4}))?", "{CU} was decided by vote of (?<a>\\d+) to (?<b>\\d+)", "{SC} (?:decided|ruled on) {CU}(?: by)? (?<a>\\d+) to (?<b>\\d+)(?: vote)?"], function (g) {
+          var vote = +g.a === 5 && +g.b === 4, year = !g.y || +g.y === 2010;
+          return vote !== year && g.y ? { verdict: "mixed", say: "Part of this is right and part is not. " + CU_SAY } : rate(vote && year, CU_SAY);
+        }),
+        no(["{CU} was unanimous(?: decision| ruling)?"], CU_SAY),
+        yes(["{CU} is (?:still )?(?:law|law of land|in effect|in force|good law)(?: today| now)?"], CU_LAW, { until: "2027-07-01" }),
+        no(["{CU} is (?:no longer|not) (?:still )?(?:law|law of land|in effect|in force|good law)(?: any more| anymore)?"], CU_LAW, { until: "2027-07-01" }),
+        no(["{CU} (?:was|has been|got) (?:overturned|reversed|repealed|struck down|undone|canceled)(?: by (?:{SC}|congress))?(?: in \\d{4})?", "(?:{SC}|congress) (?:has )?(?:overturned|reversed|repealed|undid) {CU}(?: in \\d{4})?"], CU_LAW, { until: "2027-07-01" }),
+        yes(["{CU} (?:was not|has not been|was never|has never been) (?:overturned|reversed|repealed|struck down)(?: yet)?"], CU_LAW, { until: "2027-07-01" }),
+        yes(["{CU} (?:let|lets|allows|allowed) {CORP} (?:to )?{OWNSPEND}", "{SC} ruled (?:in 2010 |5 to 4 |5 to 4 in 2010 |in 2010 5 to 4 )?(?:that )?{CORP} (?:can|may) {OWNSPEND}"], CU_LIMIT),
+        no(["{CU} (?:banned|stopped|barred|prohibited|prevents|stops|bans) {CORP}(?: from)? spending(?: money)? (?:on|in) (?:elections|politics)"], CU_LIMIT),
+        no(["{CU} (?:let|lets|allows|allowed) {CORP} (?:to )?{GIVE} (?:federal |political )?(?:candidates|campaigns|politicians)"], "Citizens United let corporations spend on their own, apart from candidates. It did not change the ban on corporations giving money directly to federal candidates."),
+        yes(["{CU} (?:did|does) not (?:let|allow) {CORP} (?:to )?{GIVE} (?:federal |political )?(?:candidates|campaigns|politicians)"], "Citizens United let corporations spend on their own, apart from candidates. It did not change the ban on corporations giving money directly to federal candidates."),
+        no(["{CU} (?:let|lets|allows|allowed) {FOREIGN} (?:to )?(?:spend(?: money)? (?:on|in)|{GIVE}) (?:our |us )?(?:elections|campaigns|candidates)"], FOREIGN_SAY, { sources: [SRC.whoCanGive] }),
+        yes(["{CU} (?:overturned|overruled|reversed) austin(?: v michigan(?: state)? chamber of commerce)?"], "Citizens United overruled an earlier case, Austin v. Michigan Chamber of Commerce.", { sources: [SRC.cuCornell] }),
+        partly(["{CU} (?:created|legalized|allows|allowed) (?:dark|secret) money", "{CU} (?:let|lets|allows|allowed) donors (?:to )?(?:stay|be|remain) (?:secret|hidden|anonymous)"], "It is more complicated. The Court upheld the rules that make groups report and label their election spending. The secrecy comes from a gap: some nonprofits can spend on elections without naming their donors.", { sources: [SRC.cuCornell, SRC.brennan] })
+      ]),
+      record: "The U.S. Supreme Court decided Citizens United v. Federal Election Commission on January 21, 2010, by a 5 to 4 vote. It ruled that the government may not ban independent political spending by corporations and unions. They still may not give money directly to federal candidates.",
+      examples: ["Citizens United lets corporations give money directly to candidates.", "Citizens United was overturned.", "Citizens United let corporations spend unlimited money on elections."],
       sources: [SRC.cuCornell, SRC.cuFec]
     },
     {
       id: "who-can-give",
-      name: "Who can give money to candidates",
-      match: [["foreign", "corporation", "corporations", "company", "companies", "union", "unions", "contractor", "contractors"], ["donate", "give", "giving", "gives", "contribut", "donation", "spend"], ["candidate", "campaign", "election", "politician", "president", "congress", "senator"]],
-      rules: [
-        { all: [/\bforeign (nationals?|citizens?|governments?|countries|people|donors?|billionaires?|companies|corporations)\b/], none: [/subsidiar|foreign-owned|foreign owned/], verdict: "false", negated: "true",
-          say: "This does not match the rules. Federal law bars foreign nationals from giving or spending money in any federal, state or local election.", sayNegated: "This matches the rules. Federal law bars foreign nationals from giving or spending money in any federal, state or local election.", sources: [SRC.whoCanGive] },
-        { all: [/\b(contractor|contractors)\b/, GIVE], verdict: "false", negated: "true",
-          say: "This does not match the rules. Federal campaigns may not accept money from federal government contractors.", sayNegated: "This matches the rules. Federal campaigns may not accept money from federal government contractors.", sources: [SRC.whoCanGive] },
-        { all: [/\b(corporations?|companies|company|businesses|unions?)\b/, GIVE, FEDERAL], none: [/\b(super pacs?|state|local|employees?|workers?|executives?|ceos?)\b/], verdict: "false", negated: "true",
-          say: "This does not match the rules. Corporations and unions may not give money directly to federal candidates. They may spend on their own, or give to a Super PAC.", sayNegated: "This matches the rules. Corporations and unions may not give money directly to federal candidates. They may spend on their own, or give to a Super PAC.", sources: [SRC.whoCanGive, SRC.corpSupport] },
-        { all: [/\b(corporations?|companies|company|businesses|unions?)\b/, GIVE, CANDIDATE], none: [/\b(super pacs?|state|local|employees?|workers?|executives?|ceos?)\b/], verdict: "mixed", negated: "mixed",
-          say: "It depends on the race. Corporations and unions may not give money directly to federal candidates, such as for Congress or president. For state and local races, each state sets its own rules.", sources: [SRC.whoCanGive, SRC.corpSupport] }
-      ],
-      record: "Corporations, unions, federal contractors and foreign nationals may not give money directly to federal candidates. Corporations and unions may spend on their own, or give to a Super PAC.",
+      name: "Who can give to campaigns",
+      match: [/\b(giv(e|es|ing)|gave|donat\w*|contribut\w*|spend\w*|fund\w*)\b/, /\b(foreign\w*|contractors?|corporat\w*|compan(y|ies)|unions?)\b/, /\b(candidates?|campaigns?|elections?|politicians?|congress|senators?|president\w*)\b/],
+      forms: flat([
+        no(["{FOREIGN} (?:can|may|are allowed to) {GIVE} {ANYRACE}", "{FOREIGN} (?:can|may|are allowed to) spend(?: money)? (?:on|in) (?:us|our|american) elections", "it is legal for {FOREIGN} to {GIVE} {ANYRACE}"], FOREIGN_SAY, { sources: [SRC.whoCanGive] }),
+        yes(["{FOREIGN} (?:can not|may not|are {BAN}) {GIVE} {ANYRACE}", "{FOREIGN} are (?:banned|barred|prohibited|forbidden) from {GIVING} {ANYRACE}", "it is (?:illegal|against law) for {FOREIGN} to {GIVE} {ANYRACE}", "{FOREIGN} can not spend(?: money)? (?:on|in) (?:us|our|american) elections"], FOREIGN_SAY, { sources: [SRC.whoCanGive] }),
+        no(["federal(?: government)? contractors can {GIVE} {FEDRACE}"], "Federal campaigns may not accept money from federal government contractors.", { sources: [SRC.whoCanGive] }),
+        yes(["federal(?: government)? contractors (?:can not|are {BAN}) {GIVE} {FEDRACE}", "it is illegal for federal contractors to {GIVE} {FEDRACE}"], "Federal campaigns may not accept money from federal government contractors.", { sources: [SRC.whoCanGive] }),
+        no(["(?:{CORP}|unions|corporations and unions) (?:can|may|are allowed to) (?:directly )?{GIVE} {FEDRACE}"], CORP_FED),
+        yes(["(?:{CORP}|unions|corporations and unions) (?:can not|may not|are {BAN}) (?:directly )?{GIVE} {FEDRACE}", "(?:{CORP}|unions) are (?:banned|barred|prohibited|forbidden) from (?:directly )?{GIVING} {FEDRACE}", "it is illegal for (?:{CORP}|unions) to {GIVE} {FEDRACE}"], CORP_FED),
+        partly(["(?:{CORP}|unions) (?:can|can not|may|may not) (?:directly )?{GIVE} (?:political )?(?:candidates|campaigns|politicians)"], "It depends on the race. Corporations and unions may not give their own money directly to federal candidates, such as for Congress or president. For state and local races, each state sets its own rules.")
+      ]),
+      record: "Corporations, unions, federal contractors and foreign nationals may not give money directly to federal candidates. People with green cards may give. Corporations and unions may spend on their own, set up a PAC that collects from people, or give to a Super PAC. For state and local races, each state sets its own rules for corporations and unions.",
+      examples: ["Foreign governments can donate to U.S. campaigns.", "Corporations can donate to political candidates.", "Corporations can give money to federal candidates."],
       sources: [SRC.whoCanGive, SRC.corpSupport]
     },
     {
       id: "corporate-charters",
       name: "Where corporations get their powers",
-      match: [["corporation", "corporations"], ["created by", "creature", "charter", "powers", "state law", "dartmouth"]],
-      rules: [
-        { all: [/\b(created by|creatures? of|get (their|its) powers? from|only (has|have) the powers)\b/, /\b(state|states|law)\b/], none: [/\d/], verdict: "true",
-          say: "This matches a long line of Supreme Court cases. In 1819 the Court called a corporation \"an artificial being\" that has only the powers its charter gives it. Most charters come from states. How far a state can go in limiting those powers is what the Hawaii and Montana cases are about.", sources: [SRC.dartmouth, SRC.tracker] }
-      ],
-      years: [{ value: 1819, cue: /dartmouth|decided|decision|ruled|case/, text: "Dartmouth College v. Woodward was decided in 1819" }],
-      known: "dartmouth college v woodward decided decision ruled supreme court case",
-      record: "In Dartmouth College v. Woodward (1819), the Supreme Court called a corporation \"an artificial being\" that has only the powers its charter gives it.",
+      match: [/\bcorporations?\b/, /\b(created|charter\w*|artificial|powers?|dartmouth)\b/],
+      forms: yes(["corporations are (?:created|chartered) by (?:states|state law|state)", "corporations get their powers from (?:states|state law|their charters)", "{SC} (?:called|said) corporation (?:is )?artificial being"],
+        "Most corporate charters come from states. In Dartmouth College v. Woodward (1819), the Supreme Court called a corporation \"an artificial being\" that has only the powers its charter gives it. How far a state can go in limiting those powers is what the Hawaii and Montana cases are about."),
+      record: "In Dartmouth College v. Woodward (1819), the Supreme Court called a corporation \"an artificial being\" that has only the powers its charter gives it. Most charters come from states. How far a state can go in limiting those powers is what the Hawaii and Montana cases are about.",
+      examples: ["Corporations are created by state law."],
       sources: [SRC.dartmouth]
     }
   ];
@@ -283,7 +287,7 @@
   // Tap-to-check claims, in the order shown. The id is used in links: ?try=foreign
   var CLAIMS = [
     { id: "direct", text: "Citizens United lets corporations give money directly to candidates." },
-    { id: "one-party", text: "Dark money only helps Republicans." },
+    { id: "one-party", text: "Dark money only helps one party." },
     { id: "blocked", text: "A judge blocked Hawaii's Act 11." },
     { id: "montana", text: "Montana voters rejected the plan to limit corporate money in elections." },
     { id: "illegal", text: "Dark money is illegal." },
