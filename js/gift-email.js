@@ -10,7 +10,7 @@
     on: false,
     sendTo: ""
   };
-  var EMAIL_RE = /^[^\s@<>"?&#]+@[^\s@<>"?&#]+\.[^\s@<>"?&#]+$/;
+  var EMAIL_RE = /^[a-z0-9][a-z0-9._%+-]*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/i; // Same rule as the Google script.
   var working = GIFT_EMAIL.on === true && /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(GIFT_EMAIL.sendTo);
 
   var SENT = "Thank you. Look for one email from Nona in the next few minutes. If you don't see it, look in your spam folder. If this address already got it, or asked us to stop, we won't send another.";
@@ -45,35 +45,27 @@
       if (!EMAIL_RE.test(address)) { showError(true); email.focus(); return; }
       showError(false);
       busy = true;
+      email.blur(); // Puts the phone keyboard away, so the answer can be seen.
       button.textContent = "Sending...";
       status.textContent = "";
-      var from = "direct";
-      try { from = sessionStorage.getItem("dmo-from") || "direct"; } catch (_) { /* private browsing */ }
-
       var stop = new AbortController();
       var timer = setTimeout(function () { stop.abort(); }, 25000);
       // Plain text keeps the browser from asking Google a question first that its scripts can't answer.
       fetch(GIFT_EMAIL.sendTo, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({
-          email: address,
-          name: form.elements.name.value.trim(),
-          updates: form.elements.updates.checked,
-          website: form.elements.website.value,
-          page: form.getAttribute("data-gift-source"),
-          from: from
-        }),
+        body: JSON.stringify({ email: address, leave_empty: form.elements.leave_empty.value }),
         signal: stop.signal
       }).then(function (r) { return r.json(); }).then(function (r) {
-        return r && r.ok === true && r.sent === true ? "sent" : "not-sent";
+        return r && /^(sent|not sent|unsure)$/.test(r.result) ? r.result : "unsure";
       }).catch(function () { return "unsure"; }).then(function (result) {
         clearTimeout(timer);
         busy = false;
         button.textContent = label;
-        status.textContent = result === "sent" ? SENT : result === "not-sent" ? NOT_SENT : UNSURE;
+        status.textContent = result === "sent" ? SENT : result === "not sent" ? NOT_SENT : UNSURE;
+        if (status.scrollIntoView) status.scrollIntoView({ block: "center" });
         if (result === "sent") form.reset();
-        if (window.dmoCount) window.dmoCount("gift_email", result);
+        if (window.dmoCount) window.dmoCount("gift_email", result.replace(" ", "-"));
       });
     });
   }

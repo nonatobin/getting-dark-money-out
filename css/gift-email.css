@@ -2,12 +2,11 @@
 [hidden] { display: none !important; }
 .gift-form { display: grid; gap: .5rem; margin-top: .8rem; }
 .gift-form label { font-weight: 700; margin: .3rem 0 0; }
-.gift-form input[type="email"], .gift-form input[type="text"] { width: 100%; min-height: 48px; font: inherit; padding: .7rem; border: 1.5px solid #17181a; border-radius: 5px; background: #fff; color: #17181a; }
+.gift-form input[type="email"] { width: 100%; min-height: 48px; font: inherit; padding: .7rem; border: 1.5px solid #17181a; border-radius: 5px; background: #fff; color: #17181a; }
 .gift-form input[aria-invalid="true"] { border-color: #a61c14; }
-.gift-form .gift-check { display: flex; gap: .65rem; align-items: center; min-height: 48px; font-weight: 400; cursor: pointer; }
-.gift-form .gift-check input { width: 22px; height: 22px; flex-shrink: 0; }
 .gift-form button { min-height: 48px; }
 .gift-error { color: #a61c14; font-weight: 700; margin: 0; }
 .gift-status { margin: 0; font-weight: 700; }
+.gift-note { margin: 0; font-size: 1rem; }
 .gift-status:empty { display: none; }
 .gift-trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }

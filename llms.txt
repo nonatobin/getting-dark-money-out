@@ -17,7 +17,7 @@
 
 ## Where the two laws stand
 
-Both laws are being challenged in court, and no final ruling has been made. The current status, with sources and the date it was last checked, is in [cases.json](https://nonatobin.github.io/getting-dark-money-out/data/cases.json) and on the [home page](https://nonatobin.github.io/getting-dark-money-out/#section-courts). Please read it there instead of relying on an older copy.
+Both laws are being challenged in court. The current status, with sources and the date it was last checked, is in [cases.json](https://nonatobin.github.io/getting-dark-money-out/data/cases.json) and on the [home page](https://nonatobin.github.io/getting-dark-money-out/#section-courts). Please read it there instead of relying on an older copy.
 
 ## Notes
 
