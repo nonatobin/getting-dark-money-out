@@ -1,0 +1,182 @@
+// Run from the repo root: node fact-checker/tests/run-tests.js
+"use strict";
+const path = require("path");
+const fs = require("fs");
+const FC = require("../checker.js");
+const { TOPICS, CLAIMS } = require("../facts.js");
+const cases = JSON.parse(fs.readFileSync(path.join(__dirname, "../../data/cases.json"), "utf8"));
+
+const wiki = pages => async () => ({ query: { pages: pages.map(([title, extract], i) => ({ index: i + 1, title, extract })) } });
+const WIKI = {
+  buckley: wiki([["Buckley v. Valeo", "Buckley v. Valeo, 424 U.S. 1 (1976), was a landmark decision of the US Supreme Court on campaign finance."]]),
+  washington: wiki([["George Washington", "George Washington (February 22, 1732 \u2013 December 14, 1799) was a Founding Father and the first president of the United States, serving from 1789 to 1797."]]),
+  titanic: wiki([["Titanic", "RMS Titanic was a British ocean liner. Titanic sank in the early hours of 15 April 1912 after striking an iceberg. Of the estimated 2,224 aboard, about 1,500 died."]]),
+  wall: wiki([["Great Wall of China", "The Great Wall of China is a series of fortifications in China."]]),
+  none: wiki([]),
+  down: async () => { throw new Error("network down"); }
+};
+
+let pass = 0, fail = 0;
+const check = (name, got, want) => { const ok = got === want; ok ? pass++ : fail++; if (!ok || process.argv.includes("-v")) console.log((ok ? "PASS " : "FAIL ") + name + (ok ? "" : `  (got ${got}, wanted ${want})`)); };
+const base = { topics: TOPICS, cases, today: "December 31, 2026", isoToday: "2026-12-31", fetchJson: WIKI.none };
+
+const claims = `
+# Citizens United
+false | Citizens United was decided in 2015.
+true | The Supreme Court decided Citizens United v. FEC in 2010.
+true | Citizens United was a 5-4 decision.
+true | Citizens United was decided five to four.
+false | Citizens United was decided 6 to 3.
+mixed | Citizens United was decided 5 to 4 in 2015.
+part | Citizens United was decided in 2010 by corrupt judges.
+unverified | Citizens United was not decided in 2010.
+unverified | Citizens United led to record spending in 2024.
+unverified | After Citizens United, spending in 2012 went up.
+true | Citizens United let corporations spend unlimited money on elections.
+false | Citizens United lets corporations give money directly to candidates.
+true | Citizens United did not let corporations give money directly to candidates.
+false | Citizens United was overturned.
+false | Citizens United has been repealed
+true | Citizens United has not been overturned.
+true | Citizens United is still the law.
+true | Citizens United overturned Austin.
+false | Citizens United allows foreign governments to spend on our elections.
+unverified | Citizens United is a terrible decision.
+false | Citizens United banned corporations from spending on elections.
+false | Citizens United was a unanimous decision.
+part | The Supreme Court ruled 5 to 4 in 2010 that corporations can spend $9 million on elections.
+mixed | The Supreme Court ruled 6 to 3 in 2010 that corporations can spend unlimited money on elections.
+true | The Supreme Court ruled 5 to 4 in 2010 that corporations can spend unlimited money on politics.
+mixed | Corporations are people.
+mixed | Citizens United said corporations are people.
+true | The Supreme Court ruled 5 to 4 that corporations can spend unlimited money on elections.
+unverified | Citizens United should be overturned.
+unverified | Citizens United ended the ban on corporate spending.
+# Hawaii
+false | Hawaii's Act 11 is blocked for everyone.
+false | Hawaii voters passed Act 11.
+unverified | Hawaii's corporate election spending law is unconstitutional.
+mixed | A judge ruled Hawaii's Act 11 unconstitutional.
+false | Hawaii's Act 11 takes effect on July 1, 2026.
+true | Hawaii's Act 11 takes effect on July 1, 2027.
+true | Hawaii Governor Josh Green signed Act 11 in 2026.
+true | Hawai\u02bbi\u2019s governor signed Act 11.
+true | Hawaii Act 11 was signed in 2026 and takes effect in 2027.
+mixed | Hawaii Act 11 was signed in 2025 and takes effect in 2027.
+false | Hawaii's governor vetoed the corporate election spending bill.
+false | A judge struck down Hawaii's Act 11.
+true | No court has struck down... Act 11 was not struck down in Hawaii.
+mixed | A judge blocked Hawaii's Act 11.
+true | A judge blocked Hawaii's Act 11 for one nonprofit.
+true | The judge blocked Act 11 against the Grassroot Institute.
+false | Hawaii's ban on corporate election spending is in effect now.
+true | Hawaii's Act 11 passed the House 50 to 1.
+false | Hawaii's Act 11 passed the House 30 to 21.
+true | Act 11 passed the Senate 24-0 in Hawaii.
+unverified | Hawaii's Act 11 will bankrupt every corporate donor.
+# Montana
+true | Montana voters approved I-194 with about 65 percent of the vote.
+false | Montana voters approved I-194 with 51% of the vote.
+false | Montana voters rejected I-194.
+false | Montana voters rejected the plan to limit corporate money in elections.
+true | Montana voters approved the Montana Plan.
+unverified | 80 percent of Montana Republicans voted for I-194.
+false | A court struck down Montana's I-194.
+mixed | Montana's I-194 is on hold.
+mixed | Montana's I-194 is in effect.
+false | Montana voters narrowly passed I-194.
+true | The Supreme Court struck down Montana's corporate spending ban in 2012.
+true | Hawaii and Montana both passed laws to limit corporate election spending.
+false | The governor of Montana signed I-194 in 2026.
+false | A judge ruled Montana's I-194 unconstitutional.
+true | Montana's law takes effect January 1, 2027.
+# Dark money
+true | Dark money hit a record $1.9 billion in 2024 federal races.
+true | Dark money hit a record $1.9 billion in 2024.
+false | Dark money spending reached $19 billion in 2024.
+false | Dark money hit $1.9 billion in 2020.
+true | Dark money groups have spent at least $4.3 billion since Citizens United.
+unverified | Dark money groups spent $10 million in Nevada in 2024.
+unverified | One dark money group spent $50 million in 2024.
+false | Dark money is illegal.
+true | Dark money is not illegal.
+true | Dark money is legal.
+false | Dark money only helps Republicans.
+false | Dark money only helps Democrats.
+true | Dark money helps both parties.
+true | In 2024 more dark money helped Democrats than Republicans.
+false | Dark money groups must disclose their donors.
+true | Dark money groups do not have to disclose their donors.
+# Super PACs and who can give
+true | Super PACs can take unlimited money.
+true | Super PACs can accept unlimited donations from corporations.
+mixed | Citizens United created super PACs.
+false | Super PACs can give money to candidates.
+false | Super PACs are illegal.
+mixed | Super PACs have to say who their donors are.
+false | Super PACs can take money from foreign countries.
+false | Foreign governments can donate to U.S. campaigns.
+false | Foreign nationals can give money to candidates for Congress.
+true | Foreign nationals cannot give money to candidates for Congress.
+false | Corporations can give money directly to federal candidates.
+mixed | Corporations can donate to political candidates.
+false | Unions can contribute to presidential campaigns.
+unverified | Company employees can donate to presidential campaigns.
+true | Corporations are created by state law.
+# Too short
+unverified | dark money
+`.trim().split("\n").filter(l => l && l[0] !== "#").map(l => l.split(" | "));
+
+const wikiClaims = [
+  ["buckley", "Buckley v. Valeo was decided in 1976.", "likely-true"],
+  ["buckley", "Buckley v. Valeo was decided in 1990.", "likely-false"],
+  ["buckley", "Buckley v. Valeo is about campaign finance.", "unverified"],
+  ["washington", "George Washington died in 1799.", "likely-true"],
+  ["washington", "George Washington died in 1732.", "likely-false"],
+  ["washington", "George Washington was born in 1732.", "likely-true"],
+  ["washington", "George Washington bought a horse in 1775.", "unverified"],
+  ["titanic", "The Titanic sank in 1912.", "likely-true"],
+  ["titanic", "The Titanic sank in 1915.", "likely-false"],
+  ["titanic", "The Titanic did not sink in 1912.", "unverified"],
+  ["titanic", "The Titanic movie came out in 1997.", "unverified"],
+  ["wall", "The Great Wall of China is visible from the Moon.", "unverified"],
+  ["none", "My neighbor won 3 lotteries last year.", "unverified"],
+  ["down", "Buckley v. Valeo was decided in 1976.", "unverified"]
+];
+
+(async () => {
+  const n = t => FC.extractNumbers(t);
+  check("$4.2B equals $4.2 billion", n("$4.2B")[0].value, n("$4.2 billion")[0].value);
+  check("'Act 11' is a name, not a number", n("Act 11 passed").length, 0);
+  check("'July 1, 2027' reads as the year only", n("July 1, 2027").map(x => x.kind + ":" + x.value).join(), "year:2027");
+  check("'5-4' is a vote", FC.extractVotes("a 5-4 ruling")[0].value, "5-4");
+
+  for (const [want, claim] of claims) {
+    const r = await FC.checkClaim(claim, base);
+    check(claim, r.verdict, want);
+    if (r.verdict !== "unverified" && !(r.sources || []).length) check("has a source: " + claim, "none", "source");
+  }
+  for (const [w, claim, want] of wikiClaims) check("wiki: " + claim, (await FC.checkClaim(claim, { ...base, fetchJson: WIKI[w] })).verdict, want);
+
+  // Court news moves. If the tracker's status changes, court claims must stop being rated.
+  const moved = JSON.parse(JSON.stringify(cases));
+  moved.states[0].status_label = "Struck down"; moved.states[0].summary = "NEW HAWAII NEWS";
+  let r = await FC.checkClaim("A judge struck down Hawaii's Act 11.", { ...base, cases: moved });
+  check("status change stops the rating", r.verdict, "unverified");
+  check("status change shows the new news", /NEW HAWAII NEWS/.test(r.explanation), true);
+  r = await FC.checkClaim("A judge struck down Hawaii's Act 11.", { ...base, cases: null });
+  check("no tracker data, no rating", r.verdict, "unverified");
+  r = await FC.checkClaim("Hawaii's Act 11 is in effect now.", { ...base, isoToday: "2027-07-02" });
+  check("the July 1, 2027 answer expires", r.verdict, "unverified");
+
+  // Every tap-to-check claim must get a firm answer.
+  for (const c of CLAIMS) { r = await FC.checkClaim(c.text, base); check("tap claim is rated: " + c.text, ["true", "false", "mixed"].includes(r.verdict), true); }
+  // Wording rules for this site.
+  const text = fs.readFileSync(path.join(__dirname, "../facts.js"), "utf8") + fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
+  check("no long dashes in reader text", /[\u2013\u2014]/.test(text), false);
+  check("no link to Edition 1", text.includes("B0HV36S81N"), false);
+  check("never says states and Congress", /states and congress/i.test(text), false);
+
+  console.log(`${pass} passed, ${fail} failed`);
+  process.exit(fail ? 1 : 0);
+})();
