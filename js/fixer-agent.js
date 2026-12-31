@@ -223,7 +223,7 @@
     // 6. Jump to a specific section
     var jumpMap = [
       { re: /\b(jump|go to|scroll).*(lookup|address|legislator)/, id: "section-action", label: "Address Lookup & Scripts" },
-      { re: /\b(jump|go to|scroll).*(workbook|beta|sign up|signup|email list)/, id: "section-beta", label: "Free Nevada Workbook & Fact Checker" },
+      { re: /\b(jump|go to|scroll).*(workbook|beta|sign up|signup|email list)/, id: "section-beta", label: "Book & Free Tools" },
       { re: /\b(jump|go to|scroll).*(charter|law works|mechanism)/, id: "section-mechanism", label: "Charter Law vs. Speech Caps" },
       { re: /\b(jump|go to|scroll).*(court|lawsuit|tracker)/, id: "section-courts", label: "Montana and Hawaii Tracker" },
       { re: /\b(jump|go to|scroll).*(checklist|book tour|roadmap)/, id: "section-roadmap", label: "Book Tour & 5-Step Checklist" }

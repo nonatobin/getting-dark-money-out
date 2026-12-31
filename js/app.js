@@ -82,35 +82,35 @@
       status: "COVERED",
       title: "Nonprofits, Partnerships & Associations",
       summary: "Includes 501(c)(4)/(c)(6) entities, trusts, credit unions & unincorporated associations.",
-      detail: "Mapped in Nevada Bill v6.6 across 12 NRS entity chapters (78, 80, 81, 82, 84, 86, 87, 87A, 88, 88A, 89, and 672) plus NRS ch. 294A. Unincorporated nonprofit associations can include labor unions."
+      detail: "Mapped in the Nevada draft bill across 12 NRS entity chapters (78, 80, 81, 82, 84, 86, 87, 87A, 88, 88A, 89, and 672) plus NRS ch. 294A. Unincorporated nonprofit associations can include labor unions."
     },
     {
       id: "out-of-state",
       status: "COVERED (UNTESTED)",
       title: "Out-of-State Entities Spending Here",
       summary: "Foreign entities qualified, doing business, or spending in state elections.",
-      detail: "Draft Bill v6.6 Section 14 applies parity rules so out-of-state entities hold no greater powers than domestic entities. Section 14(4) adds a whole-act trigger that is legally untested: one final court loss on the foreign-entity rule ends the entire act."
+      detail: "Section 14 of the draft bill applies parity rules so out-of-state entities hold no greater powers than domestic entities. Section 14(4) adds a whole-act trigger that is legally untested: one final court loss on the foreign-entity rule ends the entire act."
     },
     {
       id: "individuals",
       status: "UNTOUCHED",
       title: "Natural Persons' Speech & Giving",
       summary: "Every individual citizen's First Amendment rights remain fully protected.",
-      detail: "Hawaii Act 11 and Draft Bill v6.6 expressly state they do not regulate any natural person's rights to speech, donations, volunteering, petition, or association."
+      detail: "Hawaii Act 11 and the draft bill expressly state they do not regulate any natural person's rights to speech, donations, volunteering, petition, or association."
     },
     {
       id: "press-pacs",
       status: "UNTOUCHED",
       title: "News Media, Press & Dedicated PACs",
       summary: "Bona fide press exemptions and committees existing solely for politics.",
-      detail: "Newspapers, broadcasters, periodicals, independent blogs not controlled by a party or candidate, and dedicated PACs claiming no charter privilege beyond limited liability stay outside the restriction."
+      detail: "Newspapers, broadcasters, periodicals, independent blogs not controlled by a party or candidate, and dedicated PACs claiming no charter privilege beyond limited liability stay outside the restriction. Corporations could no longer give those PACs money."
     }
   ];
 
   const CHAPTERS_DATA = [
     {
       part: "Foreword & Part One: The Problem You Already Feel (Chapters 1 to 3A)",
-      detail: "Follows one political dollar through 501(c)(4) and 501(c)(6) conduits; compares ~$555M (2008) to $4.46B (2024) in outside spending; and documents public-record legislative examples."
+      detail: "Follows one political dollar through 501(c)(4) and 501(c)(6) conduits; compares outside spending in 2008 and 2024; and documents public-record legislative examples."
     },
     {
       part: "Part Two: The 200-Year-Old Idea That Changed the Game (Chapters 4 to 7)",
@@ -121,8 +121,8 @@
       detail: "Shows how to identify your state's pathway (22 active initiative states plus legislature, 28 legislature-only states, D.C. Council, and Puerto Rico Legislative Assembly), recruit cross-party sponsors, and deliver concise 2-minute testimony."
     },
     {
-      part: "Second Edition & State Workbooks",
-      detail: "The Second Edition (on Amazon now: Kindle $4.99, paperback $9.99) includes the Nevada worked example and an action directory for 52 jurisdictions. State workbooks (starting with Nevada, then California, Arizona, and Florida) pair with this LIVE BETA web app."
+      part: "Second Edition & Free Nevada Workbook",
+      detail: "The Second Edition (on Amazon now: Kindle $4.99, paperback $9.99) includes the Nevada worked example and an action directory for 52 jurisdictions. A free Nevada workbook is on this website. Workbooks for California, Arizona and Florida are planned next."
     }
   ];
 
@@ -139,7 +139,7 @@
     },
     {
       id: "chk-nv-hearing",
-      title: "Mark upcoming 2027 action dates (Nevada: Feb 8 Day-8 & Feb 15 committee cutoffs)",
+      title: "Mark upcoming 2027 action dates (Nevada: Feb 8 for lawmakers, Feb 12 for committees)",
       note: "Check your state's 2027 session schedule in Section 01 so your bill request arrives before filing cutoffs."
     },
     {
@@ -462,7 +462,7 @@
     const wbLabelText =
       j.code === "NV"
         ? "Download Free Nevada Workbook (PDF)"
-        : "Download Free Nevada Pilot Workbook (PDF)";
+        : "Download Free Nevada Workbook (PDF)";
     ["hero-nv-workbook-link", "beta-nv-workbook-download"].forEach((btnId) => {
       const el = document.getElementById(btnId);
       if (!el) return;
@@ -938,7 +938,7 @@
       "SUMMARY",
       j.mapped_bill_summary,
       "",
-      "DRAFT MODEL SECTIONS (GROUNDED IN HAWAII ACT 11 & NEVADA DRAFT BILL v6.6)",
+      "DRAFT MODEL SECTIONS (GROUNDED IN HAWAII ACT 11 & NEVADA DRAFT BILL)",
       ""
     ];
     j.mapped_bill_sections.forEach((sec, idx) => {
@@ -1340,7 +1340,7 @@
           labels: ["2008 Outside Spending", "2024 Dark Money (Est.)", "2024 Outside Spending"],
           datasets: [{
             label: "Billions (USD)",
-            data: [0.555, 1.9, 4.46],
+            data: [0.574, 1.9, 4.46],
             backgroundColor: [cContext, cData2, cData1],
             borderRadius: 2
           }]
