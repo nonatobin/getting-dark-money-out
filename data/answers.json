@@ -1,53 +1,165 @@
 {
-  "about": "Questions and answers for answers/index.html. After a change here or in cases.json, run python3 scripts/build_answers.py. Text in double braces comes from cases.json, so the court news has one home.",
-  "groups": [
-    { "title": "The basics", "items": [
-      { "id": "what-is-dark-money", "q": "What is dark money?",
-        "a": "Dark money is election spending by groups that do not have to say who gave them the money. The Brennan Center for Justice found a record of about $1.9 billion in 2024 federal races, up from about $1 billion in 2020.",
-        "sources": [["Brennan Center for Justice: dark money in 2024 federal races", "https://www.brennancenter.org/our-work/research-reports/dark-money-hit-record-high-19-billion-2024-federal-races"]] },
-      { "id": "one-party", "q": "Does dark money only help one party?",
-        "a": "No. It helps both. In 2024 federal races, the Brennan Center for Justice found that about $1.2 billion of dark money helped Democrats and about $664 million helped Republicans.",
-        "sources": [["Brennan Center for Justice: dark money in 2024 federal races", "https://www.brennancenter.org/our-work/research-reports/dark-money-hit-record-high-19-billion-2024-federal-races"]] },
-      { "id": "citizens-united", "q": "What did Citizens United decide?",
-        "a": "It decided that the government may not ban independent political spending by corporations and unions. The U.S. Supreme Court ruled 5 to 4 on January 21, 2010. Corporations and unions still may not give money directly to federal candidates.",
-        "sources": [["Federal Election Commission: Citizens United v. FEC", "https://www.fec.gov/legal-resources/court-cases/citizens-united-v-fec/"]] },
-      { "id": "super-pacs", "q": "What can a super PAC do?",
-        "a": "A super PAC may take unlimited money from people, corporations and unions, but only for spending that is independent of candidates. It may not take money from foreign nationals, federal contractors, national banks or federally chartered corporations. It must say who gives to it, but when a nonprofit gives, only the nonprofit's name is shown.",
-        "sources": [["Federal Election Commission: contributions to super PACs", "https://www.fec.gov/help-candidates-and-committees/taking-receipts-pac/contributions-to-super-pacs-and-hybrid-pacs/"]] }
-    ] },
-    { "title": "Hawaii and Montana", "items": [
-      { "id": "hawaii-law", "q": "What does Hawaii's Act 11 do?",
-        "a": "It stops corporations and similar groups, including nonprofits, from spending on state and local candidates, political parties and certified ballot questions. Lawmakers passed it 50 to 1 in the House and 24 to 0 in the Senate, and the governor signed it on May 14, 2026. It is set to start on July 1, 2027, and it is being challenged in court.",
-        "sources": [["Hawaii Legislature: Act 11, Governor's message and full text", "https://data.capitol.hawaii.gov/sessions/session2026/Bills/GM1111_.PDF"], ["LegiScan: Hawaii Senate Bill 2471, votes and history", "https://legiscan.com/HI/bill/SB2471/2026"]] },
-      { "id": "hawaii-court", "q": "Did a court block Hawaii's Act 11?",
-        "a": "Partly, for now. {{hawaii_summary}}", "court": "HI" },
-      { "id": "montana-law", "q": "What is Montana's I-194, and is it in force?",
-        "a": "It is a law Montana voters passed in November 2026 to keep corporate money out of elections. {{montana_summary}}", "court": "MT" },
-      { "id": "federal-races", "q": "Do these laws cover races for Congress or president?",
-        "a": "Hawaii's does not. It covers state and local candidates, political parties and certified ballot questions. Montana's covers \"an election held in this state\", and we have found no court decision on whether that includes federal races.",
-        "sources": [["Hawaii Legislature: Act 11, Governor's message and full text", "https://data.capitol.hawaii.gov/sessions/session2026/Bills/GM1111_.PDF"]], "court_checked": true },
-      { "id": "how-it-works", "q": "How is this different from a ban on corporate spending?",
-        "a": "These laws work by changing the powers a state gives its corporations. Most corporations are created under state law. In 1819 the Supreme Court said a corporation has only the powers its charter gives it, or that go along with them. How far a state can go is what the Hawaii and Montana cases are about. In an early ruling about one nonprofit, a judge said Hawaii's law likely violates that group's free speech.", "court_checked": true,
-        "sources": [["Justia: Dartmouth College v. Woodward (1819)", "https://supreme.justia.com/cases/federal/us/17/518"]] }
-    ] },
-    { "title": "What you can do", "items": [
-      { "id": "my-state", "q": "Can my state pass a law like Hawaii's?",
-        "a": "Your state lawmakers can consider one. This website has a sample bill for states that is based on Hawaii's law, and it finds your own state lawmakers so you can write to them. Courts have not finally decided whether laws like this are allowed, so any bill could face the same challenges. This is general information, not legal advice." },
-      { "id": "congress", "q": "Should I ask my member of Congress to pass it?",
-        "a": "No, this idea is for your state lawmakers. The sample bill works by changing the powers a state gives its corporations, and that is state law. Write to your state senator and your state representative or assembly member." },
-      { "id": "nevada-deadline", "q": "When is the deadline to ask for a Nevada bill in 2027?",
-        "a": "Nevada lawmakers can ask for extra bill drafts until 5 p.m. on Monday, February 8, 2027, and committees can until Friday, February 12. The session opens on Monday, February 1. If you want a bill, write to your own state senator and assembly member before February 8." },
-      { "id": "find-lawmakers", "q": "How do I find my state lawmakers?",
-        "a": "Use the free finder on this website. It covers all 50 states, Washington, D.C., and Puerto Rico. It looks up your lawmakers and gives you a short letter and a phone script that you can change." }
-    ] },
-    { "title": "The book and the free tools", "items": [
-      { "id": "about-the-book", "q": "What is Getting Dark Money Out about?",
-        "a": "It explains the new way Hawaii and Montana are trying to pull corporate money out of elections, and how people in other states can ask for something like it. It is written in plain English for readers of any party. The Second Edition came out on December 18, 2026, as a Kindle book for $4.99 and a paperback for $9.99 on Amazon.",
-        "sources": [["Amazon: Kindle", "https://www.amazon.com/dp/B0HTK9T9HQ"], ["Amazon: paperback", "https://www.amazon.com/dp/B0HWQ5K5SG"]] },
-      { "id": "nona-tobin", "q": "Who is Nona Tobin?",
-        "a": "Nona Tobin is the author of Getting Dark Money Out. She is a Nevadan who worked in city government for 26 years. She wrote the book with the help of AI tools. She is not a lawyer. Her publishing company is AI Grandma Nona LLC." },
-      { "id": "fact-checker", "q": "How does the free Fact Checker work?",
-        "a": "You type or say what you heard, and it compares your words with facts that were checked at the source. When your words match a claim we have checked, it gives a rating and shows the source. When they don't, it gives no rating and shows you the record instead. There is no sign-up and no cost." }
-    ] }
-  ]
+ "about": "Questions and answers for answers/index.html. After a change here or in cases.json, run python3 scripts/build_answers.py. Text in double braces comes from cases.json, so the court news has one home.",
+ "groups": [
+  {
+   "title": "The basics",
+   "items": [
+    {
+     "id": "what-is-dark-money",
+     "q": "What is dark money?",
+     "a": "Dark money is election spending by groups that do not have to say who gave them the money. The Brennan Center for Justice found a record of about $1.9 billion in 2024 federal races, up from about $1 billion in 2020.",
+     "sources": [
+      [
+       "Brennan Center for Justice: dark money in 2024 federal races",
+       "https://www.brennancenter.org/our-work/research-reports/dark-money-hit-record-high-19-billion-2024-federal-races"
+      ]
+     ]
+    },
+    {
+     "id": "one-party",
+     "q": "Does dark money only help one party?",
+     "a": "No. It helps both. In 2024 federal races, the Brennan Center for Justice found that about $1.2 billion of dark money helped Democrats and about $664 million helped Republicans.",
+     "sources": [
+      [
+       "Brennan Center for Justice: dark money in 2024 federal races",
+       "https://www.brennancenter.org/our-work/research-reports/dark-money-hit-record-high-19-billion-2024-federal-races"
+      ]
+     ]
+    },
+    {
+     "id": "citizens-united",
+     "q": "What did Citizens United decide?",
+     "a": "It decided that the government may not ban independent political spending by corporations and unions. The U.S. Supreme Court ruled 5 to 4 on January 21, 2010. Corporations and unions still may not give money directly to federal candidates.",
+     "sources": [
+      [
+       "Federal Election Commission: Citizens United v. FEC",
+       "https://www.fec.gov/legal-resources/court-cases/citizens-united-v-fec/"
+      ]
+     ]
+    },
+    {
+     "id": "super-pacs",
+     "q": "What can a super PAC do?",
+     "a": "A super PAC may take unlimited money from people, corporations and unions, but only for spending that is independent of candidates. It may not take money from foreign nationals, federal contractors, national banks or federally chartered corporations. It must say who gives to it, but when a nonprofit gives, only the nonprofit's name is shown.",
+     "sources": [
+      [
+       "Federal Election Commission: contributions to super PACs",
+       "https://www.fec.gov/help-candidates-and-committees/taking-receipts-pac/contributions-to-super-pacs-and-hybrid-pacs/"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hawaii and Montana",
+   "items": [
+    {
+     "id": "hawaii-law",
+     "q": "What does Hawaii's Act 11 do?",
+     "a": "It stops corporations and similar groups, including nonprofits, from spending on state and local candidates, political parties and certified ballot questions. Genuine news stories, commentary and editorials are exempt. Lawmakers passed it 50 to 1 in the House and 24 to 0 in the Senate, and the governor signed it on May 14, 2026. It is set to start on July 1, 2027, and it is being challenged in court.",
+     "sources": [
+      [
+       "Hawaii Legislature: Act 11, Governor's message and full text",
+       "https://data.capitol.hawaii.gov/sessions/session2026/Bills/GM1111_.PDF"
+      ],
+      [
+       "LegiScan: Hawaii Senate Bill 2471, votes and history",
+       "https://legiscan.com/HI/bill/SB2471/2026"
+      ]
+     ]
+    },
+    {
+     "id": "hawaii-court",
+     "q": "Did a court block Hawaii's Act 11?",
+     "a": "Partly, for now. {{hawaii_summary}}",
+     "court": "HI"
+    },
+    {
+     "id": "montana-law",
+     "q": "What is Montana's I-194, and is it in force?",
+     "a": "It is a law Montana voters passed in November 2026 to keep corporate money out of elections. {{montana_summary}}",
+     "court": "MT"
+    },
+    {
+     "id": "federal-races",
+     "q": "Do these laws cover races for Congress or president?",
+     "a": "Hawaii's does not. It covers state and local candidates, political parties and certified ballot questions. Montana's covers \"an election held in this state\", and we have found no court decision on whether that includes federal races.",
+     "sources": [
+      [
+       "Hawaii Legislature: Act 11, Governor's message and full text",
+       "https://data.capitol.hawaii.gov/sessions/session2026/Bills/GM1111_.PDF"
+      ]
+     ],
+     "court_checked": true
+    },
+    {
+     "id": "how-it-works",
+     "q": "How is this different from a ban on corporate spending?",
+     "a": "These laws work by changing the powers a state gives its corporations. Most corporations are created under state law. In 1819 the Supreme Court said a corporation has only the powers its charter gives it, or that go along with them. It also said a state could not rewrite one college's charter on its own. How far a state can go is what the Hawaii and Montana cases are about. In an early ruling about one nonprofit, a judge said Hawaii's law likely violates that group's free speech.",
+     "court_checked": true,
+     "sources": [
+      [
+       "Justia: Dartmouth College v. Woodward (1819)",
+       "https://supreme.justia.com/cases/federal/us/17/518"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "What you can do",
+   "items": [
+    {
+     "id": "my-state",
+     "q": "Can my state pass a law like Hawaii's?",
+     "a": "Your state lawmakers can consider one. This website has a sample bill for states that is based on Hawaii's law, and it finds your own state lawmakers so you can write to them. Courts have not finally decided whether laws like this are allowed, so any bill could face the same challenges. This is general information, not legal advice."
+    },
+    {
+     "id": "congress",
+     "q": "Should I ask my member of Congress to pass it?",
+     "a": "No, this idea is for your state lawmakers. The sample bill works by changing the powers a state gives its corporations, and that is state law. Write to your state senator and your state representative or assembly member."
+    },
+    {
+     "id": "nevada-deadline",
+     "q": "When is the deadline to ask for a Nevada bill in 2027?",
+     "a": "Nevada lawmakers can ask for extra bill drafts until 5 p.m. on Monday, February 8, 2027, and committees can until Friday, February 12. The session opens on Monday, February 1. If you want a bill, write to your own state senator and assembly member before February 8."
+    },
+    {
+     "id": "find-lawmakers",
+     "q": "How do I find my state lawmakers?",
+     "a": "Use the free finder on this website. It covers all 50 states, Washington, D.C., and Puerto Rico. It looks up your lawmakers and gives you a short letter and a phone script that you can change."
+    }
+   ]
+  },
+  {
+   "title": "The book and the free tools",
+   "items": [
+    {
+     "id": "about-the-book",
+     "q": "What is Getting Dark Money Out about?",
+     "a": "It explains the new way Hawaii and Montana are trying to pull corporate money out of elections, and how people in other states can ask for something like it. It is written in plain English for readers of any party. The Second Edition is available as a Kindle book for $4.99 and a paperback for $9.99 on Amazon.",
+     "sources": [
+      [
+       "Amazon: Kindle",
+       "https://www.amazon.com/dp/B0HTK9T9HQ"
+      ],
+      [
+       "Amazon: paperback",
+       "https://www.amazon.com/dp/B0HWQ5K5SG"
+      ]
+     ]
+    },
+    {
+     "id": "nona-tobin",
+     "q": "Who is Nona Tobin?",
+     "a": "Nona Tobin is the author of Getting Dark Money Out. She is a Nevadan who worked in city government for 26 years. She wrote the book with the help of AI tools."
+    },
+    {
+     "id": "fact-checker",
+     "q": "How does the free Fact Checker work?",
+     "a": "You type or say what you heard, and it compares your words with facts that were checked at the source. When your words match a claim we have checked, it gives a rating and shows the source. When they don't, it gives no rating. There is no sign-up and no cost."
+    }
+   ]
+  }
+ ]
 }
