@@ -28,7 +28,7 @@ def https(url, where):
 
 
 data = json.loads(PATH.read_text(encoding="utf-8"))
-need(data, ["last_checked", "court_note", "states", "events"], "top level")
+need(data, ["last_checked", "court_note", "court_line_spoken", "states", "events"], "top level")
 checked = day(data.get("last_checked"), "last_checked")
 if checked and checked > datetime.date.today() + datetime.timedelta(days=1):
     errors.append("last_checked is in the future")
@@ -43,6 +43,8 @@ for j in templates:
     for name, t in j["framing_templates"].items():
         if note not in t["email_body"]:
             errors.append(f"{j['code']} {name} email has an old court note. Run scripts/update_court_note.py")
+        if data.get("court_line_spoken", "") not in t["phone_script_30s"]:
+            errors.append(f"{j['code']} {name} phone script has an old court line. Run scripts/update_court_note.py")
 
 codes = set()
 for s in data.get("states", []):

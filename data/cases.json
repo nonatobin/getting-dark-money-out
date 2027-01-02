@@ -1,6 +1,7 @@
 {
-  "last_checked": "2026-12-30",
-  "court_note": "Note on court status (checked Dec 30, 2026): No final ruling on either law. On Dec 17, 2026 a federal judge barred Hawaii from enforcing Act 11 against one nonprofit while its case continues. Montana officials agreed not to enforce I-194 until March 1, 2027 or a ruling, whichever comes first.",
+  "last_checked": "2027-01-01",
+  "court_note": "Note on court status (checked Jan 1, 2027): No final ruling on either law. On Dec 17, 2026 a federal judge barred Hawaii from enforcing Act 11 against one nonprofit while its case continues, and said the group is likely to win its free-speech claim. Montana officials agreed not to enforce I-194 until March 1, 2027 or a ruling, whichever comes first.",
+  "court_line_spoken": "Both laws are being challenged in court. A judge has blocked Hawaii's for one nonprofit for now and said that group is likely to win its free-speech claim. Montana has agreed not to enforce its law for now.",
   "states": [
     {
       "code": "HI",
@@ -9,7 +10,7 @@
       "status_label": "Partly blocked",
       "status_tone": "caution",
       "summary": "On December 17, 2026, a federal judge said the state may not enforce Act 11 against one nonprofit, the Grassroot Institute of Hawaii, while its lawsuit goes on. The judge found that the group is likely to win its free-speech claim. This is an early ruling, not the final one. For everyone else, the law is still set to start on July 1, 2027.",
-      "waiting_for": "The judge will decide whether to protect other Hawaii nonprofits too. Written arguments are due January 15 and February 1, 2027.",
+      "waiting_for": "The judge also said the parts of the law about Hawaii nonprofit corporations are likely unconstitutional, not just for this group. The next decision is whether to protect other Hawaii nonprofits too. Written arguments are due January 15 and February 1, 2027, and the institute may send a reply by February 16.",
       "cases": [
         {
           "name": "Grassroot Institute of Hawaii v. Lopez",
@@ -47,7 +48,7 @@
       "law": "Initiative 194 (I-194), \"The Montana Plan\"",
       "status_label": "On hold",
       "status_tone": "wait",
-      "summary": "Voters passed I-194 with about 65.6% Yes. It takes effect January 1, 2027, but the state has agreed not to enforce it until March 1, 2027 or until the judge rules, whichever comes first. The Attorney General says the law is unconstitutional and is not defending it. The group behind it, the Transparent Election Initiative, is defending it in court.",
+      "summary": "Voters passed I-194 with about 65.6% Yes. It took effect on January 1, 2027, but the state has agreed not to enforce it until March 1, 2027 or until the judge rules, whichever comes first. The Attorney General says the law is unconstitutional and is not defending it. The group behind it, the Transparent Election Initiative, is defending it in court.",
       "waiting_for": "Judge Brian Morris heard both sides on December 14, 2026 and said he hopes to decide in mid-February 2027.",
       "cases": [
         {
@@ -97,7 +98,7 @@
     { "date": "2026-12-14", "state": "MT", "text": "Judge Morris hears about three hours of arguments on I-194." },
     { "date": "2026-12-17", "state": "HI", "text": "Judge Leslie Kobayashi blocks the state from enforcing Act 11 against the Grassroot Institute only." },
     { "date": "2026-12-18", "state": "MT", "text": "State officials have now agreed not to enforce I-194 until March 1, 2027 or a ruling, whichever comes first." },
-    { "date": "2027-01-01", "state": "MT", "text": "I-194 takes effect on paper. The state has agreed not to enforce it yet." },
+    { "date": "2027-01-01", "state": "MT", "text": "I-194 took effect on paper. The state has agreed not to enforce it yet." },
     { "date": "2027-01-04", "state": "MT", "text": "The Montana Legislature opens." },
     { "date": "2027-01-15", "state": "HI", "text": "The Grassroot Institute's written argument is due on protecting other nonprofits." },
     { "date": "2027-01-20", "state": "HI", "text": "The Hawaii Legislature opens." },
@@ -105,6 +106,7 @@
     { "date": "2027-02-01", "state": "HI", "text": "The state's written answer is due on protecting other nonprofits." },
     { "date": "2027-02-05", "state": "MT", "text": "Both sides' replies on I-194 are due." },
     { "date": "2027-02-15", "state": "MT", "approx": "Mid-February 2027", "text": "Judge Morris hopes to rule on I-194 around now. This is a goal, not a deadline." },
+    { "date": "2027-02-16", "state": "HI", "text": "The Grassroot Institute may send a reply on protecting other nonprofits. It is optional." },
     { "date": "2027-03-01", "state": "MT", "text": "The agreement not to enforce I-194 ends, if the judge has not ruled sooner." },
     { "date": "2027-07-01", "state": "HI", "text": "Act 11 is set to start for everyone the court has not protected." }
   ]

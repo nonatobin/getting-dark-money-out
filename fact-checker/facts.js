@@ -84,7 +84,7 @@
   var CU_LAW = "Citizens United, decided in 2010, is still the law. We found no ruling or amendment that undoes it, as of December 31, 2026. Hawaii's and Montana's new laws are being argued in court right now because of it.";
   var FOREIGN_SAY = "Federal law bars foreign nationals from giving or spending money in federal, state or local candidate elections. People with green cards may give. State rules on ballot measures differ.";
   var CORP_FED = "Corporations and unions may not give their own money directly to federal candidates. They may spend on their own, or give to a Super PAC.";
-  var SP_IND = "Super PACs may accept unlimited contributions from people, corporations and unions, as long as they spend the money independently of candidates.";
+  var SP_IND = "Super PACs may accept unlimited contributions from people, corporations and unions, as long as they spend the money independently of candidates. They may not take money from foreign nationals, federal contractors, national banks or federally chartered corporations.";
   var SP_DONORS = "Super PACs must disclose who gives to them. There is a gap: when a nonprofit gives the money, only the nonprofit's name is shown, so the people behind it can stay hidden.";
   var SP_GIVE = "The Federal Election Commission says a Super PAC may not use its money to give to federal candidates, directly or through coordinated ads. It may only spend on its own. That is why it may take unlimited money.";
   var SP_FOREIGN = "Super PACs may not accept money from foreign nationals.";
@@ -164,7 +164,7 @@
         partly(["{JUDGE} (?:has )?(?:ruled|declared|found) {ACT} (?:is |was )?unconstitutional", "{ACT} was (?:ruled|declared|found) unconstitutional"], "There is no final ruling.", HI),
         yes(["{ACT} is (?:being |now being |currently being )?challenged in (?:federal )?court"], "The case is in federal court.", HI)
       ]),
-      record: "Governor Josh Green signed Hawaii's Act 11 (Senate Bill 2471) on May 14, 2026. It passed the Senate 24 to 0 and the House 50 to 1, and it is set to start on July 1, 2027. It stops corporations and similar groups, including nonprofits, from spending on elections and ballot issues in Hawaii. News stories, commentary and editorials are exempt.",
+      record: "Governor Josh Green signed Hawaii's Act 11 (Senate Bill 2471) on May 14, 2026. It passed the Senate 24 to 0 and the House 50 to 1, and it is set to start on July 1, 2027. It stops corporations and similar groups, including nonprofits, from spending on state and local candidates, political parties and certified ballot questions. It does not cover races for Congress or president. Genuine news stories, commentary and editorials are exempt, but a judge said that likely would not protect one nonprofit's own election activities.",
       examples: ["A judge blocked Hawaii's Act 11.", "Hawaii's Act 11 is in effect now.", "Hawaii voters passed Act 11."],
       sources: [SRC.hiAct, SRC.hiVotes, SRC.tracker]
     },
@@ -213,7 +213,7 @@
         yes(["super pacs (?:have to|must) (?:disclose|report|name|reveal) (?:their )?donors", "super pacs (?:have to|must) say who (?:their donors are|gives to them)"], SP_DONORS, { sources: [SRC.clc] }),
         no(["super pacs do not have to (?:disclose|report|name|reveal) (?:their )?donors", "super pacs do not have to say who (?:their donors are|gives to them)"], SP_DONORS, { sources: [SRC.clc] })
       ]),
-      record: "Super PACs may accept unlimited contributions from people, corporations and unions, but only for spending that is independent of candidates. They may not take money from foreign nationals, federal contractors or national banks. They must disclose who gives to them, but when a nonprofit gives, only its name is shown. The ruling behind them, SpeechNow.org v. FEC, came on March 26, 2010.",
+      record: "Super PACs may accept unlimited contributions from people, corporations and unions, but only for spending that is independent of candidates. They may not take money from foreign nationals, federal contractors, national banks or federally chartered corporations. They must disclose who gives to them, but when a nonprofit gives, only its name is shown. The ruling behind them, SpeechNow.org v. FEC, came on March 26, 2010.",
       examples: ["Super PACs can take unlimited money.", "Super PACs can give money to candidates.", "Super PACs have to disclose their donors."],
       sources: [SRC.superPacs, SRC.speechNow]
     },

@@ -23,15 +23,23 @@
       },
       {
         dim: "Core Principle",
-        val: "1819 Dartmouth College doctrine: corporations are creatures of state law and hold only the powers the state chooses to grant in their charters."
+        val: "The idea is that states create corporations, so they can decide which powers a corporation has. Supporters point to the 1819 Dartmouth College case. The first judge to rule on a law like this said relying on that case was \"misplaced\"."
+      },
+      {
+        dim: "Which Races",
+        val: "Hawaii's law covers state and local candidates, political parties and certified ballot questions. It doesn't cover races for Congress or president. Montana's law covers elections held in Montana. No court has said yet whether that includes federal races."
       },
       {
         dim: "Personal Speech",
-        val: "Leaves every natural person's First Amendment rights to speak, donate, volunteer, petition, and associate completely intact."
+        val: "Hawaii's law says it does not regulate any natural person's rights to speech, petition, or association. People can still give and volunteer on their own."
       },
       {
         dim: "Press & Political Committees",
-        val: "Exempts bona fide news media and press organizations, as well as dedicated political committees (PACs) formed solely for political activity."
+        val: "The law exempts bona fide news, but the judge said that likely wouldn't protect one nonprofit's own election activities. Political committees (PACs) formed solely for politics may still operate, without corporate money for state or local races or ballot questions."
+      },
+      {
+        dim: "In Court So Far",
+        val: "One early order, on December 17, 2026, went against Hawaii, for one nonprofit. The judge said the group is likely to win its free-speech claim, and that the parts about Hawaii nonprofit corporations are likely unconstitutional. There is no final ruling on Hawaii's law or Montana's."
       },
       {
         dim: "HOA Treasuries",
@@ -95,15 +103,15 @@
       id: "individuals",
       status: "UNTOUCHED",
       title: "Natural Persons' Speech & Giving",
-      summary: "Every individual citizen's First Amendment rights remain fully protected.",
-      detail: "Hawaii Act 11 and the draft bill expressly state they do not regulate any natural person's rights to speech, donations, volunteering, petition, or association."
+      summary: "People can still speak, give and volunteer on their own.",
+      detail: "Hawaii's Act 11 says it does not regulate any natural person's rights to speech, petition, or association. People can still give and volunteer on their own."
     },
     {
       id: "press-pacs",
-      status: "UNTOUCHED",
+      status: "EXEMPT",
       title: "News Media, Press & Dedicated PACs",
-      summary: "Bona fide press exemptions and committees existing solely for politics.",
-      detail: "Newspapers, broadcasters, periodicals, independent blogs not controlled by a party or candidate, and dedicated PACs claiming no charter privilege beyond limited liability stay outside the restriction. Corporations could no longer give those PACs money."
+      summary: "Bona fide news is exempt. So are committees that exist solely for politics.",
+      detail: "Hawaii's law exempts bona fide news stories, commentary and editorials run by newspapers, broadcasters, periodicals and blogs that no party, political committee or candidate controls. The judge in the Hawaii case said that likely wouldn't protect one nonprofit's own election activities. PACs that exist only for politics may still operate, but corporations could no longer give them money for state or local races or ballot questions."
     }
   ];
 
@@ -144,7 +152,7 @@
     },
     {
       id: "chk-message",
-      title: "Send your personalized email or make a 30-second phone call",
+      title: "Send your personalized email or make a one-minute phone call",
       note: "Pick Independent, Conservative, or Progressive framing in Section 01 and send a polite, accurate constituent ask."
     },
     {
@@ -862,7 +870,7 @@
       .split("{{user_name}}").join(userName)
       .split("{{user_city}}").join(userCity)
       .split("{{state_name}}").join(j.name)
-      .split("{{reservation_citation}}").join(j.reservation_clause_citation);
+      .split("{{reservation_citation}}").join(j.letter_citation || j.reservation_clause_citation);
   }
 
   function updateScriptOutputs() {
@@ -890,7 +898,7 @@
     if (bodyLabel) {
       bodyLabel.textContent =
         appState.scriptFormat === "phone"
-          ? "30-Second Phone Script (Read Aloud to Legislative Staff)"
+          ? "One-Minute Phone Script (Read Aloud to Legislative Staff)"
           : "Personalized Email Draft";
     }
     if (bodyOut) bodyOut.textContent = bodyText;
@@ -1287,7 +1295,7 @@
       btn.setAttribute("aria-pressed", String(appState.selectedCoverage === item.id));
 
       const tag = document.createElement("span");
-      tag.className = "tag " + (item.status === "UNTOUCHED" ? "tag-positive" : (item.status === "COVERED" ? "tag-slate" : "tag-warm"));
+      tag.className = "tag " + (item.status === "UNTOUCHED" || item.status === "EXEMPT" ? "tag-positive" : (item.status === "COVERED" ? "tag-slate" : "tag-warm"));
       tag.textContent = item.status;
 
       const strong = document.createElement("strong");
