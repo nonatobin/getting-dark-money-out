@@ -25,7 +25,7 @@
     } catch (e) { /* counting must never break the page */ }
   }
   window.dmoCount = count;
-  count("visit");
+  count("visit", /\/answers\//.test(location.pathname) ? "answers" : undefined);
 
   document.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest("a[href]");

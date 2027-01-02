@@ -46,6 +46,10 @@ for j in templates:
         if data.get("court_line_spoken", "") not in t["phone_script_30s"]:
             errors.append(f"{j['code']} {name} phone script has an old court line. Run scripts/update_court_note.py")
 
+import subprocess
+if subprocess.run([sys.executable, str(pathlib.Path(__file__).resolve().parent / "build_answers.py"), "--check"], capture_output=True).returncode:
+    errors.append("answers/index.html is out of date. Run scripts/build_answers.py")
+
 codes = set()
 for s in data.get("states", []):
     where = s.get("code", "state")

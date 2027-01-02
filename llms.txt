@@ -6,6 +6,7 @@
 
 - [Find your state lawmakers](https://nonatobin.github.io/getting-dark-money-out/): look up state lawmakers in 50 states, D.C. and Puerto Rico, read a sample bill, and write a short email or phone script.
 - [Fact Checker](https://nonatobin.github.io/getting-dark-money-out/fact-checker/): compares a claim about dark money, super PACs, Citizens United, Hawaii Act 11 or Montana I-194 with facts checked at the source. It gives no rating when it has not checked that claim. No sign-up.
+- [Questions and answers](https://nonatobin.github.io/getting-dark-money-out/answers/): short sourced answers about dark money, Citizens United, super PACs, Hawaii Act 11, Montana I-194, the 2027 Nevada deadlines, the book and its author.
 - [Nevada Civic-Action Workbook (PDF)](https://nonatobin.github.io/getting-dark-money-out/downloads/Getting_Dark_Money_Out_Nevada_Workbook.pdf)
 
 ## The book
